@@ -1,315 +1,84 @@
-const TREE_DOTS = [
-  [-10, -8], [-3, -13], [6, -10], [11, -3], [-13, 1], [2, -4], [9, 4], [-7, 5],
-] as const;
+// @ts-nocheck
+// Diorama isometrik dari file user City_Selection_Cards.html:
+// Semarang = Lawang Sewu + Tugu Muda + Kota Lama, Solo = Keraton + gapura.
+// Generator SVG diporting apa adanya; tanpa library tambahan.
 
-function Tree({ x, y, s = 1, dark = false }: { x: number; y: number; s?: number; dark?: boolean }) {
-  const id = dark ? 'soloTree' : 'smgTree';
-  return (
-    <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <ellipse cx="5" cy="25" rx="19" ry="4.5" fill="#10251a" opacity=".24" filter="url(#cityBlur)" />
-      <path d="M-2.6 24 L-.8 7 L2.2 7 L4.4 24 Z" fill={dark ? 'url(#soloTrunk)' : 'url(#smgTrunk)'} />
-      <path d="M0 12 L-10 2 M1 10 L11 -1" stroke="#4b3427" strokeWidth="3" strokeLinecap="round" />
-      <circle cx="-12" cy="2" r="12" fill={`url(#${id})`} />
-      <circle cx="12" cy="1" r="13" fill={`url(#${id})`} />
-      <circle cx="0" cy="-10" r="16" fill={`url(#${id})`} />
-      <path d="M-22 5 Q0 18 23 4 Q15 17 0 17 Q-16 17 -22 5Z" fill="#174c2a" opacity=".42" />
-      {TREE_DOTS.map(([dx, dy], i) => (
-        <circle key={i} cx={dx} cy={dy} r={i % 3 === 0 ? 2.2 : 1.45} fill="#d9f99d" opacity={i % 2 ? .34 : .58} />
-      ))}
-      <path d="M-15 -17 Q-4 -25 8 -20" fill="none" stroke="#ecfccb" strokeWidth="2.4" strokeLinecap="round" opacity=".55" />
-    </g>
-  );
-}
+const S=7,f=n=>n.toFixed(1);
+const P=(x,y,z)=>[(x-y)*.866*S,(x+y)*.5*S-z*S];
+const pt=(x,y,z)=>P(x,y,z).map(f).join(',');
+function sh(c,k){const n=parseInt(c.slice(1),16);return'rgb('+[n>>16,(n>>8)&255,n&255].map(v=>Math.max(0,Math.min(255,Math.round(v*k))))+')'}
+const pg=(a,fill,ex='')=>`<polygon points="${a.map(p=>pt(...p)).join(' ')}" fill="${fill}" ${ex}/>`;
+const E='stroke="rgba(0,0,0,.11)" stroke-width=".5" stroke-linejoin="round"';
+function shadow(x,y,w,d,h){const dx=h*.55,dy=h*.22;let o='';for(let i=0;i<=3;i++){const a=dx*i/3,b=dy*i/3;o+=pg([[x+a,y+b,1.4],[x+w+a,y+b,1.4],[x+w+a,y+d+b,1.4],[x+a,y+d+b,1.4]],'#000')}
+ return`<g clip-path="url(#hc)"><g opacity=".2">${o}</g></g>`}
+function box(x,y,z,w,d,h,c,ns){const a=x+w,b=y+d,t=z+h;
+ return(ns?'':shadow(x,y,w,d,h+z-1.2))+pg([[x,b,z],[a,b,z],[a,b,t],[x,b,t]],sh(c,.9),E)+pg([[a,y,z],[a,b,z],[a,b,t],[a,y,t]],sh(c,.68),E)+pg([[x,y,t],[a,y,t],[a,b,t],[x,b,t]],sh(c,1.07),E)}
+function hexp(R,z,h,side,top){let o='';const v=[...Array(6)].map((_,i)=>[R*Math.cos(i*Math.PI/3),R*Math.sin(i*Math.PI/3)]);
+ for(let i=0;i<6;i++){const a=v[i],b=v[(i+1)%6],m=(i+.5)*Math.PI/3,nx=Math.cos(m),ny=Math.sin(m);if(nx+ny<.01)continue;
+  o+=pg([[a[0],a[1],z],[b[0],b[1],z],[b[0],b[1],z+h],[a[0],a[1],z+h]],sh(side,.8+.14*(ny-nx)),E)}
+ return o+pg(v.map(p=>[p[0],p[1],z+h]),top,E)}
+function cyl(cx,cy,z,r,h,c,top){const rx=1.2247*r*S,ry=.7071*r*S,[X,Yb]=P(cx,cy,z),Yt=Yb-h*S;
+ const d=`M${f(X-rx)},${f(Yt)}L${f(X-rx)},${f(Yb)}A${f(rx)},${f(ry)} 0 0 0 ${f(X+rx)},${f(Yb)}L${f(X+rx)},${f(Yt)}Z`;
+ return`<path d="${d}" fill="${sh(c,.9)}" ${E}/><path d="${d}" fill="url(#cs)"/><ellipse cx="${f(X)}" cy="${f(Yt)}" rx="${f(rx)}" ry="${f(ry)}" fill="${top||sh(c,1.08)}" ${E}/>`}
+function pyr(cx,cy,z,hw,h,c){const ap=[cx,cy,z+h];
+ return pg([[cx-hw,cy+hw,z],[cx+hw,cy+hw,z],ap],sh(c,.95),E)+pg([[cx+hw,cy-hw,z],[cx+hw,cy+hw,z],ap],sh(c,.66),E)}
+const winY=(x,y,z,w,h,c='#5b4a3c')=>pg([[x,y,z],[x+w,y,z],[x+w,y,z+h],[x,y,z+h]],c);
+const winX=(x,y,z,w,h,c='#4a3b30')=>pg([[x,y,z],[x,y+w,z],[x,y+w,z+h],[x,y,z+h]],c);
+let tc=0;
+function tree(x,y,z,s=1){const [X,Y]=P(x,y,z+2.2*s),r=s*12;const c=[[-7,5,.9,'g2'],[7,6,.88,'g1'],[0,-3,1.05,'g1'],[-5,-8,.8,'g3'],[6,-7,.82,'g2'],[0,-14,.7,'g3']];
+ return`<ellipse cx="${f(P(x+.9,y+.3,z)[0])}" cy="${f(P(x+.9,y+.3,z)[1])}" rx="${f(11*s)}" ry="${f(4.5*s)}" fill="#000" opacity=".22"/>`+box(x-.22,y-.22,z,.44,.44,2.2*s,'#6b4a32',1)+
+ `<g class="tree" style="animation-delay:-${(tc++*.9)%5}s">`+c.map(([a,b,k,g])=>`<circle cx="${f(X+a*s)}" cy="${f(Y+b*s+3)}" r="${f(r*k)}" fill="url(#${g})"/>`).join('')+'</g>'}
+function lamp(x,y,z){return box(x-.12,y-.12,z,.24,.24,3.6,'#3c3c40')+box(x-.3,y-.3,z+3.6,.6,.6,.45,'#fff8dc',1)}
+const frame=(k,i)=>i.sort((a,b)=>a[0]-b[0]).map(a=>a[1]).join('');
+function semarang(){const Z=1.45,it=[];let o=hexp(14,0,1.2,'#f4f2ee','#ebe8e1')+hexp(12.9,1.2,.25,'#3a7a3c','#3b7d3d');
+ // Lawang Sewu
+ let l=box(-6,-11,Z,12,3,3.2,'#f2ede3')+box(-6.3,-11.3,Z+3.2,12.6,3.6,.7,'#b5603a')+box(-1.5,-11.3,Z,3,3.6,5.4,'#f5f0e6');
+ [-5.2,-3.8,-2.4,1.6,3,4.4].forEach(x=>{l+=winY(x,-8,Z+.8,.8,1.7)});
+ l+=winY(-.6,-7.7,Z+.9,1.2,2.2,'#5b4a3c')+pyr(0,-9.5,Z+5.4,2.2,2.2,'#6c5a4c')+pyr(0,-9.5,Z+7.4,.5,1.1,'#d9a441');
+ [-5.5,4.6].forEach(x=>{l+=box(x,-10.6,Z+3.9,.9,.9,.5,'#f5f0e6',1)});
+ it.push([-9.5,l]);
+ // Tugu Muda + plaza
+ it.push([0,cyl(0,0,Z,6.4,.3,'#b9bbb8')+cyl(0,0,Z+.3,3.7,.5,'#f0efec')+cyl(0,0,Z+.7,3.1,.12,'#7fb0c4','url(#wt)')+
+  box(-.7,-.7,Z+.8,1.4,1.4,.8,'#f4f2ee')+box(-.42,-.42,Z+1.6,.84,.84,3.4,'#f8f6f2')+box(-.58,-.58,Z+5,1.16,1.16,.3,'#e3e0d9')+pyr(0,0,Z+5.3,.5,1.2,'#d9a441')]);
+ // Kota Lama
+ let k=box(7.5,-3,Z,4,5,2.6,'#efe3cc')+box(7.2,-3.3,Z+2.6,4.6,5.6,.35,'#c9b48e')+cyl(9.5,-.5,Z+2.95,1.7,.9,'#74978c')+cyl(9.5,-.5,Z+3.85,.5,.5,'#e8e2d4');
+ [-2,-.6,.8].forEach(y=>{k+=winX(11.5,y,Z+.8,.8,1.5)});[8.2,9.6].forEach(x=>{k+=winY(x,2,Z+.8,.8,1.5)});it.push([7,k]);
+ let k2=box(-10.5,1.5,Z,3.4,3.2,2.2,'#e9d6b4')+pyr(-8.8,3.1,Z+2.2,2.6,1.6,'#a4472f');[-9.9,-8.5].forEach(x=>{k2+=winY(x,4.7,Z+.7,.8,1.3)});it.push([-6,k2]);
+ it.push([-2,box(-9.2,-2,Z,2.2,5,.7,'#2f6b34')]);it.push([8,box(3.5,5,Z,5,1.6,.7,'#2f6b34')]);
+ [[-5.8,5.8],[5.8,5.8],[5.8,-5.8],[-5.8,-5.8]].forEach(([x,y])=>it.push([x+y,lamp(x,y,Z)]));
+ [[9,-6.5,1.05],[-9,-5,1],[3,9.5,1.1],[-4.5,9.5,.95],[-8.8,8,.9]].forEach(([x,y,s])=>it.push([x+y,tree(x,y,Z,s)]));
+ return o+frame(0,it)}
+function solo(){const Z=1.2,it=[];let o=hexp(14,0,1.2,'#f3f1ed','#2b2d32');
+ for(let j=0;j<6;j++)o+=pg([[-4,.4+j*1.05,Z],[-1.8,.4+j*1.05,Z],[-1.8,.9+j*1.05,Z],[-4,.9+j*1.05,Z]],'#ececec');
+ [-12,-9.5,-7,-4.8,-.4,1.8,4].forEach(x=>{o+=pg([[x,3.05,Z],[x+1.4,3.05,Z],[x+1.4,3.35,Z],[x,3.35,Z]],'#d9d9d9')});
+ o+=box(-9,-10,Z,14,8,.4,'#ece8df');
+ let p=box(-7.5,-8.7,Z+.4,8,5.4,.55,'#f3f0e9'),cs=[];
+ [-7.3,-3.8,-.3].forEach(x=>[-8.5,-4.4].forEach(y=>cs.push([x+y,box(x,y,Z+.95,.55,.55,2.6,'#f6f3ec')])));
+ p+=frame(0,cs)+winY(-5.5,-3.3,Z+.95,3.2,.0,'#000')+pyr(-3.5,-6,Z+3.5,4.9,1.7,'#6a4731')+pyr(-3.5,-6,Z+5.1,3,1.5,'#7b5439')+pyr(-3.5,-6,Z+6.5,1.1,.9,'#8a6040')+pyr(-3.5,-6,Z+7.3,.45,1.2,'#d4a944');
+ it.push([-9.5,p]);
+ it.push([-5,box(3.6,-9.6,Z+.4,2,2,4.6,'#f3f0e9')+box(3.3,-9.9,Z+5,2.6,2.6,.5,'#e0dcd2')+pyr(4.6,-8.6,Z+5.5,1.6,1.7,'#6a4731')]);
+ let g=box(7,.6,Z,1.7,1.7,4,'#f7f5f0')+box(6.8,.4,Z+4,2.1,2.1,.45,'#e4e0d6')+pyr(7.85,1.45,Z+4.45,1.1,1.1,'#a4472f');
+ g+=box(7.3,2.3,Z+3,1.1,2.7,.65,'#ece8de')+box(7,5,Z,1.7,1.7,4,'#f7f5f0')+box(6.8,4.8,Z+4,2.1,2.1,.45,'#e4e0d6')+pyr(7.85,5.85,Z+4.45,1.1,1.1,'#a4472f');
+ it.push([9,g]);
+ [[7.5,-6.5,2.4,8.7,-5.3],[5.3,7.3,2.4,6.5,8.5]].forEach(([x,y,w,tx,ty])=>it.push([tx+ty,box(x,y,Z,w,w,.45,'#dedad2')+tree(tx,ty,Z+.45,1.05)]));
+ it.push([-10.8,tree(-8.2,-2.6,Z+.4,.95)]);it.push([-8,lamp(-2,8.2,Z)]);
+ return o+frame(0,it)}
 
-function Lamp({ x, y, s = 1, dark = false }: { x: number; y: number; s?: number; dark?: boolean }) {
-  return (
-    <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <ellipse cx="5" cy="2" rx="10" ry="2.6" fill="#101820" opacity=".22" filter="url(#cityBlur)" />
-      <path d="M-2 1 L0 -25 L2.4 -25 L3.6 1 Z" fill={dark ? 'url(#soloPole)' : 'url(#smgPole)'} />
-      <ellipse cx="1" cy="1" rx="4.8" ry="1.8" fill={dark ? '#59636d' : '#78909c'} />
-      <circle cx="1" cy="-29" r="10" fill="url(#lampGlow)" />
-      <path d="M-4.5 -34 Q1 -39 6.5 -34 L4.8 -27 Q1 -24.5 -2.8 -27 Z" fill="url(#lampGlass)" stroke={dark ? '#d7dde3' : '#90a4ae'} strokeWidth=".8" />
-      <path d="M-5 -34 Q1 -38.5 7 -34" fill="none" stroke={dark ? '#f8fafc' : '#607d8b'} strokeWidth="1.6" strokeLinecap="round" />
-    </g>
-  );
-}
+const DEFS = `<defs>
+<radialGradient id="g1" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8fc05a"/><stop offset=".6" stop-color="#4f8a3a"/><stop offset="1" stop-color="#2f5f2a"/></radialGradient>
+<radialGradient id="g2" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#6fae52"/><stop offset=".6" stop-color="#3f7c36"/><stop offset="1" stop-color="#27552a"/></radialGradient>
+<radialGradient id="g3" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#a6cf6c"/><stop offset=".6" stop-color="#5f9a43"/><stop offset="1" stop-color="#3a6e30"/></radialGradient>
+<linearGradient id="cs" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>
+<linearGradient id="wt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9dbe8"/><stop offset="1" stop-color="#6e9fb5"/></linearGradient>
+<clipPath id="hc"><polygon points="${[...Array(6)].map((_,i)=>pt(12.9*Math.cos(i*Math.PI/3),12.9*Math.sin(i*Math.PI/3),1.4)).join(' ')}"/></clipPath>
+<filter id="gr" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 -.12" result="g"/><feComposite in="g" in2="SourceAlpha" operator="in" result="gg"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="gg"/></feMerge></filter>
+<filter id="bl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter></defs>`;
+const wrap = (s:string)=>`<ellipse cx="8" cy="24" rx="100" ry="56" fill="#000" opacity=".2" filter="url(#bl)"/><g filter="url(#gr)">${s}</g>`;
+const ART: Record<string,string> = { Semarang: wrap(semarang()), Surakarta: wrap(solo()) };
 
-function SharedDefs() {
-  return (
-    <defs>
-      <filter id="cityBlur" x="-60%" y="-60%" width="220%" height="220%">
-        <feGaussianBlur stdDeviation="3.2" />
-      </filter>
-      <filter id="citySoft" x="-35%" y="-35%" width="170%" height="170%">
-        <feDropShadow dx="0" dy="5" stdDeviation="4" floodColor="#10231c" floodOpacity=".24" />
-      </filter>
-      <radialGradient id="lampGlow">
-        <stop offset="0" stopColor="#fff7cc" stopOpacity=".95" />
-        <stop offset=".42" stopColor="#fde68a" stopOpacity=".48" />
-        <stop offset="1" stopColor="#fde68a" stopOpacity="0" />
-      </radialGradient>
-      <linearGradient id="lampGlass" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stopColor="#fffbeb" />
-        <stop offset=".55" stopColor="#fde68a" />
-        <stop offset="1" stopColor="#f59e0b" />
-      </linearGradient>
-      <pattern id="grassTexture" width="13" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
-        <path d="M2 10 Q3 4 1 1 M7 11 Q8 5 11 2 M11 10 Q10 6 12 4" fill="none" stroke="#dcfce7" strokeWidth="1" opacity=".5" />
-        <circle cx="4" cy="7" r=".8" fill="#14532d" opacity=".45" />
-        <circle cx="10" cy="8" r=".7" fill="#bbf7d0" opacity=".5" />
-      </pattern>
-      <pattern id="stoneTexture" width="18" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
-        <path d="M0 6.5 H18 M5 0 V6.5 M13 6.5 V13" stroke="#94a3ad" strokeWidth=".8" opacity=".42" />
-        <circle cx="3" cy="3" r=".7" fill="#ffffff" opacity=".65" />
-        <circle cx="15" cy="10" r=".8" fill="#64748b" opacity=".35" />
-      </pattern>
-      <pattern id="darkStoneTexture" width="19" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-7)">
-        <path d="M0 7 H19 M6 0 V7 M14 7 V14" stroke="#aeb8c2" strokeWidth=".75" opacity=".2" />
-        <circle cx="4" cy="3" r=".7" fill="#fff" opacity=".28" />
-        <circle cx="16" cy="11" r=".8" fill="#000" opacity=".5" />
-      </pattern>
-      <pattern id="roofTexture" width="10" height="7" patternUnits="userSpaceOnUse">
-        <path d="M0 6 Q2.5 2 5 6 Q7.5 2 10 6" fill="none" stroke="#64748b" strokeWidth=".8" opacity=".42" />
-      </pattern>
-    </defs>
-  );
-}
-
-function SemarangArt() {
-  return (
-    <svg className="city-art city-art-3d" viewBox="0 0 280 170" role="img" aria-label="Ilustrasi 3D landmark Semarang">
-      <SharedDefs />
-      <defs>
-        <linearGradient id="smgTop" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ffffff" /><stop offset=".48" stopColor="#edf2ef" /><stop offset="1" stopColor="#cbd8d2" />
-        </linearGradient>
-        <linearGradient id="smgSideL" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#8fa69d" /><stop offset="1" stopColor="#4f6b62" />
-        </linearGradient>
-        <linearGradient id="smgSideF" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#aebdb7" /><stop offset=".18" stopColor="#7f968d" /><stop offset="1" stopColor="#405a51" />
-        </linearGradient>
-        <linearGradient id="smgSideR" x1="1" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#6f8b81" /><stop offset="1" stopColor="#314a42" />
-        </linearGradient>
-        <linearGradient id="grassBack" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#65b96f" /><stop offset=".55" stopColor="#2f8f46" /><stop offset="1" stopColor="#176b35" />
-        </linearGradient>
-        <linearGradient id="grassLeft" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#57aa5e" /><stop offset="1" stopColor="#1d7138" />
-        </linearGradient>
-        <linearGradient id="grassRight" x1="1" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#3f9950" /><stop offset="1" stopColor="#145c2e" />
-        </linearGradient>
-        <radialGradient id="smgTree" cx=".32" cy=".24" r=".82">
-          <stop offset="0" stopColor="#a7e8a1" /><stop offset=".42" stopColor="#4caf50" /><stop offset=".78" stopColor="#23753a" /><stop offset="1" stopColor="#14532d" />
-        </radialGradient>
-        <linearGradient id="smgTrunk" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#8d6e63" /><stop offset=".55" stopColor="#5d4037" /><stop offset="1" stopColor="#38251f" />
-        </linearGradient>
-        <linearGradient id="smgPole" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#cfd8dc" /><stop offset=".5" stopColor="#607d8b" /><stop offset="1" stopColor="#263238" />
-        </linearGradient>
-        <radialGradient id="plazaTop" cx=".38" cy=".3" r=".85">
-          <stop offset="0" stopColor="#ffffff" /><stop offset=".58" stopColor="#e2e8e6" /><stop offset="1" stopColor="#aebbb8" />
-        </radialGradient>
-        <linearGradient id="monumentL" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#ffffff" /><stop offset="1" stopColor="#cbd5d8" />
-        </linearGradient>
-        <linearGradient id="monumentR" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#9fb0b7" /><stop offset="1" stopColor="#546e7a" />
-        </linearGradient>
-        <clipPath id="smgPlatformClip"><polygon points="140,18 238,58 204,132 76,132 42,58" /></clipPath>
-        <clipPath id="smgPlazaClip"><ellipse cx="140" cy="94" rx="39" ry="19" /></clipPath>
-      </defs>
-
-      <ellipse cx="143" cy="151" rx="104" ry="11" fill="#17352a" opacity=".24" filter="url(#cityBlur)" />
-      <g filter="url(#citySoft)">
-        <polygon points="42,58 76,132 76,146 42,72" fill="url(#smgSideL)" />
-        <polygon points="76,132 204,132 204,146 76,146" fill="url(#smgSideF)" />
-        <polygon points="204,132 238,58 238,72 204,146" fill="url(#smgSideR)" />
-        <path d="M42 72 L76 146 H204 L238 72" fill="none" stroke="#223f36" strokeWidth="1.2" opacity=".38" />
-        <polygon points="140,18 238,58 204,132 76,132 42,58" fill="url(#smgTop)" />
-        <polygon points="140,18 238,58 204,132 76,132 42,58" fill="url(#stoneTexture)" opacity=".52" />
-        <polygon points="140,24 229,60 198,126 82,126 51,60" fill="#f7faf7" stroke="#ffffff" strokeWidth="2" />
-        <polygon points="140,24 229,60 198,126 82,126 51,60" fill="url(#stoneTexture)" opacity=".34" />
-      </g>
-
-      <g clipPath="url(#smgPlatformClip)">
-        <polygon points="140,27 184,45 162,75 118,75 96,45" fill="url(#grassBack)" />
-        <polygon points="55,61 101,53 117,81 76,116 63,105" fill="url(#grassLeft)" />
-        <polygon points="225,61 179,53 163,81 204,116 217,105" fill="url(#grassRight)" />
-        <polygon points="84,125 114,93 130,107 113,126" fill="url(#grassLeft)" />
-        <polygon points="196,125 166,93 150,107 167,126" fill="url(#grassRight)" />
-        <g fill="url(#grassTexture)" opacity=".72">
-          <polygon points="140,27 184,45 162,75 118,75 96,45" />
-          <polygon points="55,61 101,53 117,81 76,116 63,105" />
-          <polygon points="225,61 179,53 163,81 204,116 217,105" />
-          <polygon points="84,125 114,93 130,107 113,126" />
-          <polygon points="196,125 166,93 150,107 167,126" />
-        </g>
-        <path d="M96 45 L140 27 L184 45 M55 61 L101 53 L117 81 M225 61 L179 53 L163 81" fill="none" stroke="#dcfce7" strokeWidth="2" opacity=".62" />
-        <path d="M51 60 L82 126 H198 L229 60" fill="none" stroke="#7d948b" strokeWidth="1.4" opacity=".5" />
-        <polygon points="42,58 140,18 112,132 76,132" fill="#ffffff" opacity=".13" />
-      </g>
-
-      <Tree x={78} y={48} s={.72} />
-      <Tree x={202} y={48} s={.72} />
-      <Lamp x={62} y={82} s={.78} />
-      <Lamp x={218} y={82} s={.78} />
-
-      <ellipse cx="145" cy="101" rx="42" ry="18" fill="#24443a" opacity=".24" filter="url(#cityBlur)" />
-      <path d="M101 94 Q140 116 179 94 L179 101 Q140 123 101 101Z" fill="#7d918b" />
-      <ellipse cx="140" cy="94" rx="39" ry="19" fill="url(#plazaTop)" stroke="#ffffff" strokeWidth="2" />
-      <g clipPath="url(#smgPlazaClip)">
-        <ellipse cx="140" cy="94" rx="31" ry="14.5" fill="none" stroke="#9db0aa" strokeWidth="1.2" opacity=".72" />
-        <ellipse cx="140" cy="94" rx="22" ry="10" fill="none" stroke="#b7c5c0" strokeWidth="1" />
-        {[-32, -20, -9, 9, 20, 32].map(dx => <path key={dx} d={`M140 94 L${140 + dx} ${94 + Math.abs(dx) * .34}`} stroke="#9db0aa" strokeWidth=".9" opacity=".58" />)}
-        <rect x="101" y="75" width="78" height="38" fill="url(#stoneTexture)" opacity=".46" />
-        <polygon points="104,78 140,75 124,113 104,108" fill="#fff" opacity=".24" />
-      </g>
-
-      <polygon points="140,98 163,108 140,114 116,106" fill="#17352a" opacity=".2" filter="url(#cityBlur)" />
-      <path d="M124 98 Q140 105 156 98 L156 104 Q140 111 124 104Z" fill="#607d8b" />
-      <ellipse cx="140" cy="98" rx="16" ry="5.5" fill="#eceff1" stroke="#ffffff" />
-      <polygon points="131,98 140,39 140,99" fill="url(#monumentL)" />
-      <polygon points="140,39 150,98 140,99" fill="url(#monumentR)" />
-      <path d="M140 39 V99" stroke="#ffffff" strokeWidth="1.5" opacity=".9" />
-      <polygon points="140,20 147,41 140,39" fill="#78909c" />
-      <polygon points="140,20 140,39 133,41" fill="#eceff1" />
-      <path d="M133 41 H147 L150 48 H130Z" fill="#455a64" />
-      <path d="M140 55 l3.2 6.4 7 .9-5.1 4.8 1.4 6.9-6.5-3.5-6.5 3.5 1.4-6.9-5.1-4.8 7-.9Z" fill="#263238" transform="translate(1.8 1.8)" opacity=".35" />
-      <path d="M140 55 l3.2 6.4 7 .9-5.1 4.8 1.4 6.9-6.5-3.5-6.5 3.5 1.4-6.9-5.1-4.8 7-.9Z" fill="url(#lampGlass)" stroke="#8d6e00" strokeWidth=".7" />
-
-      <Tree x={66} y={101} s={.62} />
-      <Tree x={214} y={101} s={.62} />
-      <Lamp x={94} y={124} s={.66} />
-      <Lamp x={186} y={124} s={.66} />
-      <path d="M76 132 H204" stroke="#ffffff" strokeWidth="2" opacity=".55" />
-    </svg>
-  );
-}
-
-function Building({ x, y, w, h, roof = 24, main = false }: { x: number; y: number; w: number; h: number; roof?: number; main?: boolean }) {
-  const side = Math.max(7, w * .28);
-  return (
-    <g>
-      <ellipse cx={x + w / 2 + 5} cy={y + h + 4} rx={w * .72} ry="5" fill="#05080c" opacity=".42" filter="url(#cityBlur)" />
-      <polygon points={`${x + w},${y} ${x + w + side},${y - 6} ${x + w + side},${y + h - 6} ${x + w},${y + h}`} fill="url(#soloWallSide)" />
-      <rect x={x} y={y} width={w} height={h} rx="2" fill="url(#soloWall)" />
-      <rect x={x} y={y} width={w} height={h} rx="2" fill="url(#stoneTexture)" opacity=".18" />
-      <path d={`M${x + 3} ${y + 3} V${y + h - 3}`} stroke="#ffffff" strokeWidth="2" opacity=".75" />
-      <polygon points={`${x + w / 2},${y - roof} ${x + w + 4},${y + 2} ${x + w / 2},${y + 2}`} fill="url(#soloRoofR)" />
-      <polygon points={`${x + w / 2},${y - roof} ${x + w / 2},${y + 2} ${x - 4},${y + 2}`} fill="url(#soloRoofL)" />
-      <polygon points={`${x + w / 2},${y - roof} ${x + w + 4},${y + 2} ${x - 4},${y + 2}`} fill="url(#roofTexture)" opacity=".55" />
-      <path d={`M${x + w / 2} ${y - roof} L${x - 4} ${y + 2} M${x + w / 2} ${y - roof} L${x + w + 4} ${y + 2}`} stroke="#ffffff" strokeWidth="1.3" opacity=".72" />
-      <rect x={x - 2} y={y + 1} width={w + 4} height="5" rx="1.5" fill="#eef2f4" />
-      <rect x={x - 2} y={y + 5} width={w + 4} height="2" fill="#93a5af" opacity=".65" />
-      {[.28, .72].map((p, i) => (
-        <g key={i}>
-          <rect x={x + w * p - 3.4} y={y + h * .24} width="6.8" height={main ? 15 : 11} rx="3.2" fill="url(#soloWindow)" stroke="#dbe4e8" strokeWidth=".8" />
-          <path d={`M${x + w * p - 1.6} ${y + h * .27} V${y + h * .24 + (main ? 11 : 8)}`} stroke="#fff" strokeWidth="1.1" opacity=".72" />
-        </g>
-      ))}
-      {main ? (
-        <>
-          <path d={`M${x + w / 2 - 7} ${y + h} V${y + h - 19} Q${x + w / 2} ${y + h - 27} ${x + w / 2 + 7} ${y + h - 19} V${y + h}Z`} fill="url(#soloDoor)" stroke="#e2e8f0" />
-          <path d={`M${x + w / 2} ${y + h - 24} V${y + h}`} stroke="#94a3b8" strokeWidth="1" />
-          <circle cx={x + w / 2} cy={y - roof - 5} r="3.2" fill="url(#lampGlass)" stroke="#fff" strokeWidth=".8" />
-          <path d={`M${x + w / 2} ${y - roof - 2} V${y - roof + 3}`} stroke="#f8fafc" strokeWidth="2" />
-        </>
-      ) : (
-        <path d={`M${x + w / 2 - 5} ${y + h} V${y + h - 13} Q${x + w / 2} ${y + h - 18} ${x + w / 2 + 5} ${y + h - 13} V${y + h}Z`} fill="url(#soloDoor)" />
-      )}
-    </g>
-  );
-}
-
-function SoloArt() {
-  return (
-    <svg className="city-art city-art-3d" viewBox="0 0 280 170" role="img" aria-label="Ilustrasi 3D landmark Solo">
-      <SharedDefs />
-      <defs>
-        <linearGradient id="soloTop" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#4b5563" /><stop offset=".42" stopColor="#252d36" /><stop offset="1" stopColor="#0b0f14" />
-        </linearGradient>
-        <linearGradient id="soloSideL" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#303943" /><stop offset="1" stopColor="#11161d" />
-        </linearGradient>
-        <linearGradient id="soloSideF" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#59636e" /><stop offset=".16" stopColor="#252d36" /><stop offset="1" stopColor="#05080c" />
-        </linearGradient>
-        <linearGradient id="soloSideR" x1="1" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#1d242d" /><stop offset="1" stopColor="#05080c" />
-        </linearGradient>
-        <radialGradient id="soloTree" cx=".3" cy=".22" r=".85">
-          <stop offset="0" stopColor="#c6f6a5" /><stop offset=".4" stopColor="#65a83e" /><stop offset=".78" stopColor="#2f6b2f" /><stop offset="1" stopColor="#173d22" />
-        </radialGradient>
-        <linearGradient id="soloTrunk" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#795548" /><stop offset=".55" stopColor="#4e342e" /><stop offset="1" stopColor="#241612" />
-        </linearGradient>
-        <linearGradient id="soloPole" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#f8fafc" /><stop offset=".5" stopColor="#94a3b8" /><stop offset="1" stopColor="#334155" />
-        </linearGradient>
-        <linearGradient id="soloWall" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#ffffff" /><stop offset=".58" stopColor="#eef2f4" /><stop offset="1" stopColor="#b9c6ce" />
-        </linearGradient>
-        <linearGradient id="soloWallSide" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#aebbc3" /><stop offset="1" stopColor="#687782" />
-        </linearGradient>
-        <linearGradient id="soloRoofL" x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0" stopColor="#e2e8f0" /><stop offset="1" stopColor="#ffffff" />
-        </linearGradient>
-        <linearGradient id="soloRoofR" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#b6c3cb" /><stop offset="1" stopColor="#71828d" />
-        </linearGradient>
-        <linearGradient id="soloWindow" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#bae6fd" /><stop offset=".45" stopColor="#334155" /><stop offset="1" stopColor="#0f172a" />
-        </linearGradient>
-        <linearGradient id="soloDoor" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#475569" /><stop offset="1" stopColor="#111827" />
-        </linearGradient>
-        <clipPath id="soloPlatformClip"><polygon points="76,38 204,38 248,84 208,134 72,134 32,84" /></clipPath>
-      </defs>
-
-      <ellipse cx="143" cy="153" rx="108" ry="11" fill="#05080c" opacity=".34" filter="url(#cityBlur)" />
-      <g filter="url(#citySoft)">
-        <polygon points="32,84 72,134 72,148 32,98" fill="url(#soloSideL)" />
-        <polygon points="72,134 208,134 208,148 72,148" fill="url(#soloSideF)" />
-        <polygon points="208,134 248,84 248,98 208,148" fill="url(#soloSideR)" />
-        <polygon points="76,38 204,38 248,84 208,134 72,134 32,84" fill="url(#soloTop)" />
-        <polygon points="76,38 204,38 248,84 208,134 72,134 32,84" fill="url(#darkStoneTexture)" />
-        <polygon points="80,44 200,44 239,84 204,128 76,128 41,84" fill="none" stroke="#e5edf2" strokeWidth="1.6" opacity=".34" />
-        <g clipPath="url(#soloPlatformClip)">
-          <polygon points="32,84 118,38 76,134 32,112" fill="#ffffff" opacity=".09" />
-          <polygon points="168,38 248,84 208,134 188,70" fill="#ffffff" opacity=".045" />
-          <path d="M41 84 L76 128 H204 L239 84" fill="none" stroke="#000" strokeWidth="2" opacity=".5" />
-        </g>
-      </g>
-
-      <Tree x={72} y={55} s={.78} dark />
-      <Tree x={208} y={55} s={.78} dark />
-      <Building x={82} y={76} w={27} h={42} roof={25} />
-      <Building x={171} y={76} w={27} h={42} roof={25} />
-      <Building x={122} y={62} w={36} h={58} roof={39} main />
-      <Building x={55} y={101} w={21} h={27} roof={17} />
-      <Building x={204} y={101} w={21} h={27} roof={17} />
-
-      <g>
-        <polygon points="112,134 126,116 154,116 168,134" fill="#39434e" />
-        <polygon points="112,134 126,116 154,116 168,134" fill="url(#darkStoneTexture)" />
-        <path d="M119 128 H161 M124 122 H156" stroke="#cbd5e1" strokeWidth="1.2" opacity=".42" />
-        <path d="M126 116 L112 134 M154 116 L168 134" stroke="#e2e8f0" strokeWidth="1.4" opacity=".5" />
-      </g>
-      <Tree x={48} y={105} s={.6} dark />
-      <Tree x={232} y={105} s={.6} dark />
-      <Lamp x={100} y={130} s={.68} dark />
-      <Lamp x={180} y={130} s={.68} dark />
-      <path d="M72 134 H208" stroke="#f8fafc" strokeWidth="1.8" opacity=".38" />
-    </svg>
-  );
-}
-
-export default function CityArt({ variant }: { variant: string }) {
-  return variant === 'Semarang' ? <SemarangArt /> : <SoloArt />;
+export default function CityArt({variant}:{variant:string}){
+  const html = DEFS + (ART[variant] || ART.Semarang);
+  return <svg className="city-art city-art-3d city-diorama" viewBox="-112 -118 224 200" role="img"
+    aria-label={variant==='Surakarta' ? 'Diorama Keraton Solo' : 'Diorama Lawang Sewu dan Tugu Muda Semarang'}
+    dangerouslySetInnerHTML={{__html: html}} />;
 }

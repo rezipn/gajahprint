@@ -213,3 +213,11 @@ footer .footer-grid>div>button.play-btn{display:inline-flex;flex-direction:row;a
 
 /* Ilustrasi 3D render transparan (Tugu Muda / gapura Solo) */
 .city-photo{object-fit:contain;width:100%;user-select:none;-webkit-user-drag:none}
+
+/* Diorama City_Selection_Cards: float halus + pohon bergoyang */
+.city-diorama{overflow:visible;animation:city-float 6s ease-in-out infinite}
+.city-card:nth-child(2) .city-diorama{animation-delay:-2.6s}
+.city-diorama .tree{transform-box:fill-box;transform-origin:50% 100%;animation:city-sway 5s ease-in-out infinite}
+@keyframes city-float{50%{translate:0 -4px}}
+@keyframes city-sway{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.4deg)}}
+@media(prefers-reduced-motion:reduce){.city-diorama,.city-diorama .tree{animation:none}}
