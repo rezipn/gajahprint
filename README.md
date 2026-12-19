@@ -1,6 +1,6 @@
 # Gajah Print — Web-to-Print (React + Supabase)
 
-Demo ecommerce percetakan arah baru: frontend React + Vite + TypeScript,
+Ecommerce percetakan hasil rombak visual mengikuti audit situs asli: frontend React + Vite + TypeScript,
 backend Supabase (Postgres + Auth + Storage + RLS). Versi Laravel tetap
 disimpan terpisah di `~/workspace/gajahprint/` sebagai cadangan server klien.
 
@@ -40,6 +40,10 @@ update public.profiles set role='super_admin' where id =
   (select id from auth.users where email='emailkamu@contoh.id');
 ```
 Role lain: `admin_cabang`, `cs`, `produksi`, `customer`.
+
+## Route penting
+- Pelanggan: `#/beranda`, `#/kategorigrid`, `#/search?q=...`, `#/produk/print-a3-color`, `#/keranjang`, `#/checkout`, `#/profile`.
+- Admin terpisah dan tidak ditampilkan di navigasi pelanggan: `#/admin`.
 
 ## Catatan jujur
 - Harga di frontend masih dihitung di browser; sebelum go-live asli,
