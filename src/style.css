@@ -186,3 +186,27 @@ footer .footer-grid>div>button.play-btn{display:inline-flex;flex-direction:row;a
 .city-overlay{grid-template-columns:minmax(0,1fr)}
 .dialog.city-modal{width:min(720px,100%);justify-self:center}
 .city-check .icon{color:#fff}
+
+/* Ilustrasi Pilih Kota 3D: depth, tekstur SVG, shadow, hover tilt */
+.city-choices{perspective:1150px}
+.city-card{animation-fill-mode:backwards;transform-style:preserve-3d;backface-visibility:hidden;will-change:transform}
+.city-card:nth-child(1):hover{transform:translateY(-5px) rotateX(2.2deg) rotateY(-2.5deg)}
+.city-card:nth-child(2):hover{transform:translateY(-5px) rotateX(2.2deg) rotateY(2.5deg)}
+.city-card:active{transform:translateY(-1px) scale(.992)}
+.city-art-3d{height:166px;overflow:visible;filter:drop-shadow(0 13px 15px rgba(23,42,36,.18));transform:translateZ(22px);transition:transform .5s var(--ease),filter .5s var(--ease)}
+.city-card:hover .city-art-3d{transform:translateZ(36px) translateY(-4px) scale(1.035);filter:drop-shadow(0 20px 20px rgba(23,42,36,.23))}
+.city-card:nth-child(1):hover .city-art-3d{rotate:-.45deg}
+.city-card:nth-child(2):hover .city-art-3d{rotate:.45deg}
+.city-card.selected .city-art-3d{filter:drop-shadow(0 16px 18px rgba(211,47,47,.16))}
+.city-card-copy{transform:translateZ(12px)}
+.city-check{transform:translateZ(28px) scale(.55) rotate(-18deg)}
+.city-card.selected .city-check{transform:translateZ(28px) scale(1) rotate(0)}
+@media(max-width:640px){
+ .city-art-3d{height:146px}
+ .city-card:nth-child(1):hover,.city-card:nth-child(2):hover{transform:translateY(-3px)}
+ .city-card:hover .city-art-3d{transform:translateZ(24px) translateY(-2px) scale(1.02)}
+}
+@media(prefers-reduced-motion:reduce){
+ .city-card:nth-child(1):hover,.city-card:nth-child(2):hover,.city-card:hover .city-art-3d{transform:none;rotate:none}
+ .city-art-3d{transition:none}
+}

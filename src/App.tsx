@@ -1,4 +1,5 @@
 import {useEffect,useMemo,useRef,useState} from 'react';
+import CityArt from './CityArt';
 import {supabaseEnabled,sbSelect,sbInsert,sbUpdate,sbAuth,loadSession,saveSession,sbUploadDesign} from './supabase';
 
 type Opt={label:string;mult?:number;add?:number};
@@ -64,45 +65,6 @@ function Socials({say,footer=false}:{say:(m:string)=>void;footer?:boolean}){
  return <span className={footer?'footer-socials':'socials'}>{['Instagram','Facebook','TikTok','YouTube'].map((name,i)=><button key={name} style={{'--i':i} as React.CSSProperties} aria-label={name} title={name} onClick={()=>say('Tautan '+name+' menunggu aset resmi klien')}><SocialIcon name={name}/></button>)}</span>}
 function BrandBadges({items}:{items:[string,string][]}){
  return <div className="pay-badges">{items.map(([label,cls],i)=><span key={label} className={'brand-badge '+cls} style={{'--d':(i*55)+'ms'} as React.CSSProperties}>{label}</span>)}</div>}
-
-function CityArt({variant}:{variant:string}){
- if(variant==='Semarang')return <svg className="city-art" viewBox="0 0 260 150" role="img" aria-label="Ilustrasi landmark Semarang">
-  <ellipse cx="130" cy="132" rx="92" ry="10" fill="#263238" opacity=".12"/>
-  <polygon points="130,24 226,62 192,132 68,132 34,62" fill="#cfd8dc"/>
-  <polygon points="130,16 226,54 192,124 68,124 34,54" fill="#f4f6f4"/>
-  <polygon points="130,22 168,38 146,66 114,66 92,38" fill="#2e7d32"/>
-  <polygon points="38,58 88,50 104,76 66,104" fill="#388e3c"/>
-  <polygon points="222,58 172,50 156,76 194,104" fill="#2e7d32"/>
-  <polygon points="72,120 104,88 122,102 104,122" fill="#43a047"/>
-  <polygon points="188,120 156,88 138,102 156,122" fill="#388e3c"/>
-  <polygon points="104,122 122,102 138,102 156,122" fill="#d7dde0"/>
-  <ellipse cx="130" cy="82" rx="34" ry="17" fill="#e8ecec" stroke="#b9c4c7" strokeWidth="2"/>
-  <ellipse cx="130" cy="82" rx="22" ry="10" fill="#cfd8dc"/>
-  <polygon points="124,82 136,82 133,34 127,34" fill="#eceff1" stroke="#90a4ae"/>
-  <polygon points="130,18 136,36 124,36" fill="#455a64"/>
-  <rect x="118" y="80" width="24" height="6" rx="2" fill="#78909c"/>
-  <path d="M130 66l3 6 6 1-4.5 4 1.2 6-5.7-3-5.7 3 1.2-6L121 73l6-1z" fill="#263238"/>
-  {[[58,62],[202,62],[82,112],[178,112]].map(([x,y],i)=><g key={i}><path d={`M${x} ${y}v-16`} stroke="#607d8b" strokeWidth="2"/><circle cx={x} cy={y-19} r="3.5" fill="#fff8e1" stroke="#90a4ae"/></g>)}
-  {[[76,48],[184,48],[52,92],[208,92]].map(([x,y],i)=><g key={i}><circle cx={x} cy={y} r="9" fill="#66bb6a"/><circle cx={x-6} cy={y+4} r="6" fill="#43a047"/><path d={`M${x} ${y+7}v8`} stroke="#5d4037" strokeWidth="3"/></g>)}
- </svg>;
- return <svg className="city-art" viewBox="0 0 260 150" role="img" aria-label="Ilustrasi landmark Solo">
-  <ellipse cx="130" cy="134" rx="94" ry="10" fill="#263238" opacity=".14"/>
-  <polygon points="72,42 188,42 236,82 198,132 62,132 24,82" fill="#11161c"/>
-  <polygon points="72,34 188,34 236,74 198,124 62,124 24,74" fill="#232a32"/>
-  <polygon points="104,112 130,76 156,112" fill="#39424c"/>
-  <path d="M112 112l18-28 18 28" fill="none" stroke="#cfd8dc" strokeWidth="3"/>
-  <g fill="#f7f9fa" stroke="#c7d0d5">
-   <rect x="116" y="58" width="28" height="48" rx="3"/><polygon points="130,24 142,58 118,58"/>
-   <rect x="88" y="72" width="22" height="36" rx="3"/><polygon points="99,50 111,72 87,72"/>
-   <rect x="150" y="72" width="22" height="36" rx="3"/><polygon points="161,50 173,72 149,72"/>
-   <rect x="66" y="88" width="18" height="24" rx="2"/><rect x="176" y="88" width="18" height="24" rx="2"/>
-  </g>
-  <path d="M130 24v-9" stroke="#eceff1" strokeWidth="3"/><circle cx="130" cy="12" r="3" fill="#eceff1"/>
-  {[126,134].map(x=><rect key={x} x={x-2} y="70" width="4" height="12" rx="2" fill="#455a64"/>)}
-  <path d="M124 106v-12a6 6 0 0 1 12 0v12z" fill="#37474f"/>
-  {[[76,58],[184,58],[54,96],[206,96]].map(([x,y],i)=><g key={i}><circle cx={x} cy={y} r="13" fill="#558b2f"/><circle cx={x-9} cy={y+5} r="8" fill="#7cb342"/><circle cx={x+9} cy={y+5} r="8" fill="#689f38"/><path d={`M${x} ${y+10}v12`} stroke="#4e342e" strokeWidth="3"/></g>)}
-  {[92,108,152,168].map(x=><g key={x}><path d={`M${x} 116v-10`} stroke="#eceff1" strokeWidth="2"/><circle cx={x} cy="103" r="3" fill="#fff8e1"/></g>)}
- </svg>}
 
 function Logo({onClick}:{onClick?:()=>void}){return <button className="logo" onClick={onClick} aria-label="Gajah Print beranda"><span className="elephant" aria-hidden="true"><svg viewBox="0 0 64 48"><path d="M13 36c-5-2-7-8-5-13 1-4 5-6 9-5 2-7 9-11 17-10 9 1 15 7 16 15l5 8c1 2-1 4-3 3l-6-2c-1 3-4 5-8 5h-3v4h-7v-4h-6v4h-7v-5z" fill="currentColor"/><circle cx="25" cy="20" r="2.2" fill="#fff"/><path d="M17 18c5 1 8 5 8 10-5 0-9-4-9-9z" fill="#fff" opacity=".85"/></svg></span><span className="logo-text"><strong>GAJAH</strong><span>PRINT</span></span></button>}
 function Placeholder({p,large=false,slide=0}:{p:Product;large?:boolean;slide?:number}){return <div className={'ph '+(large?'ph-large':'')} style={{background:`linear-gradient(${135+slide*35}deg,${p.hue},#fff 58%,#ffe4e4)`}}><span className="ph-shape"/><span className="ph-icon">{CAT_ICON[p.cat]}</span><b>{p.name}</b><small>Foto produk placeholder</small>{p.promo&&<em>-{p.promo}%</em>}</div>}
