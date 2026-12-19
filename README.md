@@ -51,3 +51,13 @@ Role lain: `admin_cabang`, `cs`, `produksi`, `customer`.
   di `src/supabase.ts`, folder per user id, RLS storage), tinggal disambung
   ke form bila akun Supabase sudah dibuat.
 - Logo, banner, foto produk, harga asli masih placeholder/dummy.
+
+## 5. Deploy GitHub Pages (repo `gajahprint`)
+1. Buat repo publik baru bernama `gajahprint` di GitHub, push isi folder ini ke branch `main`
+   (file `.env` tidak ikut, sudah di `.gitignore`).
+2. Di repo → Settings → Secrets and variables → Actions → tab **Variables**,
+   tambah dua variable: `VITE_SUPABASE_URL` (Project URL) dan
+   `VITE_SUPABASE_PUBLISHABLE_KEY` (publishable key; aman publik karena RLS aktif).
+3. Settings → Pages → Build and deployment → Source: **GitHub Actions**.
+4. Push berikutnya otomatis deploy lewat `.github/workflows/deploy.yml`.
+   Hasil: https://rezipn.github.io/gajahprint/
