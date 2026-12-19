@@ -1,5 +1,6 @@
 import {useEffect,useMemo,useRef,useState} from 'react';
 import CityArt from './CityArt';
+import {CITY_IMG} from './cityImages';
 import {supabaseEnabled,sbSelect,sbInsert,sbUpdate,sbAuth,loadSession,saveSession,sbUploadDesign} from './supabase';
 
 type Opt={label:string;mult?:number;add?:number};
@@ -155,7 +156,7 @@ export default function App(){
     {value:'Semarang',title:'Kota Semarang',lines:['Jl. Gajah Raya, No 10, Gayamsari','Jl. Sriwijaya 106 - 108, Semarang Selatan'],label:'Kota Semarang'},
     {value:'Surakarta',title:'Kota Solo (Surakarta)',lines:['Jl. Gatot Subroto, 192 D-F Kratonan, Serengan'],label:'Kota Surakarta'}
    ].map((c,i)=><button key={c.value} type="button" aria-pressed={cityPick===c.value} className={'city-card '+(cityPick===c.value?'selected':'')} style={{'--d':(140+i*110)+'ms'} as React.CSSProperties} onClick={()=>pickCity(c.value)}>
-     <CityArt variant={c.value}/>
+     <CityPhoto variant={c.value} title={c.title}/>
      <span className="city-card-copy"><span className="city-card-title"><Icon n="pin"/>{c.title}</span>
      <span className="city-card-addr">{c.lines.map(line=><span key={line}>{line}</span>)}</span>
      <span className="city-card-label">{c.label}</span></span>
@@ -167,6 +168,11 @@ export default function App(){
   {confirm&&<Confirm confirm={confirm} close={()=>setConfirm(null)}/>}
   {toast&&<div className="toast"><Icon n="check"/>{toast}</div>}
  </div>;
+}
+function CityPhoto({variant,title}:any){
+ const [err,setErr]=useState(false);
+ if(err||!CITY_IMG[variant])return <CityArt variant={variant}/>;
+ return <img className="city-art city-art-3d city-photo" src={CITY_IMG[variant]} alt={'Ilustrasi 3D '+title} draggable={false} onError={()=>setErr(true)}/>;
 }
 function pageTitle(route:Route,p?:Product){if(route.name==='produk')return p?.name||'Produk';const map:Record<string,string>={kategorigrid:route.query.get('kategori')||'Semua Produk',search:'Pencarian',keranjang:'Keranjang',checkout:'Checkout',profile:'Akun Saya',promo:'Promo','jam-layanan':'Jam Layanan','tentang-kami':'Tentang Kami','cara-order':'Cara Order','panduan-desain':'Panduan Desain',faq:'FAQ',karir:'Karir',blog:'Blog','syarat-ketentuan':'Syarat & Ketentuan','kebijakan-privasi':'Kebijakan Privasi','komplain-pengembalian':'Komplain & Pengembalian','cabang-lokasi':'Cabang & Lokasi',sitemap:'Sitemap'};return map[route.name]||route.name.replace(/-/g,' ')}
 function Confirm({confirm,close}:any){return <div className="overlay" onClick={close}><div className="dialog small" onClick={e=>e.stopPropagation()}><h3>Konfirmasi</h3><p>{confirm.msg}</p><div className="actions"><button className="btn outline" onClick={close}>Batal</button><button className="btn primary" onClick={()=>{confirm.fn();close()}}>Ya, lanjutkan</button></div></div></div>}

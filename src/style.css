@@ -210,3 +210,6 @@ footer .footer-grid>div>button.play-btn{display:inline-flex;flex-direction:row;a
  .city-card:nth-child(1):hover,.city-card:nth-child(2):hover,.city-card:hover .city-art-3d{transform:none;rotate:none}
  .city-art-3d{transition:none}
 }
+
+/* Ilustrasi 3D render transparan (Tugu Muda / gapura Solo) */
+.city-photo{object-fit:contain;width:100%;user-select:none;-webkit-user-drag:none}
