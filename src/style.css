@@ -33,3 +33,108 @@ footer{margin-top:44px;background:linear-gradient(90deg,#191919,#141414 55%,#101
 @media(max-width:768px){body{padding-bottom:66px}.topbar{font-size:11px}.top-right{gap:7px}.midbar{height:auto;min-height:70px}.mid-in{height:auto;min-height:70px;flex-wrap:wrap;padding:10px 0;gap:10px}.logo{order:1}.header-icons{order:2}.auth-btns,.account-wrap{order:3}.city-wrap{order:4}.search-wrap{order:5;flex-basis:calc(100% - 150px);max-width:none}.city-pill{min-width:132px}.hide-tablet{display:none}.menubar{overflow-x:auto;overflow-y:visible}.menu-in{min-width:760px}.mega-menu{position:fixed;left:0;right:0;top:141px;max-height:70vh;overflow:auto}.mega-subs{width:auto;flex:1}.hero-grid{grid-template-columns:1fr;padding-top:12px}.cat-panel{height:auto;display:flex;overflow-x:auto}.cat-panel>button{width:auto;min-width:max-content;height:42px;border-bottom:0}.cat-flyout{display:none!important}.slider{height:300px}.slide{padding:30px}.slide h1{font-size:30px}.slide-art{display:none}.side-banners{grid-template-columns:1fr 1fr}.features{gap:12px}.feature{height:auto;min-height:92px;padding:14px}.cat-grid{grid-template-columns:repeat(3,1fr)}.product-grid,.listing-grid{grid-template-columns:repeat(2,1fr);gap:12px}.product-card{height:300px}.card-img{height:185px}.business-panel{grid-template-columns:1fr;padding:16px}.business-side{grid-template-columns:1fr 1fr}.steps{grid-template-columns:repeat(5,1fr);gap:6px;font-size:12px}.flash-banner{padding:24px}.flash-banner b{font-size:27px}.listing{grid-template-columns:1fr}.filters{position:static}.detail-cards,.cart-layout,.checkout-layout,.profile-layout{grid-template-columns:1fr}.summary{position:static}.profile-menu{grid-template-columns:repeat(3,1fr);justify-items:stretch}.profile-menu .avatar,.profile-menu>b{grid-column:1/-1;justify-self:center}.blog-grid,.branch-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr;gap:24px}.bottomnav{position:fixed;left:0;right:0;bottom:0;height:66px;background:#fff;border-top:1px solid #eee;box-shadow:0 -6px 22px rgba(0,0,0,.08);z-index:100;display:grid;grid-template-columns:repeat(5,1fr)}.bottomnav button{position:relative;display:grid;place-items:center;align-content:center;gap:2px;color:#666;font-size:11px}.bottomnav button.active{color:#d32f2f}.bottomnav .icon{width:22px;height:22px}.bottomnav em{top:5px;right:calc(50% - 22px)}.chat-gajah{bottom:78px;right:14px}.chat-panel{bottom:142px;right:14px}.admin-shell{grid-template-columns:1fr}.admin-shell aside{position:static}.admin-main{padding:20px 14px}.cart-item{grid-template-columns:1fr auto}.cart-item .btn{grid-column:1/-1}}
 @media(max-width:480px){.container{max-width:calc(100% - 24px)}.top-left button{display:none}.logo-text{font-size:19px}.elephant{width:36px}.elephant svg{width:36px}.auth-btns .btn{width:68px}.search-wrap{flex-basis:100%;order:6}.city-wrap{flex:1}.city-pill{width:100%}.header-icons{margin-left:auto}.hicon{width:36px}.slider{height:285px}.slide{padding:26px}.slide h1{font-size:27px}.side-banners{grid-template-columns:1fr}.side-banners button{height:96px}.features{grid-template-columns:1fr}.feature{min-height:82px}.cat-grid{grid-template-columns:repeat(2,1fr)}.product-card{height:286px}.card-img{height:168px}.price-pill b{font-size:14px}.price-pill span{display:none}.steps{grid-template-columns:repeat(2,1fr)}.steps-band h2{font-size:23px}.flash-banner{display:grid}.detail-top{gap:20px}.gallery-main{height:320px}.detail-info h1{font-size:25px}.detail-stepper{grid-template-columns:1fr;gap:14px}.detail-stepper>div{justify-content:flex-start}.two-fields,.form-grid{grid-template-columns:1fr}.detail-actions{grid-template-columns:1fr}.review-summary{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}.footer-bottom{display:grid}.city-choices{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.profile-menu{grid-template-columns:1fr 1fr}.listing-toolbar{align-items:flex-start;flex-direction:column}.page-head{align-items:flex-start;flex-direction:column;gap:5px}.guide-modal{padding:18px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Ikon sosmed, badge brand, animasi halus (revisi 2026-12-19) */
+:root{--ease:cubic-bezier(.22,1,.36,1)}
+button{transition:color .25s var(--ease),background-color .25s var(--ease),border-color .25s var(--ease),box-shadow .3s var(--ease),transform .3s var(--ease),opacity .25s var(--ease)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #ff8a80;outline-offset:2px}
+@keyframes header-in{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@keyframes social-in{from{opacity:0;transform:translateY(-6px) scale(.7)}to{opacity:1;transform:none}}
+.topbar{animation:header-in .5s var(--ease) both}
+.midbar{animation:header-in .55s var(--ease) .08s both}
+.menubar{animation:header-in .55s var(--ease) .16s both}
+.socials{display:inline-flex;align-items:center;gap:7px}
+.socials button{width:24px;height:24px;padding:0;border:1.5px solid rgba(255,255,255,.92);border-radius:50%;display:grid;place-items:center;color:#fff;background:transparent;animation:social-in .45s var(--ease) both;animation-delay:calc(220ms + var(--i,0)*75ms)}
+.socials button svg{width:13px;height:13px;display:block}
+.socials button:hover{background:#fff;color:#d32f2f;transform:translateY(-1.5px) scale(1.1);box-shadow:0 5px 13px rgba(0,0,0,.22)}
+.socials button:active{transform:scale(.94)}
+.footer-socials{display:flex;gap:9px;margin-top:12px}
+.footer-socials button{width:38px;height:38px;padding:0;border:1px solid #3a3a3a;border-radius:50%;background:#2e2e2e;color:#fff;display:grid;place-items:center}
+.footer-socials button svg{width:17px;height:17px;display:block}
+.footer-socials button:hover{background:#d32f2f;border-color:#d32f2f;transform:translateY(-3px) scale(1.06);box-shadow:0 9px 20px rgba(211,47,47,.35)}
+.footer-socials button:active{transform:scale(.95)}
+@media(prefers-reduced-motion:no-preference){
+ .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease) var(--d,0ms),transform .7s var(--ease) var(--d,0ms),box-shadow .35s var(--ease),border-color .3s var(--ease)}
+ .reveal.inview{opacity:1;transform:none}
+ .product-card.reveal:hover,.cat-tile.reveal:hover{transform:translateY(-4px)}
+}
+.menu-link{position:relative}
+.menu-link::after{content:"";position:absolute;left:16px;right:16px;bottom:4px;height:2px;border-radius:2px;background:#fff;transform:scaleX(0);transform-origin:left;transition:transform .32s var(--ease)}
+.menu-link:hover::after,.menu-link.active::after{transform:scaleX(1)}
+.cat-panel>button,.mega-cats button{transition:background-color .25s var(--ease),color .25s var(--ease),padding-left .3s var(--ease)}
+.cat-panel>button:hover,.mega-cats button:hover{background:#f8f9fa;color:#d32f2f;padding-left:18px}
+.cat-panel>button .icon,.mega-cats button .icon{transition:transform .3s var(--ease)}
+.cat-panel>button:hover .icon,.mega-cats button:hover .icon{transform:translateX(3px)}
+.mega-subs button,.cat-flyout button{border-radius:7px;transition:background-color .22s var(--ease),color .22s var(--ease),transform .28s var(--ease)}
+.mega-subs button:hover,.cat-flyout button:hover{background:#fff5f5;color:#d32f2f;transform:translateX(3px)}
+.hicon{transition:background-color .25s var(--ease),color .25s var(--ease),transform .3s var(--ease)}
+.hicon:hover{transform:translateY(-1.5px) scale(1.07)}
+.hicon:active{transform:scale(.93)}
+.help button:hover{background:#fff;color:#d32f2f;transform:translateY(-1px)}
+.city-pill:hover{border-color:#ef9a9a;box-shadow:0 5px 16px rgba(211,47,47,.1)}
+.search-pill{transition:border-color .25s var(--ease),box-shadow .3s var(--ease)}
+.search-pill:focus-within{border-color:#ef9a9a;box-shadow:0 0 0 4px rgba(211,47,47,.09)}
+.search-pill button:hover{transform:scale(1.08) rotate(-6deg)}
+.side-banners button{transition:transform .4s var(--ease),box-shadow .4s var(--ease),filter .35s var(--ease)}
+.side-banners button:hover{transform:translateY(-3px);filter:brightness(1.07);box-shadow:0 14px 28px rgba(0,0,0,.16)}
+.feature{transition:transform .4s var(--ease),box-shadow .4s var(--ease),background-color .3s var(--ease)}
+.feature:hover{transform:translateY(-3px);background:#fff;box-shadow:0 13px 28px rgba(0,0,0,.08)}
+.feature>span{transition:transform .4s var(--ease)}
+.feature:hover>span{transform:scale(1.1) rotate(-5deg)}
+.cat-tile:hover{border-color:#ffcdd2;box-shadow:0 14px 28px rgba(211,47,47,.1)}
+.cat-tile span{transition:transform .4s var(--ease),background-color .3s var(--ease)}
+.cat-tile:hover span{transform:scale(1.12) rotate(-5deg);background:#ffebee}
+.product-card:hover{box-shadow:0 16px 32px rgba(0,0,0,.11);border-color:#ffe0e0}
+.card-img{overflow:hidden}
+.card-img .ph{transition:transform .55s var(--ease)}
+.product-card:hover .card-img .ph{transform:scale(1.04)}
+.ph-icon{transition:transform .5s var(--ease)}
+.product-card:hover .ph-icon{transform:scale(1.1) translateY(-2px)}
+.card-title{transition:color .25s var(--ease)}
+.product-card:hover .card-title{color:#d32f2f}
+.business-card,.business-side button{transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.business-card:hover,.business-side button:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(0,0,0,.1)}
+.flash-banner{transition:transform .4s var(--ease),box-shadow .4s var(--ease),filter .35s var(--ease)}
+.flash-banner:hover{transform:translateY(-3px);filter:brightness(1.04);box-shadow:0 18px 36px rgba(183,28,28,.28)}
+footer .footer-grid>div>button{transition:color .25s var(--ease),transform .3s var(--ease)}
+footer .footer-grid>div>button:hover{transform:translateX(4px)}
+/* Badge kurir & pembayaran: putih rapi, wordmark teks warna brand sederhana */
+.pay-badges{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.brand-badge{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:38px;min-width:76px;padding:0 14px;background:#fff;border:1px solid #e8e8e8;border-radius:9px;font-size:13.5px;font-weight:800;letter-spacing:-.2px;box-shadow:0 2px 7px rgba(0,0,0,.14);cursor:default;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.brand-badge:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(0,0,0,.24)}
+.brand-badge.jne{color:#0b3d91;font-style:italic}
+.brand-badge.jne::after{content:"";width:7px;height:7px;border-radius:50%;background:#e30613}
+.brand-badge.jnt{color:#e30613;font-style:italic}
+.brand-badge.sicepat{color:#d32f2f}
+.brand-badge.anteraja{color:#e91e63}
+.brand-badge.grab{color:#00b14f}
+.brand-badge.gosend{color:#00aa13}
+.brand-badge.bca{color:#005baa;letter-spacing:1px}
+.brand-badge.mandiri{color:#003d79;text-transform:lowercase}
+.brand-badge.mandiri::after{content:"";width:14px;height:4px;border-radius:4px;background:#f7b500;transform:skewX(-24deg)}
+.brand-badge.qris{color:#c62828;letter-spacing:.6px}
+.brand-badge.qris::before{content:"";width:13px;height:13px;border-radius:3px;background:conic-gradient(#222 25%,#fff 0 50%,#222 0 75%,#fff 0);box-shadow:inset 0 0 0 1.5px #222}
+/* Badge Google Play */
+.play-btn{display:inline-flex;align-items:center;gap:11px;background:#000;border:1.5px solid #5f6368;border-radius:9px;color:#fff;padding:8px 16px 8px 13px;margin-top:16px;text-align:left;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.play-btn:hover{border-color:#bdc1c6;transform:translateY(-2.5px);box-shadow:0 12px 26px rgba(0,0,0,.42)}
+.play-btn:active{transform:scale(.97)}
+.play-tri{width:25px;height:25px;flex:0 0 auto;transition:transform .4s var(--ease)}
+.play-btn:hover .play-tri{transform:scale(1.12) rotate(-4deg)}
+.play-copy{display:grid;line-height:1.18}
+.play-copy small{color:#e8eaed;font-size:10.5px;letter-spacing:.2px}
+.play-copy b{color:#fff;font-size:17px;font-weight:600;letter-spacing:.1px}
+/* Chat Gajah terangkat dekat footer, tidak menutup Sitemap */
+.chat-gajah{transition:bottom .5s var(--ease),transform .35s var(--ease),box-shadow .35s var(--ease)}
+.chat-gajah:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(0,0,0,.22)}
+.chat-gajah.lifted{bottom:104px}
+.chat-mascot{transition:transform .4s var(--ease)}
+.chat-gajah:hover .chat-mascot{transform:scale(1.12) rotate(-6deg)}
+@media(max-width:768px){.chat-gajah{bottom:78px}.chat-gajah.lifted{bottom:168px}.brand-badge{min-width:68px;height:36px;padding:0 11px;font-size:12.5px}}
+@media(prefers-reduced-motion:reduce){.topbar,.midbar,.menubar,.socials button{animation:none}.reveal{opacity:1;transform:none}}
+footer .play-btn{display:inline-flex;width:auto;white-space:nowrap;align-items:center}
+.copyright{padding-right:198px}
+.chat-gajah.lifted{bottom:22px}
+@media(max-width:768px){.copyright{padding-right:0;padding-bottom:92px}.chat-gajah.lifted{bottom:168px}}
+footer .play-btn{flex-direction:row;width:198px;height:58px;justify-content:flex-start}
+footer .play-copy{flex:1}
+footer .footer-grid>div>button.play-btn{display:inline-flex;flex-direction:row;align-items:center;width:198px;height:58px}
