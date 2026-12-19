@@ -40,7 +40,7 @@ P('photobook','Photobook','Photography','Photobook',185000,'album',156),P('foto-
 P('mug','Mug Custom','Merchandise','Minum',35000,'pcs',730,undefined,'rekomendasi'),P('tumbler','Tumbler Custom UV','Merchandise','Minum',65000,'pcs',531,12,'rekomendasi'),P('plakat','Plakat Akrilik','Merchandise','Akrilik',85000,'pcs',654,undefined,'rekomendasi'),P('pin','Pin Custom','Merchandise','Souvenir',5000,'pcs',402),P('ganci','Gantungan Kunci','Merchandise','Souvenir',8000,'pcs',289),
 P('box-packaging','Box Packaging','Packaging','Box',6500,'pcs',240),P('paper-bag','Paper Bag','Packaging','Paper Bag',4500,'pcs',318),P('label-packaging','Label Packaging','Packaging','Label',3400,'lembar A3+',455),
 P('ctcp','CTCP','Offset Printing','Mesin Offset',35000,'plate',96,undefined,'offset'),P('sm52','SM 52','Offset Printing','Mesin Offset',450000,'job',74,undefined,'offset'),P('oliver66','Oliver 66','Offset Printing','Mesin Offset',650000,'job',61,undefined,'offset')];
-const BRANCHES:Record<string,{name:string;addr:string;phone:string}[]>={Semarang:[{name:'Gajah Raya',addr:'Jl. Gajah Raya No 10, Gayamsari, Kota Semarang',phone:'024 7658 3728'},{name:'Sriwijaya',addr:'Jl. Sriwijaya No 106-108, Semarang Selatan, Kota Semarang',phone:'024 7644 4474'}],Surakarta:[{name:'Solo',addr:'Kratonan, Serengan, Kota Surakarta',phone:'0271 000 000'}]};
+const BRANCHES:Record<string,{name:string;addr:string;phone:string}[]>={Semarang:[{name:'Gajah Raya',addr:'Jl. Gajah Raya No 10, Gayamsari, Kota Semarang',phone:'024 7658 3728'},{name:'Sriwijaya',addr:'Jl. Sriwijaya No 106-108, Semarang Selatan, Kota Semarang',phone:'024 7644 4474'}],Surakarta:[{name:'Solo',addr:'Jl. Gatot Subroto, 192 D-F Kratonan, Serengan, Kota Surakarta',phone:'0271 000 000'}]};
 const STATUSES=['Menunggu Verifikasi','Dalam Proses','Pesanan Selesai','Pengiriman'];
 const GUIDE=[['HVS','Kertas standar berwarna putih dengan permukaan sedikit kasar, sering digunakan untuk fotocopy dan dokumen.',['Dokumen & Surat menyurat','Isi Buku','Formulir'],['Harga terjangkau','Mudah ditulis','Standar Office']],['Art Paper','Kertas dengan permukaan glossy/mengkilap di kedua sisi, memberikan hasil cetak yang vibrant dan eye-catching - Ketebalan kertas Maks. 150 Gsm',['Brosur Promosi','Katalog Produk','Poster Indoor'],['Glossy Finish','Warna cerah','Ekonomis']],['Matte Paper','Kertas dengan permukaan matte/doff di kedua sisi, memberikan hasil cetak yang terkesan mewah dan elegan - Ketebalan kertas Maks. 150 Gsm',['Katalog premium','Flyer','Majalah'],['Elegan','Tidak Silau','Detail tajam']],['Art Carton','Kertas tebal dan berlapis (coated) dengan permukaan halus, licin, dan mengilap. Kertas ini memiliki gramatur antara 190–400 gsm, menjadikannya kuat, kaku, dan terlihat premium.',['Cover Buku','Undangan','Kartu Nama'],['Hasil cetak tajam','Tahan Lama','Premium']]] as const;
 function parseRoute():Route{const raw=location.hash.replace(/^#\/?/,'');const [path,qs='']=raw.split('?');const parts=path.split('/').filter(Boolean);return{name:parts[0]||'beranda',param:decodeURIComponent(parts.slice(1).join('/')||''),query:new URLSearchParams(qs),raw}}
@@ -64,13 +64,53 @@ function Socials({say,footer=false}:{say:(m:string)=>void;footer?:boolean}){
  return <span className={footer?'footer-socials':'socials'}>{['Instagram','Facebook','TikTok','YouTube'].map((name,i)=><button key={name} style={{'--i':i} as React.CSSProperties} aria-label={name} title={name} onClick={()=>say('Tautan '+name+' menunggu aset resmi klien')}><SocialIcon name={name}/></button>)}</span>}
 function BrandBadges({items}:{items:[string,string][]}){
  return <div className="pay-badges">{items.map(([label,cls],i)=><span key={label} className={'brand-badge '+cls} style={{'--d':(i*55)+'ms'} as React.CSSProperties}>{label}</span>)}</div>}
+
+function CityArt({variant}:{variant:string}){
+ if(variant==='Semarang')return <svg className="city-art" viewBox="0 0 260 150" role="img" aria-label="Ilustrasi landmark Semarang">
+  <ellipse cx="130" cy="132" rx="92" ry="10" fill="#263238" opacity=".12"/>
+  <polygon points="130,24 226,62 192,132 68,132 34,62" fill="#cfd8dc"/>
+  <polygon points="130,16 226,54 192,124 68,124 34,54" fill="#f4f6f4"/>
+  <polygon points="130,22 168,38 146,66 114,66 92,38" fill="#2e7d32"/>
+  <polygon points="38,58 88,50 104,76 66,104" fill="#388e3c"/>
+  <polygon points="222,58 172,50 156,76 194,104" fill="#2e7d32"/>
+  <polygon points="72,120 104,88 122,102 104,122" fill="#43a047"/>
+  <polygon points="188,120 156,88 138,102 156,122" fill="#388e3c"/>
+  <polygon points="104,122 122,102 138,102 156,122" fill="#d7dde0"/>
+  <ellipse cx="130" cy="82" rx="34" ry="17" fill="#e8ecec" stroke="#b9c4c7" strokeWidth="2"/>
+  <ellipse cx="130" cy="82" rx="22" ry="10" fill="#cfd8dc"/>
+  <polygon points="124,82 136,82 133,34 127,34" fill="#eceff1" stroke="#90a4ae"/>
+  <polygon points="130,18 136,36 124,36" fill="#455a64"/>
+  <rect x="118" y="80" width="24" height="6" rx="2" fill="#78909c"/>
+  <path d="M130 66l3 6 6 1-4.5 4 1.2 6-5.7-3-5.7 3 1.2-6L121 73l6-1z" fill="#263238"/>
+  {[[58,62],[202,62],[82,112],[178,112]].map(([x,y],i)=><g key={i}><path d={`M${x} ${y}v-16`} stroke="#607d8b" strokeWidth="2"/><circle cx={x} cy={y-19} r="3.5" fill="#fff8e1" stroke="#90a4ae"/></g>)}
+  {[[76,48],[184,48],[52,92],[208,92]].map(([x,y],i)=><g key={i}><circle cx={x} cy={y} r="9" fill="#66bb6a"/><circle cx={x-6} cy={y+4} r="6" fill="#43a047"/><path d={`M${x} ${y+7}v8`} stroke="#5d4037" strokeWidth="3"/></g>)}
+ </svg>;
+ return <svg className="city-art" viewBox="0 0 260 150" role="img" aria-label="Ilustrasi landmark Solo">
+  <ellipse cx="130" cy="134" rx="94" ry="10" fill="#263238" opacity=".14"/>
+  <polygon points="72,42 188,42 236,82 198,132 62,132 24,82" fill="#11161c"/>
+  <polygon points="72,34 188,34 236,74 198,124 62,124 24,74" fill="#232a32"/>
+  <polygon points="104,112 130,76 156,112" fill="#39424c"/>
+  <path d="M112 112l18-28 18 28" fill="none" stroke="#cfd8dc" strokeWidth="3"/>
+  <g fill="#f7f9fa" stroke="#c7d0d5">
+   <rect x="116" y="58" width="28" height="48" rx="3"/><polygon points="130,24 142,58 118,58"/>
+   <rect x="88" y="72" width="22" height="36" rx="3"/><polygon points="99,50 111,72 87,72"/>
+   <rect x="150" y="72" width="22" height="36" rx="3"/><polygon points="161,50 173,72 149,72"/>
+   <rect x="66" y="88" width="18" height="24" rx="2"/><rect x="176" y="88" width="18" height="24" rx="2"/>
+  </g>
+  <path d="M130 24v-9" stroke="#eceff1" strokeWidth="3"/><circle cx="130" cy="12" r="3" fill="#eceff1"/>
+  {[126,134].map(x=><rect key={x} x={x-2} y="70" width="4" height="12" rx="2" fill="#455a64"/>)}
+  <path d="M124 106v-12a6 6 0 0 1 12 0v12z" fill="#37474f"/>
+  {[[76,58],[184,58],[54,96],[206,96]].map(([x,y],i)=><g key={i}><circle cx={x} cy={y} r="13" fill="#558b2f"/><circle cx={x-9} cy={y+5} r="8" fill="#7cb342"/><circle cx={x+9} cy={y+5} r="8" fill="#689f38"/><path d={`M${x} ${y+10}v12`} stroke="#4e342e" strokeWidth="3"/></g>)}
+  {[92,108,152,168].map(x=><g key={x}><path d={`M${x} 116v-10`} stroke="#eceff1" strokeWidth="2"/><circle cx={x} cy="103" r="3" fill="#fff8e1"/></g>)}
+ </svg>}
+
 function Logo({onClick}:{onClick?:()=>void}){return <button className="logo" onClick={onClick} aria-label="Gajah Print beranda"><span className="elephant" aria-hidden="true"><svg viewBox="0 0 64 48"><path d="M13 36c-5-2-7-8-5-13 1-4 5-6 9-5 2-7 9-11 17-10 9 1 15 7 16 15l5 8c1 2-1 4-3 3l-6-2c-1 3-4 5-8 5h-3v4h-7v-4h-6v4h-7v-5z" fill="currentColor"/><circle cx="25" cy="20" r="2.2" fill="#fff"/><path d="M17 18c5 1 8 5 8 10-5 0-9-4-9-9z" fill="#fff" opacity=".85"/></svg></span><span className="logo-text"><strong>GAJAH</strong><span>PRINT</span></span></button>}
 function Placeholder({p,large=false,slide=0}:{p:Product;large?:boolean;slide?:number}){return <div className={'ph '+(large?'ph-large':'')} style={{background:`linear-gradient(${135+slide*35}deg,${p.hue},#fff 58%,#ffe4e4)`}}><span className="ph-shape"/><span className="ph-icon">{CAT_ICON[p.cat]}</span><b>{p.name}</b><small>Foto produk placeholder</small>{p.promo&&<em>-{p.promo}%</em>}</div>}
 function Stars(){return <span className="stars" aria-label="rating 5">★★★★★</span>}
 function Card({p,i,open}:{p:Product;i:number;open:()=>void}){const price=p.base*(1-(p.promo||0)/100);return <article className="product-card reveal" style={{'--d':((i%5)*70)+'ms'} as React.CSSProperties}><button className="card-img" onClick={open}><Placeholder p={p}/></button><div className="card-body"><button className="card-title" onClick={open}>{p.name}</button><div className="rating"><Stars/><b>{p.rating.toFixed(1)}</b><span>({p.reviews.toLocaleString('id-ID')})</span></div><div className="price-pill"><span>Mulai dari</span><b>{rp(price)}<small>/{p.unit}</small></b></div></div></article>}
 
 export default function App(){
- const [route,setRoute]=useState<Route>(parseRoute);const [city,setCity]=useState(()=>load('gp-city',''));const [cityOpen,setCityOpen]=useState(!load('gp-city',''));
+ const [route,setRoute]=useState<Route>(parseRoute);const [city,setCity]=useState(()=>load('gp-city',''));const [cityOpen,setCityOpen]=useState(!load('gp-city',''));const [cityPick,setCityPick]=useState(()=>load('gp-city','')||'Semarang');const [cityPicking,setCityPicking]=useState(false);
  const [products,setProducts]=useState<Product[]>(()=>{const old=load<any[]>('gp-products-v2',[]);return old.length?old:SEED});
  const [cart,setCart]=useState<CartItem[]>(()=>load('gp-cart',[]));const [orders,setOrders]=useState<Order[]>(()=>load('gp-orders',[]));
  const [user,setUser]=useState(()=>load('gp-user',''));const [session,setSession]=useState<any>(()=>loadSession());
@@ -92,6 +132,9 @@ export default function App(){
   }catch{/* katalog lokal tetap dipakai, status backend tidak ditampilkan ke pelanggan */}})()},[]);
  const say=(m:string)=>{setToast(m);setTimeout(()=>setToast(''),3400)};
  const chooseCity=(c:string)=>{setCity(c);save('gp-city',c);setCityOpen(false);setDrop('');say('Kota dipilih: '+c+'. Pesanan diproduksi di cabang sesuai kota yang anda pilih.')};
+ const pickCity=(c:string)=>{if(cityPicking)return;setCityPick(c);setCityPicking(true);setTimeout(()=>{setCityPicking(false);chooseCity(c)},420)};
+ const closeCityModal=()=>{if(cityPicking)return;if(!city){setCity(cityPick);save('gp-city',cityPick)}setCityOpen(false)};
+ useEffect(()=>{if(!cityOpen)return;const f=(e:KeyboardEvent)=>{if(e.key==='Escape')closeCityModal()};addEventListener('keydown',f);return()=>removeEventListener('keydown',f)},[cityOpen,city,cityPick,cityPicking]);
  const cartTotal=cart.reduce((a,i)=>a+i.qty*i.unitPrice,0);const unread=messages.filter(m=>m.from==='admin'&&!m.read).length;
  const notifications=[...orders.slice(0,5).map(o=>({id:o.id,title:o.status,text:'Pesanan '+o.id+' · '+rp(o.total),route:'profile?tab=pesanan'})),{id:'promo',title:'Flash Promo',text:'Diskon produk pilihan, syarat berlaku.',route:'promo'}];
  const unreadNotif=notifications.filter(n=>!notifRead.includes(n.id)).length;
@@ -143,7 +186,21 @@ export default function App(){
   <nav className="bottomnav"><button className={route.name==='beranda'?'active':''} onClick={()=>navigate('beranda')}><Icon n="home"/><small>Home</small></button><button onClick={()=>navigate('profile?tab=pesanan')}><Icon n="cart"/><small>Transaksi</small></button><button onClick={()=>{setChatOpen(true);setMessages(ms=>ms.map(m=>({...m,read:true})))}}><Icon n="chat"/><small>Chat</small>{unread>0&&<em>{unread}</em>}</button><button onClick={()=>navigate('profile?tab=notifikasi')}><Icon n="bell"/><small>Notifikasi</small>{unreadNotif>0&&<em>{unreadNotif}</em>}</button><button onClick={()=>user?navigate('profile'):setAuth('login')}><Icon n="user"/><small>Akun</small></button></nav>
   <button className={'chat-gajah '+(chatLift?'lifted':'')} onClick={()=>{setChatOpen(true);setMessages(ms=>ms.map(m=>({...m,read:true})))}}><span className="chat-mascot">🐘</span><span>Chat Gajah</span>{unread>0&&<em>{unread}</em>}</button>
   {chatOpen&&<ChatPanel messages={messages} setMessages={setMessages} close={()=>setChatOpen(false)} user={user} requireAuth={requireAuth}/>}
-  {cityOpen&&<div className="overlay"><div className="dialog city-modal"><Logo/><h2>Pilih Kota</h2><p>Pesanan anda akan diproduksi di cabang sesuai Kota yang anda pilih.</p><div className="city-choices"><button onClick={()=>chooseCity('Semarang')}><Icon n="pin"/><b>Kota Semarang</b><small>Gajah Raya · Sriwijaya</small></button><button onClick={()=>chooseCity('Surakarta')}><Icon n="pin"/><b>Kota Solo (Surakarta)</b><small>Cabang Solo</small></button></div><small className="muted">#PrintMudahDariRumah</small></div></div>}
+  {cityOpen&&<div className="overlay city-overlay" onClick={closeCityModal}><div className="dialog city-modal" role="dialog" aria-modal="true" aria-labelledby="city-modal-title" onClick={e=>e.stopPropagation()}>
+   <button className="city-modal-x" aria-label="Tutup pilih kota" onClick={closeCityModal}><Icon n="x"/></button>
+   <div className="city-modal-head"><h2 id="city-modal-title">Pilih Kota</h2><p>Pilih kota untuk menampilkan produk dan layanan yang tersedia di cabang terdekat</p></div>
+   <div className="city-choices">{[
+    {value:'Semarang',title:'Kota Semarang',lines:['Jl. Gajah Raya, No 10, Gayamsari','Jl. Sriwijaya 106 - 108, Semarang Selatan'],label:'Kota Semarang'},
+    {value:'Surakarta',title:'Kota Solo (Surakarta)',lines:['Jl. Gatot Subroto, 192 D-F Kratonan, Serengan'],label:'Kota Surakarta'}
+   ].map((c,i)=><button key={c.value} type="button" aria-pressed={cityPick===c.value} className={'city-card '+(cityPick===c.value?'selected':'')} style={{'--d':(140+i*110)+'ms'} as React.CSSProperties} onClick={()=>pickCity(c.value)}>
+     <CityArt variant={c.value}/>
+     <span className="city-card-copy"><span className="city-card-title"><Icon n="pin"/>{c.title}</span>
+     <span className="city-card-addr">{c.lines.map(line=><span key={line}>{line}</span>)}</span>
+     <span className="city-card-label">{c.label}</span></span>
+     <span className="city-check" aria-hidden="true"><Icon n="check"/></span>
+    </button>)}</div>
+   <p className="city-note">*Pesanan anda akan diproduksi di cabang sesuai <b>Kota</b> yang anda pilih</p>
+  </div></div>}
   {auth&&<Auth mode={auth} close={()=>setAuth('')} switchMode={setAuth} say={say} done={(n:string,ses?:any)=>{setUser(n);if(ses)setSession(ses);setAuth('');say('Selamat datang, '+n);if(pending){const fn=pending;setPending(null);setTimeout(fn,50)}}}/>}
   {confirm&&<Confirm confirm={confirm} close={()=>setConfirm(null)}/>}
   {toast&&<div className="toast"><Icon n="check"/>{toast}</div>}
