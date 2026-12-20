@@ -170,7 +170,7 @@ export default function App(){
    {[['beranda','Beranda'],['kategorigrid','Semua Produk'],['promo','Promo'],['jam-layanan','Jam Layanan'],['tentang-kami','Tentang Kami']].map(([r,l])=><button key={r} className={'menu-link '+(route.name===r?'active':'')} onClick={()=>navigate(r)}>{l}</button>)}
    <span className="help">Pusat Bantuan:{(BRANCHES[city||'Semarang']).map(b=><button key={b.name} onClick={()=>say('WhatsApp cabang '+b.name+' masih nomor dummy demo')}>{b.name}</button>)}</span>
   </div></nav>
-  {route.name!=='beranda'&&<div className="container page-head"><h1>{pageTitle(route,product)}</h1><div className="breadcrumb"><button onClick={()=>navigate('beranda')}>Beranda</button><span>›</span><span>{pageTitle(route,product)}</span></div></div>}
+  {route.name!=='beranda'&&<div className="container page-head"><h1>{route.name==='keranjang'?'Keranjang Belanja':pageTitle(route,product)}</h1><div className="breadcrumb"><button onClick={()=>navigate('beranda')}>Beranda</button><span>›</span><span>{pageTitle(route,product)}</span></div></div>}
   <main>
   {route.name==='beranda'?<Home products={products} navigate={navigate} open={openProduct}/>
   :route.name==='kategorigrid'||route.name==='search'?<Listing key={route.raw} products={products} route={route} navigate={navigate} open={openProduct}/>
