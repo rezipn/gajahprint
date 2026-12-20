@@ -1,5 +1,6 @@
 import {useEffect,useMemo,useRef,useState} from 'react';
 import CityArt from './CityArt';
+import ProductArt from './ProductArt';
 import {supabaseEnabled,sbSelect,sbInsert,sbUpdate,sbAuth,loadSession,saveSession,sbUploadDesign} from './supabase';
 
 type Opt={label:string;mult?:number;add?:number};
@@ -67,12 +68,13 @@ function BrandBadges({items}:{items:[string,string][]}){
  return <div className="pay-badges">{items.map(([label,cls],i)=><span key={label} className={'brand-badge '+cls} style={{'--d':(i*55)+'ms'} as React.CSSProperties}>{label}</span>)}</div>}
 
 function Logo({onClick}:{onClick?:()=>void}){return <button className="logo" onClick={onClick} aria-label="Gajah Print beranda"><span className="elephant" aria-hidden="true"><svg viewBox="0 0 64 48"><path d="M13 36c-5-2-7-8-5-13 1-4 5-6 9-5 2-7 9-11 17-10 9 1 15 7 16 15l5 8c1 2-1 4-3 3l-6-2c-1 3-4 5-8 5h-3v4h-7v-4h-6v4h-7v-5z" fill="currentColor"/><circle cx="25" cy="20" r="2.2" fill="#fff"/><path d="M17 18c5 1 8 5 8 10-5 0-9-4-9-9z" fill="#fff" opacity=".85"/></svg></span><span className="logo-text"><strong>GAJAH</strong><span>PRINT</span></span></button>}
-function Placeholder({p,large=false,slide=0}:{p:Product;large?:boolean;slide?:number}){return <div className={'ph '+(large?'ph-large':'')} style={{background:`linear-gradient(${135+slide*35}deg,${p.hue},#fff 58%,#ffe4e4)`}}><span className="ph-shape"/><span className="ph-icon">{CAT_ICON[p.cat]}</span><b>{p.name}</b><small>Foto produk placeholder</small>{p.promo&&<em>-{p.promo}%</em>}</div>}
+function Placeholder({p,large=false,slide=0}:{p:Product;large?:boolean;slide?:number}){return <div className={'ph product-photo '+(large?'ph-large':'')}><ProductArt product={p} slide={slide}/>{p.promo&&<em>-{p.promo}%</em>}</div>}
 function Stars(){return <span className="stars" aria-label="rating 5">★★★★★</span>}
 function Card({p,i,open}:{p:Product;i:number;open:()=>void}){const price=p.base*(1-(p.promo||0)/100);return <article className="product-card reveal" style={{'--d':((i%5)*70)+'ms'} as React.CSSProperties}><button className="card-img" onClick={open}><Placeholder p={p}/></button><div className="card-body"><button className="card-title" onClick={open}>{p.name}</button><div className="rating"><Stars/><b>{p.rating.toFixed(1)}</b><span>({p.reviews.toLocaleString('id-ID')})</span></div><div className="price-pill"><span>Mulai dari</span><b>{rp(price)}<small>/{p.unit}</small></b></div></div></article>}
 
 export default function App(){
- const [route,setRoute]=useState<Route>(parseRoute);const [city,setCity]=useState(()=>load('gp-city',''));const [cityOpen,setCityOpen]=useState(false);const [promoOpen,setPromoOpen]=useState(false);const [cityPick,setCityPick]=useState(()=>load('gp-city','')||'Semarang');const [cityPicking,setCityPicking]=useState(false);
+ const [route,setRoute]=useState<Route>(parseRoute);const [city,setCity]=useState(()=>load('gp-city',''));const [cityOpen,setCityOpen]=useState(()=>!load('gp-city',''));const [promoOpen,setPromoOpen]=useState(false);const [cityPick,setCityPick]=useState(()=>load('gp-city','')||'Semarang');const [cityPicking,setCityPicking]=useState(false);
+ const introCityRef=useRef(!load('gp-city',''));const promoTimerRef=useRef<number|undefined>(undefined);
  const [products,setProducts]=useState<Product[]>(()=>{const old=load<any[]>('gp-products-v2',[]);return old.length?old:SEED});
  const [cart,setCart]=useState<CartItem[]>(()=>load('gp-cart',[]));const [orders,setOrders]=useState<Order[]>(()=>load('gp-orders',[]));
  const [user,setUser]=useState(()=>load('gp-user',''));const [session,setSession]=useState<any>(()=>loadSession());
@@ -93,12 +95,14 @@ export default function App(){
    const ses=loadSession();if(ses){const os=await sbSelect('orders','select=*,order_items(*)&order=created_at.desc',ses.access_token);if(Array.isArray(os)&&os.length)setOrders(os.map((o:any)=>({id:o.code||o.id,date:new Date(o.created_at).toLocaleString('id-ID'),customer:o.customer_name,phone:o.customer_phone||'',city:o.city_name||city||'Semarang',method:o.fulfillment==='pickup'?'Ambil di cabang':(o.courier||'Kirim kurir'),branch:o.branch_name||'',payment:o.payment_method||'',items:(o.order_items||[]).map((i:any)=>({key:i.id,productId:i.product_slug||'',name:i.product_name,size:i.size_label||'',material:i.material_label||'',finishing:i.finishing_label||'',side:i.side_label||'',qty:i.qty,unitPrice:Number(i.unit_price),fileName:i.design_file_path||i.design_link||'',note:i.note||''})),subtotal:Number(o.subtotal),shipping:Number(o.shipping_cost),total:Number(o.total),status:o.status,proof:o.payment_proof_path||''})));}
   }catch{/* katalog lokal tetap dipakai, status backend tidak ditampilkan ke pelanggan */}})()},[]);
  const say=(m:string)=>{setToast(m);setTimeout(()=>setToast(''),3400)};
- const chooseCity=(c:string)=>{setCity(c);save('gp-city',c);setCityOpen(false);setDrop('');say('Kota dipilih: '+c+'. Pesanan diproduksi di cabang sesuai kota yang anda pilih.')};
- const pickCity=(c:string)=>{if(cityPicking)return;setCityPick(c);setCityPicking(true);setTimeout(()=>{setCityPicking(false);chooseCity(c)},420)};
- const closeCityModal=()=>{if(cityPicking)return;if(!city){setCity(cityPick);save('gp-city',cityPick)}setCityOpen(false)};
- useEffect(()=>{if(!cityOpen)return;const f=(e:KeyboardEvent)=>{if(e.key==='Escape')closeCityModal()};addEventListener('keydown',f);return()=>removeEventListener('keydown',f)},[cityOpen,city,cityPick,cityPicking]);
  const closePromo=()=>{setPromoOpen(false);try{sessionStorage.setItem('gp-promo-seen','1')}catch{}};
- useEffect(()=>{let seen=false;try{seen=!!sessionStorage.getItem('gp-promo-seen')}catch{} if(seen)return;const t=setTimeout(()=>setPromoOpen(true),700);return()=>clearTimeout(t)},[]);
+ const showPromoSoon=()=>{let seen=false;try{seen=!!sessionStorage.getItem('gp-promo-seen')}catch{} if(seen)return;window.clearTimeout(promoTimerRef.current);promoTimerRef.current=window.setTimeout(()=>setPromoOpen(true),650)};
+ const finishIntroCity=()=>{if(!introCityRef.current)return;introCityRef.current=false;showPromoSoon()};
+ const chooseCity=(c:string)=>{let promoSeen=false;try{promoSeen=!!sessionStorage.getItem('gp-promo-seen')}catch{} setCity(c);save('gp-city',c);setCityOpen(false);setDrop('');if(promoSeen)say('Kota dipilih: '+c+'. Pesanan diproduksi di cabang sesuai kota yang anda pilih.');finishIntroCity()};
+ const pickCity=(c:string)=>{if(cityPicking)return;setCityPick(c);setCityPicking(true);setTimeout(()=>{setCityPicking(false);chooseCity(c)},420)};
+ const closeCityModal=()=>{if(cityPicking)return;if(!city){setCity(cityPick);save('gp-city',cityPick)}setCityOpen(false);finishIntroCity()};
+ useEffect(()=>{if(!cityOpen)return;const f=(e:KeyboardEvent)=>{if(e.key==='Escape')closeCityModal()};addEventListener('keydown',f);return()=>removeEventListener('keydown',f)},[cityOpen,city,cityPick,cityPicking]);
+ useEffect(()=>{if(!introCityRef.current)showPromoSoon();return()=>window.clearTimeout(promoTimerRef.current)},[]);
  useEffect(()=>{if(!promoOpen)return;const f=(e:KeyboardEvent)=>{if(e.key==='Escape')closePromo()};addEventListener('keydown',f);return()=>removeEventListener('keydown',f)},[promoOpen]);
  const cartTotal=cart.reduce((a,i)=>a+i.qty*i.unitPrice,0);const unread=messages.filter(m=>m.from==='admin'&&!m.read).length;
  const notifications=[...orders.slice(0,5).map(o=>({id:o.id,title:o.status,text:'Pesanan '+o.id+' · '+rp(o.total),route:'profile?tab=pesanan'})),{id:'promo',title:'Flash Promo',text:'Diskon produk pilihan, syarat berlaku.',route:'promo'}];
@@ -113,7 +117,7 @@ export default function App(){
   <div className="topbar"><div className="container topbar-in"><div className="top-left"><button onClick={()=>navigate('tentang-kami')}>Download Aplikasi Gajah Print</button><span className="sep"/><span>Ikuti Kami di:</span><Socials say={say}/></div>
   <div className="top-right"><button onClick={()=>navigate('cara-order')}>Cara Order</button><span>|</span><button onClick={()=>navigate('karir')}>Karir</button><span>|</span><button onClick={()=>navigate('faq')}>FAQ</button></div></div></div>
   <header className="midbar"><div className="container mid-in"><Logo onClick={()=>navigate('beranda')}/>
-   <div className="city-wrap" onClick={e=>e.stopPropagation()}><button className="city-pill" aria-haspopup="dialog" onClick={()=>{setDrop('');setCityPick(city||'Semarang');setCityOpen(true)}}><Icon n="pin"/><span>{city||'Pilih Kota'}</span><Icon n="down"/></button></div>
+   <div className="city-wrap" onClick={e=>e.stopPropagation()}><button className="city-pill" aria-haspopup="dialog" onClick={()=>{window.clearTimeout(promoTimerRef.current);introCityRef.current=true;setDrop('');setCityPick(city||'Semarang');setCityOpen(true)}}><Icon n="pin"/><span>{city||'Pilih Kota'}</span><Icon n="down"/></button></div>
    <div className="search-wrap" onClick={e=>e.stopPropagation()}><div className="search-pill"><input value={search} onFocus={()=>setDrop('search')} onChange={e=>setSearch(e.target.value)} onKeyDown={e=>e.key==='Enter'&&submitSearch()} placeholder="Mau Print Apa Hari ini?"/><button aria-label="Cari" onClick={()=>submitSearch()}><Icon n="search"/></button></div>
    {drop==='search'&&<div className="dropdown search-drop"><div className="drop-head"><b>Pencarian Terakhir</b>{history.length>0&&<button onClick={()=>setHistory([])}>Hapus semua</button>}</div>{history.length?history.map(h=><div className="history-row" key={h}><button onClick={()=>{setSearch(h);submitSearch(h)}}>{h}</button><button aria-label="Hapus riwayat" onClick={()=>setHistory(history.filter(x=>x!==h))}>×</button></div>):<p>Belum ada riwayat pencarian.</p>}<small>Populer: Print A3+ Color, MMT, Kartu Nama</small></div>}</div>
    <div className="header-icons" onClick={e=>e.stopPropagation()}>
@@ -193,6 +197,32 @@ function Confirm({confirm,close}:any){return <div className="overlay" onClick={c
 function MegaMenu({navigate,close}:any){const [active,setActive]=useState(CATS[0]);return <div className="mega-menu" onMouseLeave={close}><div className="mega-cats">{CATS.map(c=><button key={c} className={active===c?'active':''} onMouseEnter={()=>setActive(c)} onClick={()=>navigate('kategorigrid?kategori='+encodeURIComponent(c))}><span>{CAT_ICON[c]}</span>{c}<Icon n="chev"/></button>)}</div><div className="mega-subs"><b>{active}</b>{Object.entries(TAXONOMY[active]).map(([sub,items])=><div key={sub}><button className="sub-title" onClick={()=>navigate('kategorigrid?kategori='+encodeURIComponent(active)+'&sub='+encodeURIComponent(sub))}>{sub}</button>{items.map(name=><button key={name} onClick={()=>navigate('search?q='+encodeURIComponent(name))}>{name}</button>)}</div>)}</div></div>}
 
 function SectionHead({title,navigate,route='kategorigrid'}:any){return <div className="section-head reveal"><h2>{title}</h2><span className="dotted"/><button onClick={()=>navigate(route)}>Lihat Semua</button></div>}
+function ProductCarousel({items,open}:{items:Product[];open:(p:Product)=>void}){
+ const count=items.length;const viewportRef=useRef<HTMLDivElement>(null);const resumeRef=useRef<number|undefined>(undefined);
+ const [index,setIndex]=useState(count);const [step,setStep]=useState(245);const [paused,setPaused]=useState(false);const [reduced,setReduced]=useState(false);const [jump,setJump]=useState(false);
+ useEffect(()=>{setIndex(count)},[count]);
+ useEffect(()=>{const mq=matchMedia('(prefers-reduced-motion: reduce)');const update=()=>setReduced(mq.matches);update();mq.addEventListener?.('change',update);return()=>mq.removeEventListener?.('change',update)},[]);
+ useEffect(()=>{const viewport=viewportRef.current;if(!viewport)return;const measure=()=>{const slide=viewport.querySelector<HTMLElement>('.carousel-slide');if(slide)setStep(slide.offsetWidth+14)};measure();const ro='ResizeObserver' in window?new ResizeObserver(measure):null;ro?.observe(viewport);addEventListener('resize',measure);return()=>{ro?.disconnect();removeEventListener('resize',measure)}},[count]);
+ useEffect(()=>{if(paused||reduced||count<2)return;const t=setInterval(()=>{if(!document.hidden)setIndex(i=>i+1)},2000);return()=>clearInterval(t)},[paused,reduced,count]);
+ useEffect(()=>()=>window.clearTimeout(resumeRef.current),[]);
+ const pause=()=>{window.clearTimeout(resumeRef.current);setPaused(true)};
+ const resume=(delay=0)=>{window.clearTimeout(resumeRef.current);if(delay)resumeRef.current=window.setTimeout(()=>setPaused(false),delay);else setPaused(false)};
+ const normalize=()=>{if(index>=count*2||index<count){setJump(true);setIndex(i=>i>=count*2?i-count:i+count);requestAnimationFrame(()=>requestAnimationFrame(()=>setJump(false)))}};
+ if(!count)return null;
+ const loop=[...items,...items,...items];
+ return <div className="product-carousel" role="region" aria-roledescription="carousel" aria-label="Produk Pilihan"
+  onMouseEnter={pause} onMouseLeave={()=>resume()} onFocus={pause} onBlur={()=>resume()}
+  onTouchStart={pause} onTouchEnd={()=>resume(2500)} onTouchCancel={()=>resume(2500)}
+  onPointerDown={pause} onPointerUp={()=>resume(1200)} onPointerCancel={()=>resume(1200)}>
+  <div className="carousel-viewport" ref={viewportRef}>
+   <div className={'carousel-track '+(jump||reduced?'no-transition':'')} style={{transform:`translate3d(${-index*step}px,0,0)`}} onTransitionEnd={normalize}>
+    {loop.map((p,i)=>{const duplicate=i<count||i>=count*2;return <div key={i+'-'+p.id} className="carousel-slide" aria-hidden={duplicate||undefined} {...(duplicate?{inert:true} as any:{})}><Card p={p} i={i%count} open={()=>open(p)}/></div>})}
+   </div>
+  </div>
+  <button type="button" className="carousel-arrow prev" aria-label="Produk Pilihan sebelumnya" onClick={()=>setIndex(i=>i-1)}>‹</button>
+  <button type="button" className="carousel-arrow next" aria-label="Produk Pilihan berikutnya" onClick={()=>setIndex(i=>i+1)}>›</button>
+ </div>
+}
 function Home({products,navigate,open}:any){
  const [slide,setSlide]=useState(0);const [activeCat,setActiveCat]=useState(CATS[0]);
  useEffect(()=>{const t=setInterval(()=>setSlide(s=>(s+1)%4),5000);return()=>clearInterval(t)},[]);
@@ -209,7 +239,7 @@ function Home({products,navigate,open}:any){
  </section>
  <section className="container features">{[['truck','Kirim Kemanapun','Pilihan pengiriman dari instan hingga kargo.'],['shield','Berkualitas','Dicetak dengan mesin berteknologi tinggi.'],['clock','Proses Cepat','Produksi cepat, bahkan bisa ditunggu.'],['headset','Online Support','Bantuan online sesuai jam layanan.']].map(([icon,t,d],i)=><div className="feature reveal" style={{'--d':(i*70)+'ms'} as React.CSSProperties} key={t}><span><Icon n={icon}/></span><div><b>{t}</b><p>{d}</p></div></div>)}</section>
  <section className="container section"><SectionHead title="Kategori Produk" navigate={navigate}/><div className="cat-grid">{CATS.map((c,i)=><button key={c} className="cat-tile reveal" style={{'--d':((i%5)*60)+'ms'} as React.CSSProperties} onClick={()=>navigate('kategorigrid?kategori='+encodeURIComponent(c))}><span>{CAT_ICON[c]}</span>{c}</button>)}</div></section>
- <section className="band"><div className="container section"><SectionHead title="Produk Pilihan" navigate={navigate}/><div className="product-grid">{pick('pilihan').map((p:Product,i:number)=><Card key={p.id} p={p} i={i} open={()=>open(p)}/>)}</div></div></section>
+ <section className="band"><div className="container section"><SectionHead title="Produk Pilihan" navigate={navigate}/><ProductCarousel items={pick('pilihan',10)} open={open}/></div></section>
  <section className="container section"><SectionHead title="Produk Rekomendasi" navigate={navigate}/><div className="product-grid">{pick('rekomendasi').map((p:Product,i:number)=><Card key={p.id} p={p} i={i} open={()=>open(p)}/>)}</div></section>
  <section className="container section"><SectionHead title="Penunjang Bisnis Anda" navigate={navigate} route="kategorigrid?kategori=Perlengkapan%20Bisnis"/>
   <div className="business-grid reveal"><div className="business-panel">{products.filter((p:Product)=>['company-profile','lanyard','map','amplop'].includes(p.id)).map((p:Product)=><button key={p.id} className="business-card" onClick={()=>open(p)}><span>{CAT_ICON[p.cat]}</span><div><b>{p.name}</b><small>Bisnis Kit</small><strong>{rp(p.base)}/{p.unit}</strong></div></button>)}</div>
