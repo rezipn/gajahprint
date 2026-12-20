@@ -1118,3 +1118,7 @@ body:has(.cart-empty-wrap) .breadcrumb span:last-child{color:#52606d;font-weight
  .qris-choice,.payment-main,.payment-summary,.demo-ribbon,.demo-ribbon .icon,.stagger-in,.qr-card,.dummy-qr,.qr-scanline,.countdown-pill,.pay-steps li,.success-check,.success-check:before,.success-check circle,.success-check path,.confetti i,.status-slide,.timeline-step,.timeline-step.active .timeline-icon,.timeline-fill,.courier-road,.courier-truck,.courier-dot,.pickup-track,.pickup-track>span,.next-status,.demo-finished,.payment-item,.next-pulse,.status-notice,.status-notice-icon,.toast{animation:none!important}
  .success-check circle,.success-check path{stroke-dashoffset:0}.confetti{display:none}.timeline-fill,.pay-button{transition:none}
 }
+
+/* Profil mobile: grid tidak boleh melebar karena tab status panjang */
+.profile-layout>*{min-width:0}.profile-panel,.order-card{max-width:100%;overflow:hidden}.wrap-tabs{max-width:100%}
+@media(max-width:768px){.profile-layout{grid-template-columns:minmax(0,1fr)}.profile-menu,.profile-panel{width:100%;min-width:0}.wrap-tabs button{max-width:100%;white-space:normal;text-align:left}.order-card .actions{flex-wrap:wrap}.order-card .actions .btn{max-width:100%}}

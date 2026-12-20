@@ -45,7 +45,7 @@ create table if not exists public.vouchers(id uuid primary key default gen_rando
 create table if not exists public.reviews(id uuid primary key default gen_random_uuid(),product_id uuid references public.products(id) on delete cascade,order_item_id uuid references public.order_items(id),user_id uuid references auth.users(id),rating int check(rating between 1 and 5),body text,photo_path text,moderation_status text default 'pending',created_at timestamptz default now());
 create table if not exists public.chats(id uuid primary key default gen_random_uuid(),user_id uuid references auth.users(id) on delete cascade,branch_id uuid references public.branches(id),assigned_admin_id uuid,status text default 'open',created_at timestamptz default now());
 create table if not exists public.chat_messages(id uuid primary key default gen_random_uuid(),chat_id uuid references public.chats(id) on delete cascade,sender_id uuid,body text,image_path text,is_read boolean default false,created_at timestamptz default now());
-create table if not exists public.notifications(id uuid primary key default gen_random_uuid(),user_id uuid references auth.users(id) on delete cascade,title text,body text,order_id uuid references public.orders(id),is_read boolean default false,created_at timestamptz default now());
+create table if not exists public.notifications(id uuid primary key default gen_random_uuid(),user_id uuid references auth.users(id) on delete cascade,title text,body text,order_id uuid references public.orders(id) on delete cascade,is_read boolean default false,created_at timestamptz default now());
 create table if not exists public.banners(id uuid primary key default gen_random_uuid(),city_id uuid references public.cities(id),title text,subtitle text,image_url text,link_url text,position text default 'hero',sort_order int default 0,is_active boolean default true);
 create table if not exists public.pages(id uuid primary key default gen_random_uuid(),slug text unique not null,title text,body text,meta_title text,meta_description text,is_active boolean default true);
 create table if not exists public.posts(id uuid primary key default gen_random_uuid(),slug text unique not null,title text,excerpt text,body text,category text,published_at timestamptz);
@@ -103,7 +103,8 @@ create policy own_orders_insert on public.orders for insert with check(user_id=a
 drop policy if exists admin_orders_update on public.orders;
 create policy admin_orders_update on public.orders for update using(public.is_admin()) with check(public.is_admin());
 drop policy if exists admin_orders_delete on public.orders;
-create policy admin_orders_delete on public.orders for delete using(public.is_admin());
+drop policy if exists own_orders_delete on public.orders;
+create policy own_orders_delete on public.orders for delete using(user_id=auth.uid() or public.is_admin());
 drop policy if exists own_order_items on public.order_items;
 create policy own_order_items on public.order_items for select using(exists(select 1 from public.orders o where o.id=order_id and (o.user_id=auth.uid() or public.is_admin())));
 drop policy if exists own_order_items_insert on public.order_items;

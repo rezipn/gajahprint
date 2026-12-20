@@ -70,3 +70,15 @@ Role lain: `admin_cabang`, `cs`, `produksi`, `customer`.
 3. Settings → Pages → Build and deployment → Source: **GitHub Actions**.
 4. Push berikutnya otomatis deploy lewat `.github/workflows/deploy.yml`.
    Hasil: https://rezipn.github.io/gajahprint/
+
+
+## Update hapus pesanan permanen
+
+Untuk database Supabase yang sudah berjalan, jalankan sekali di SQL Editor agar pelanggan dapat menghapus pesanannya sendiri dari server (aplikasi juga menyimpan tombstone lokal agar pesanan terhapus tidak muncul lagi saat sinkronisasi):
+
+```sql
+drop policy if exists admin_orders_delete on public.orders;
+drop policy if exists own_orders_delete on public.orders;
+create policy own_orders_delete on public.orders
+  for delete using (user_id = auth.uid() or public.is_admin());
+```

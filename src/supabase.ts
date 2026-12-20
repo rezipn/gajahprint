@@ -20,7 +20,7 @@ async function req(path: string, init: RequestInit = {}, token?: string) {
 export const sbSelect = (table: string, query = 'select=*', token?: string) => req(`/rest/v1/${table}?${query}`, {}, token);
 export const sbInsert = (table: string, rows: any, token?: string) => req(`/rest/v1/${table}`, { method: 'POST', headers: { Prefer: 'return=representation' }, body: JSON.stringify(rows) }, token);
 export const sbUpdate = (table: string, query: string, patch: any, token?: string) => req(`/rest/v1/${table}?${query}`, { method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify(patch) }, token);
-export const sbDelete = (table: string, query: string, token?: string) => req(`/rest/v1/${table}?${query}`, { method: 'DELETE' }, token);
+export const sbDelete = (table: string, query: string, token?: string) => req(`/rest/v1/${table}?${query}`, { method: 'DELETE', headers: { Prefer: 'return=representation' } }, token);
 export async function sbAuth(mode: 'login' | 'daftar', email: string, password: string, name?: string): Promise<Session> {
   const data = mode === 'daftar'
     ? await req('/auth/v1/signup', { method: 'POST', body: JSON.stringify({ email, password, data: { full_name: name } }) })
