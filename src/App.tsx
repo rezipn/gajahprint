@@ -14,8 +14,8 @@ const save=(k:string,v:any)=>localStorage.setItem(k,JSON.stringify(v));
 const norm=(s:string)=>s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 
 export const TAXONOMY:Record<string,Record<string,string[]>>={
-'Print On Paper':{'Print A3+':['Print A3+ Color','Print A3+ Black White','Long Print'],'Brosur & Flyer':['Brosur A5','Brosur A4','Brosur A6','Flyer 10x21'],'Kartu & Undangan':['Kartu Nama Standart','Thank You Card','Undangan','Hang Tag'],'Buku':['Buku dan Majalah','Notebook','Buku Yasin']},
-'Print Sticker':{'Sticker A3+':['Stiker Chromo','Stiker Vinyl Glossy','Stiker Vinyl Doff'],'Sticker Cutting':['Sticker Cutting'],'UV DTF':['Stiker UV DTF Timbul'],'Sticker Per Meter':['Sticker Per Meter']},
+'Print On Paper':{'Buku & Katalog':['Buku dan Majalah'],'Print A3+':['Print A3+ Color','Print A3+ Black White','Long Print'],'Brosur & Flyer':['Brosur A5','Brosur A4','Brosur A6','Flyer 10x21'],'Kartu Nama':['Kartu Nama Standart'],'Thank You Card':['Thank You Card'],'Co Card':['Co Card'],'Hang Tag':['Hang Tag'],'Notebook':['Notebook'],'Buku Yasin':['Buku Yasin'],'Undangan dll.':['Undangan']},
+'Print Sticker':{'Sticker A3+ & Cutting':['Stiker Chromo','Stiker HVS','Stiker Craft','Stiker Vinyl Glossy','Stiker Vinyl Doff','Stiker Vinyl Transparant','Stiker Gold Glossy','Stiker Gold Doff','Stiker Silver Glossy','Stiker Silver Doff','Stiker Hologram'],'Stiker Timbul - UV DTF':['Stiker UV DTF Timbul'],'Sticker Per Meter':['Sticker Per Meter']},
 'Kalender':{'Kalender Meja':['Kalender Meja'],'Kalender Dinding':['Kalender Dinding']},
 'Spanduk & Banner':{'Spanduk':['MMT | Spanduk'],'Banner Stand':['Y Banner','Roll Up Banner'],'Paket Banner':['Paket Banner Event']},
 'Large Format':{'Poster':['Poster'],'Premium Paper':['Premium Paper'],'Backlite':['Backlite']},
@@ -31,9 +31,11 @@ const P=(id:string,name:string,cat:string,sub:string,base:number,unit:string,rev
 const SEED:Product[]=[
 P('print-a3-color','Print A3+ Color','Print On Paper','Print A3+',1700,'lembar',2835,undefined,'pilihan'),P('print-a3-bw','Print A3+ Black White','Print On Paper','Print A3+',800,'lembar',640),P('long-print','Long Print','Print On Paper','Print A3+',7000,'lembar',512),
 P('brosur-a5','Brosur A5','Print On Paper','Brosur & Flyer',190000,'paket',920,undefined,'pilihan'),P('brosur-a4','Brosur A4','Print On Paper','Brosur & Flyer',320000,'paket',410),P('brosur-a6','Brosur A6','Print On Paper','Brosur & Flyer',120000,'paket',280),P('flyer','Flyer 10x21','Print On Paper','Brosur & Flyer',150000,'paket',356,10),
-P('kartu-nama','Kartu Nama Standart','Print On Paper','Kartu & Undangan',15000,'box',1240,15,'pilihan'),P('thank-you','Thank You Card','Print On Paper','Kartu & Undangan',25000,'box',430,undefined,'bisnis'),P('undangan','Undangan','Print On Paper','Kartu & Undangan',2500,'pcs',864),P('hang-tag','Hang Tag','Print On Paper','Kartu & Undangan',35000,'pack',210),
-P('buku','Buku dan Majalah','Print On Paper','Buku',10000,'eksemplar',387),P('notebook','Notebook','Print On Paper','Buku',28000,'pcs',198),P('yasin','Buku Yasin','Print On Paper','Buku',12000,'pcs',265),
-P('stiker-chromo','Stiker Chromo','Print Sticker','Sticker A3+',3400,'lembar A3+',1382,20,'rekomendasi'),P('stiker-vinyl','Stiker Vinyl Glossy','Print Sticker','Sticker A3+',7300,'lembar A3+',741),P('stiker-doff','Stiker Vinyl Doff','Print Sticker','Sticker A3+',7300,'lembar A3+',390),P('sticker-cutting','Sticker Cutting','Print Sticker','Sticker Cutting',9000,'lembar A3+',520),P('uv-dtf','Stiker UV DTF Timbul','Print Sticker','UV DTF',30000,'lembar',298),P('sticker-meter','Sticker Per Meter','Print Sticker','Sticker Per Meter',85000,'meter',176),
+P('kartu-nama','Kartu Nama Standart','Print On Paper','Kartu Nama',15000,'box',1240,15,'pilihan'),P('thank-you','Thank You Card','Print On Paper','Thank You Card',25000,'box',430,undefined,'bisnis'),P('undangan','Undangan','Print On Paper','Undangan dll.',2500,'pcs',864),P('hang-tag','Hang Tag','Print On Paper','Hang Tag',35000,'pack',210),
+P('buku','Buku dan Majalah','Print On Paper','Buku & Katalog',10000,'eksemplar',387),P('notebook','Notebook','Print On Paper','Notebook',28000,'pcs',198),P('yasin','Buku Yasin','Print On Paper','Buku Yasin',12000,'pcs',265),
+P('stiker-chromo','Stiker Chromo','Print Sticker','Sticker A3+ & Cutting',3400,'lembar A3+',1382,20,'rekomendasi'),P('stiker-vinyl','Stiker Vinyl Glossy','Print Sticker','Sticker A3+ & Cutting',7300,'lembar A3+',741),P('stiker-doff','Stiker Vinyl Doff','Print Sticker','Sticker A3+ & Cutting',7300,'lembar A3+',390),P('sticker-cutting','Sticker Cutting','Print Sticker','Sticker A3+ & Cutting',9000,'lembar A3+',520),P('uv-dtf','Stiker UV DTF Timbul','Print Sticker','Stiker Timbul - UV DTF',30000,'lembar',298),P('sticker-meter','Sticker Per Meter','Print Sticker','Sticker Per Meter',85000,'meter',176),P('co-card','Co Card','Print On Paper','Co Card',30000,'box',164),
+P('stiker-hvs','Stiker HVS','Print Sticker','Sticker A3+ & Cutting',3000,'lembar A3+',512),P('stiker-craft','Stiker Craft','Print Sticker','Sticker A3+ & Cutting',4500,'lembar A3+',388),P('stiker-transparant','Stiker Vinyl Transparant','Print Sticker','Sticker A3+ & Cutting',8500,'lembar A3+',296),P('stiker-gold-glossy','Stiker Gold Glossy','Print Sticker','Sticker A3+ & Cutting',12000,'lembar A3+',241),P('stiker-gold-doff','Stiker Gold Doff','Print Sticker','Sticker A3+ & Cutting',12000,'lembar A3+',203),P('stiker-silver-glossy','Stiker Silver Glossy','Print Sticker','Sticker A3+ & Cutting',12000,'lembar A3+',219),P('stiker-silver-doff','Stiker Silver Doff','Print Sticker','Sticker A3+ & Cutting',12000,'lembar A3+',187),P('stiker-hologram','Stiker Hologram','Print Sticker','Sticker A3+ & Cutting',15000,'lembar A3+',428),
+
 P('kalender-meja','Kalender Meja','Kalender','Kalender Meja',35000,'pcs',476,undefined,'rekomendasi'),P('kalender-dinding','Kalender Dinding','Kalender','Kalender Dinding',18000,'pcs',332),
 P('mmt','MMT | Spanduk','Spanduk & Banner','Spanduk',20000,'m²',3885,10,'pilihan'),P('y-banner','Y Banner','Spanduk & Banner','Banner Stand',70000,'set',690,undefined,'pilihan'),P('roll-up','Roll Up Banner','Spanduk & Banner','Banner Stand',220000,'set',420),P('paket-banner','Paket Banner Event','Spanduk & Banner','Paket Banner',350000,'paket',145),
 P('poster','Poster','Large Format','Poster',45000,'lembar',260),P('premium-paper','Premium Paper','Large Format','Premium Paper',65000,'lembar',132),P('backlite','Backlite','Large Format','Backlite',95000,'m²',98),
@@ -66,6 +68,20 @@ function Socials({say,footer=false}:{say:(m:string)=>void;footer?:boolean}){
  return <span className={footer?'footer-socials':'socials'}>{['Instagram','Facebook','TikTok','YouTube'].map((name,i)=><button key={name} style={{'--i':i} as React.CSSProperties} aria-label={name} title={name} onClick={()=>say('Tautan '+name+' menunggu aset resmi klien')}><SocialIcon name={name}/></button>)}</span>}
 function BrandBadges({items}:{items:[string,string][]}){
  return <div className="pay-badges">{items.map(([label,cls],i)=><span key={label} className={'brand-badge '+cls} style={{'--d':(i*55)+'ms'} as React.CSSProperties}>{label}</span>)}</div>}
+
+function CatIcon({cat}:{cat:string}){
+ const paths:Record<string,React.ReactNode>={
+ 'Print On Paper':<><path d="M6 2.8h8L19 7.8v13.4H6z"/><path d="M14 2.8v5h5" fill="#fff" opacity=".55"/><path d="M8.6 12h6.8M8.6 15.2h6.8M8.6 18.4h4.4" stroke="#fff" strokeWidth="1.5" strokeLinecap="round"/></>,
+ 'Print Sticker':<><path d="M4 4h9.2L20 10.8V20H4z"/><path d="M13.2 4v6.8H20" fill="#fff" opacity=".5"/><path d="M4 15.5c2.4 0 4.5 2 4.5 4.5H4z" fill="#fff" opacity=".75"/></>,
+ 'Kalender':<><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 9.5h17" stroke="#fff" strokeWidth="1.6"/><path d="M7.5 3v4M16.5 3v4" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"/><circle cx="8" cy="13.5" r="1.15" fill="#fff"/><circle cx="12" cy="13.5" r="1.15" fill="#fff"/><circle cx="16" cy="13.5" r="1.15" fill="#fff"/><circle cx="8" cy="17.3" r="1.15" fill="#fff"/><circle cx="12" cy="17.3" r="1.15" fill="#fff"/></>,
+ 'Spanduk & Banner':<><path d="M5 21.5v-19" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"/><path d="M5.8 3.2c4.2-1.9 7.8 1.8 13.2-.2v9.2c-5.4 2-9-1.7-13.2.2z"/></>,
+ 'Large Format':<><rect x="3" y="4.5" width="18" height="15" rx="2"/><circle cx="8.6" cy="9.6" r="1.8" fill="#fff"/><path d="m4.5 18 5.2-5.4 3.4 3.5 2.7-2.8 3.7 4.7z" fill="#fff" opacity=".85"/></>,
+ 'Perlengkapan Bisnis':<><rect x="3" y="7.5" width="18" height="13" rx="2"/><path d="M9 7.5V6a3 3 0 0 1 3-3h0a3 3 0 0 1 3 3v1.5" fill="none" stroke="currentColor" strokeWidth="2"/><path d="M3 12.8h18" stroke="#fff" strokeWidth="1.6"/><rect x="10.2" y="11.4" width="3.6" height="2.8" rx=".6" fill="#fff"/></>,
+ 'Photography':<><path d="M4 8.2A2.2 2.2 0 0 1 6.2 6h1.7l1.7-2.6h4.8L16.1 6h1.7A2.2 2.2 0 0 1 20 8.2V18a2.2 2.2 0 0 1-2.2 2.2H6.2A2.2 2.2 0 0 1 4 18z"/><circle cx="12" cy="13.2" r="3.7" fill="#fff"/><circle cx="12" cy="13.2" r="1.9"/></>,
+ 'Merchandise':<><rect x="4" y="10" width="16" height="10.5" rx="1"/><rect x="3" y="6.8" width="18" height="3.4" rx="1"/><path d="M12 6.8v13.7" stroke="#fff" strokeWidth="1.8"/><path d="M12 6.5C9.8 6.5 8 5.3 8 3.9 8 2.7 8.9 2 10 2c1.6 0 2 2 2 4.5zm0 0c2.2 0 4-1.2 4-2.6 0-1.2-.9-1.9-2-1.9-1.6 0-2 2-2 4.5z"/></>,
+ 'Packaging':<><path d="m12 2.8 8.5 4.4v9.6L12 21.2l-8.5-4.4V7.2z"/><path d="m3.8 7.4 8.2 4.3 8.2-4.3M12 11.7v9.2" stroke="#fff" strokeWidth="1.6" fill="none"/><path d="M7.6 5.1l8.5 4.4" stroke="#fff" strokeWidth="1.6"/></>,
+ 'Offset Printing':<><path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="8" rx="2"/><rect x="7" y="13.5" width="10" height="7" rx="1" fill="#fff"/><path d="M9 16.4h6M9 18.7h4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/><circle cx="17.6" cy="11" r="1.05" fill="#fff"/></>};
+ return <svg className="cat-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{paths[cat]||paths['Print On Paper']}</svg>}
 
 function Logo({onClick}:{onClick?:()=>void}){return <button className="logo" onClick={onClick} aria-label="Gajah Print beranda"><span className="elephant" aria-hidden="true"><svg viewBox="0 0 64 48"><path d="M13 36c-5-2-7-8-5-13 1-4 5-6 9-5 2-7 9-11 17-10 9 1 15 7 16 15l5 8c1 2-1 4-3 3l-6-2c-1 3-4 5-8 5h-3v4h-7v-4h-6v4h-7v-5z" fill="currentColor"/><circle cx="25" cy="20" r="2.2" fill="#fff"/><path d="M17 18c5 1 8 5 8 10-5 0-9-4-9-9z" fill="#fff" opacity=".85"/></svg></span><span className="logo-text"><strong>GAJAH</strong><span>PRINT</span></span></button>}
 function Placeholder({p,large=false,slide=0}:{p:Product;large?:boolean;slide?:number}){return <div className={'ph product-photo '+(large?'ph-large':'')}><ProductArt product={p} slide={slide}/>{p.promo&&<em>-{p.promo}%</em>}</div>}
@@ -134,7 +150,7 @@ export default function App(){
   </div></header>
   <nav className="menubar"><div className="container menu-in" onClick={e=>e.stopPropagation()}>
    <span className="mega-wrap"><button className="choose-cat" onClick={()=>setDrop(drop==='mega'?'':'mega')}><Icon n="menu"/>Pilih Kategori<Icon n="down"/></button>
-   {drop==='mega'&&<MegaMenu navigate={navigate} close={()=>setDrop('')}/>}</span>
+   {drop==='mega'&&<MegaMenu navigate={navigate} products={products} open={openProduct} close={()=>setDrop('')}/>}</span>
    {[['beranda','Beranda'],['kategorigrid','Semua Produk'],['promo','Promo'],['jam-layanan','Jam Layanan'],['tentang-kami','Tentang Kami']].map(([r,l])=><button key={r} className={'menu-link '+(route.name===r?'active':'')} onClick={()=>navigate(r)}>{l}</button>)}
    <span className="help">Pusat Bantuan:{(BRANCHES[city||'Semarang']).map(b=><button key={b.name} onClick={()=>say('WhatsApp cabang '+b.name+' menunggu nomor resmi klien')}>{b.name}</button>)}</span>
   </div></nav>
@@ -194,7 +210,62 @@ function PromoCalendarArt(){const rows=[0,1,2,3];const cols=[0,1,2,3,4,5,6];retu
  {Array.from({length:9}).map((_,i)=><g key={i}><circle cx={134+i*11.5} cy="34" r="3.4" fill="#f8fafc" stroke="#94a3b8" strokeWidth="1.4"/></g>)}</g>
 </svg>}
 function Confirm({confirm,close}:any){return <div className="overlay" onClick={close}><div className="dialog small" onClick={e=>e.stopPropagation()}><h3>Konfirmasi</h3><p>{confirm.msg}</p><div className="actions"><button className="btn outline" onClick={close}>Batal</button><button className="btn primary" onClick={()=>{confirm.fn();close()}}>Ya, lanjutkan</button></div></div></div>}
-function MegaMenu({navigate,close}:any){const [active,setActive]=useState(CATS[0]);return <div className="mega-menu" onMouseLeave={close}><div className="mega-cats">{CATS.map(c=><button key={c} className={active===c?'active':''} onMouseEnter={()=>setActive(c)} onClick={()=>navigate('kategorigrid?kategori='+encodeURIComponent(c))}><span>{CAT_ICON[c]}</span>{c}<Icon n="chev"/></button>)}</div><div className="mega-subs"><b>{active}</b>{Object.entries(TAXONOMY[active]).map(([sub,items])=><div key={sub}><button className="sub-title" onClick={()=>navigate('kategorigrid?kategori='+encodeURIComponent(active)+'&sub='+encodeURIComponent(sub))}>{sub}</button>{items.map(name=><button key={name} onClick={()=>navigate('search?q='+encodeURIComponent(name))}>{name}</button>)}</div>)}</div></div>}
+function CategoryMenu({navigate,products,open,close,mode}:{navigate:(r:string)=>void;products:Product[];open:(p:Product)=>void;close?:()=>void;mode:'mega'|'hero'}){
+ const [activeCat,setActiveCat]=useState(CATS[0]);
+ const [activeSub,setActiveSub]=useState(Object.keys(TAXONOMY[CATS[0]])[0]);
+ const [hovering,setHovering]=useState(mode==='mega');
+ const [mobile,setMobile]=useState(false);
+ const [openCat,setOpenCat]=useState('');
+ const [openSub,setOpenSub]=useState('');
+ useEffect(()=>{const mq=matchMedia('(max-width:768px)');const upd=()=>setMobile(mq.matches);upd();mq.addEventListener?.('change',upd);return()=>mq.removeEventListener?.('change',upd)},[]);
+ const subs=Object.keys(TAXONOMY[activeCat]);
+ const items=TAXONOMY[activeCat][activeSub]||[];
+ const goCat=(c:string)=>{navigate('kategorigrid?kategori='+encodeURIComponent(c));close?.()};
+ const goSub=(c:string,sub:string)=>{navigate('kategorigrid?kategori='+encodeURIComponent(c)+'&sub='+encodeURIComponent(sub));close?.()};
+ const goProduct=(name:string)=>{const p=products.find(x=>norm(x.name)===norm(name));if(p)open(p);else navigate('search?q='+encodeURIComponent(name));close?.()};
+ const enterCat=(c:string)=>{setActiveCat(c);setActiveSub(Object.keys(TAXONOMY[c])[0])};
+ if(mobile&&mode==='mega'){
+  return <div className="cat-accordion" role="menu" aria-label="Pilih Kategori">
+   {CATS.map((c,i)=><div key={c} className={'acc-cat '+(openCat===c?'open':'')} style={{'--d':(i*30)+'ms'} as React.CSSProperties}>
+    <button type="button" className="acc-cat-head" aria-expanded={openCat===c} onClick={()=>{setOpenCat(openCat===c?'':c);setOpenSub('')}}>
+     <CatIcon cat={c}/><span>{c}</span><Icon n="chev"/></button>
+    <div className="acc-body"><div className="acc-inner">
+     <button type="button" className="acc-all" onClick={()=>goCat(c)}>Semua {c}</button>
+     {Object.entries(TAXONOMY[c]).map(([sub,prods])=><div key={sub} className={'acc-sub '+(openSub===c+'|'+sub?'open':'')}>
+      <button type="button" className="acc-sub-head" aria-expanded={openSub===c+'|'+sub} onClick={()=>setOpenSub(openSub===c+'|'+sub?'':c+'|'+sub)}>
+       <span>{sub}</span><Icon n="chev"/></button>
+      <div className="acc-body"><div className="acc-inner">
+       <button type="button" className="acc-all" onClick={()=>goSub(c,sub)}>Semua {sub}</button>
+       {prods.map(name=><button type="button" key={name} className="acc-prod" onClick={()=>goProduct(name)}>{name}</button>)}
+      </div></div>
+     </div>)}
+    </div></div>
+   </div>)}
+  </div>}
+ return <div className={'cat-menu cat-menu-'+mode+(hovering?' show-flyout':'')}
+   onMouseEnter={()=>setHovering(true)}
+   onMouseLeave={()=>{if(mode==='hero')setHovering(false);else close?.()}}
+   onFocus={()=>setHovering(true)} role="menu" aria-label="Kategori produk">
+  <div className="cat-col cat-col-main">
+   {CATS.map((c,i)=><button type="button" key={c} role="menuitem" className={'cat-row '+(activeCat===c?'active':'')}
+     style={{'--d':(i*24)+'ms'} as React.CSSProperties}
+     onMouseEnter={()=>enterCat(c)} onFocus={()=>enterCat(c)} onClick={()=>goCat(c)}>
+     <CatIcon cat={c}/><span>{c}</span><Icon n="chev"/></button>)}
+  </div>
+  <div className="cat-col cat-col-sub" key={'sub-'+activeCat}>
+   {subs.map((sub,i)=><button type="button" key={sub} role="menuitem" className={'cat-row sub-row '+(activeSub===sub?'active':'')}
+     style={{'--d':(i*24)+'ms'} as React.CSSProperties}
+     onMouseEnter={()=>setActiveSub(sub)} onFocus={()=>setActiveSub(sub)} onClick={()=>goSub(activeCat,sub)}>
+     <span>{sub}</span><Icon n="chev"/></button>)}
+  </div>
+  <div className="cat-col cat-col-prod" key={'prod-'+activeCat+'-'+activeSub}>
+   {items.map((name,i)=><button type="button" key={name} role="menuitem" className="cat-row prod-row"
+     style={{'--d':(i*24)+'ms'} as React.CSSProperties} onClick={()=>goProduct(name)}>
+     <span>{name}</span></button>)}
+  </div>
+ </div>}
+function MegaMenu({navigate,products,open,close}:any){
+ return <CategoryMenu navigate={navigate} products={products} open={open} close={close} mode="mega"/>}
 
 function SectionHead({title,navigate,route='kategorigrid'}:any){return <div className="section-head reveal"><h2>{title}</h2><span className="dotted"/><button onClick={()=>navigate(route)}>Lihat Semua</button></div>}
 function ProductCarousel({items,open}:{items:Product[];open:(p:Product)=>void}){
@@ -224,25 +295,24 @@ function ProductCarousel({items,open}:{items:Product[];open:(p:Product)=>void}){
  </div>
 }
 function Home({products,navigate,open}:any){
- const [slide,setSlide]=useState(0);const [activeCat,setActiveCat]=useState(CATS[0]);
+ const [slide,setSlide]=useState(0);
  useEffect(()=>{const t=setInterval(()=>setSlide(s=>(s+1)%4),5000);return()=>clearInterval(t)},[]);
  const pick=(tag:string,n=5)=>products.filter((p:Product)=>p.tag===tag).concat(products.filter((p:Product)=>p.tag!==tag)).slice(0,n);
  const slides=[['Print Mudah dari Rumah','Upload desain, pilih bahan, kami produksi di kota pilihanmu.'],['Spanduk & Banner Cepat','MMT, Y Banner, Roll Up untuk acara dan promosi usaha.'],['Stiker Label Kemasan','Kiss cut pola bebas untuk brand dan UMKM.'],['Perlengkapan Bisnis','Kartu nama, company profile, lanyard, map, dan amplop.']];
  return <>
  <section className="container hero-grid">
-  <aside className="cat-panel reveal">{CATS.map(c=><button key={c} className={activeCat===c?'active':''} onMouseEnter={()=>setActiveCat(c)} onClick={()=>navigate('kategorigrid?kategori='+encodeURIComponent(c))}><span>{CAT_ICON[c]}</span>{c}<Icon n="chev"/></button>)}
-   <div className="cat-flyout"><b>{activeCat}</b>{Object.entries(TAXONOMY[activeCat]).map(([sub,items])=><div key={sub}><button className="sub-title" onClick={()=>navigate('kategorigrid?kategori='+encodeURIComponent(activeCat)+'&sub='+encodeURIComponent(sub))}>{sub}</button>{items.slice(0,4).map(name=><button key={name} onClick={()=>navigate('search?q='+encodeURIComponent(name))}>{name}</button>)}</div>)}</div></aside>
+  <aside className="cat-panel reveal"><CategoryMenu navigate={navigate} products={products} open={open} mode="hero"/></aside>
   <div className="slider reveal" style={{'--d':'90ms'} as React.CSSProperties}>{slides.map(([t,d],i)=><div key={t} className={'slide '+(slide===i?'active':'')}><div className="slide-copy"><small>Banner placeholder {i+1}/4</small><h1>{t}</h1><p>{d}</p><button className="btn primary" onClick={()=>navigate('kategorigrid')}>Lihat Produk</button></div><div className="slide-art"><span>{['▤','▭','✦','▥'][i]}</span></div></div>)}
    <button className="slider-arrow prev" aria-label="Slide sebelumnya" onClick={()=>setSlide((slide+3)%4)}>‹</button><button className="slider-arrow next" aria-label="Slide berikutnya" onClick={()=>setSlide((slide+1)%4)}>›</button>
    <div className="slider-dots">{slides.map((_,i)=><button key={i} aria-label={'Slide '+(i+1)} className={slide===i?'active':''} onClick={()=>setSlide(i)}/>)}</div></div>
   <div className="side-banners reveal" style={{'--d':'180ms'} as React.CSSProperties}><button onClick={()=>navigate('promo')}><small>Banner promo placeholder</small><b>Flash Promo</b><span>Produk pilihan diskon</span></button><button onClick={()=>navigate('search?q=Stiker')}><small>Banner promo placeholder</small><b>Stiker Label</b><span>Untuk kemasan usaha</span></button></div>
  </section>
  <section className="container features">{[['truck','Kirim Kemanapun','Pilihan pengiriman dari instan hingga kargo.'],['shield','Berkualitas','Dicetak dengan mesin berteknologi tinggi.'],['clock','Proses Cepat','Produksi cepat, bahkan bisa ditunggu.'],['headset','Online Support','Bantuan online sesuai jam layanan.']].map(([icon,t,d],i)=><div className="feature reveal" style={{'--d':(i*70)+'ms'} as React.CSSProperties} key={t}><span><Icon n={icon}/></span><div><b>{t}</b><p>{d}</p></div></div>)}</section>
- <section className="container section"><SectionHead title="Kategori Produk" navigate={navigate}/><div className="cat-grid">{CATS.map((c,i)=><button key={c} className="cat-tile reveal" style={{'--d':((i%5)*60)+'ms'} as React.CSSProperties} onClick={()=>navigate('kategorigrid?kategori='+encodeURIComponent(c))}><span>{CAT_ICON[c]}</span>{c}</button>)}</div></section>
+ <section className="container section"><SectionHead title="Kategori Produk" navigate={navigate}/><div className="cat-grid">{CATS.map((c,i)=><button key={c} className="cat-tile reveal" style={{'--d':((i%5)*60)+'ms'} as React.CSSProperties} onClick={()=>navigate('kategorigrid?kategori='+encodeURIComponent(c))}><span><CatIcon cat={c}/></span>{c}</button>)}</div></section>
  <section className="band"><div className="container section"><SectionHead title="Produk Pilihan" navigate={navigate}/><ProductCarousel items={pick('pilihan',10)} open={open}/></div></section>
  <section className="container section"><SectionHead title="Produk Rekomendasi" navigate={navigate}/><div className="product-grid">{pick('rekomendasi').map((p:Product,i:number)=><Card key={p.id} p={p} i={i} open={()=>open(p)}/>)}</div></section>
  <section className="container section"><SectionHead title="Penunjang Bisnis Anda" navigate={navigate} route="kategorigrid?kategori=Perlengkapan%20Bisnis"/>
-  <div className="business-grid reveal"><div className="business-panel">{products.filter((p:Product)=>['company-profile','lanyard','map','amplop'].includes(p.id)).map((p:Product)=><button key={p.id} className="business-card" onClick={()=>open(p)}><span>{CAT_ICON[p.cat]}</span><div><b>{p.name}</b><small>Bisnis Kit</small><strong>{rp(p.base)}/{p.unit}</strong></div></button>)}</div>
+  <div className="business-grid reveal"><div className="business-panel">{products.filter((p:Product)=>['company-profile','lanyard','map','amplop'].includes(p.id)).map((p:Product)=><button key={p.id} className="business-card" onClick={()=>open(p)}><span><CatIcon cat={p.cat}/></span><div><b>{p.name}</b><small>Bisnis Kit</small><strong>{rp(p.base)}/{p.unit}</strong></div></button>)}</div>
   <div className="business-side">{products.filter((p:Product)=>['thank-you','stiker-label'].includes(p.id)).map((p:Product)=><button key={p.id} onClick={()=>open(p)}><Placeholder p={p}/><b>{p.name}</b><span>{rp(p.base)}/{p.unit}</span></button>)}</div></div></section>
  <section className="steps-band reveal"><div className="container"><h2>Cara Mudah Order Online</h2><ol className="steps">{[['1','Login / Daftar','user'],['2','Pilih Produk','box'],['3','Upload Desain','upload'],['4','Checkout','card'],['5','Pengiriman / Diambil','truck']].map(([n,t,icon],i)=><li key={n} className="step reveal" style={{'--d':(i*130)+'ms'} as React.CSSProperties}><span className="step-icon"><Icon n={icon}/><em>{n}</em></span><b>{t}</b></li>)}</ol></div></section>
  <section className="container section"><SectionHead title="Produk Offset Printing" navigate={navigate} route="kategorigrid?kategori=Offset%20Printing"/><div className="product-grid offset-grid">{products.filter((p:Product)=>p.cat==='Offset Printing').map((p:Product,i:number)=><Card key={p.id} p={p} i={i} open={()=>open(p)}/>)}</div></section>

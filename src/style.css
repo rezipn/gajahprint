@@ -324,3 +324,74 @@ footer .footer-grid>div>button.play-btn{display:inline-flex;flex-direction:row;a
 }
 @keyframes steps-line-run-y{0%{-webkit-mask-position:0 -100px;mask-position:0 -100px}28%,100%{-webkit-mask-position:0 calc(100% + 100px);mask-position:0 calc(100% + 100px)}}
 @media(prefers-reduced-motion:reduce){.steps-band.inview .step:not(:last-child):after{animation:none;opacity:0}.step,.step-icon,.step-icon .icon,.step-icon em,.step b{transition:none}.step:hover .step-icon,.step:hover .step-icon .icon,.step:hover .step-icon em,.step:hover b{transform:none}}
+
+/* Mega menu tiga tingkat: kategori > subkategori > produk (screenshot 2026-12-20) */
+.cat-icon{width:19px;height:19px;flex:0 0 auto;color:#dc3545;transition:transform .35s var(--ease)}
+.cat-tile span .cat-icon{width:27px;height:27px;color:#d32f2f}
+.business-card>span .cat-icon{width:26px;height:26px;color:#d32f2f}
+.cat-menu{color:#222;text-align:left}
+.cat-col{background:#fff}
+.cat-row{width:100%;height:35px;display:flex;align-items:center;gap:11px;padding:0 14px;text-align:left;font-size:13.5px;line-height:1.25;border-bottom:1px solid #f0f0f0;background:#fff;position:relative;animation:cat-row-in .38s var(--ease) both;animation-delay:var(--d,0ms);transition:background-color .25s var(--ease),color .25s var(--ease),padding-left .3s var(--ease)}
+.cat-row:last-child{border-bottom:0}
+.cat-row>span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cat-row .icon{width:15px;height:15px;margin-left:auto;color:#9aa0a6;flex:0 0 auto;transition:transform .3s var(--ease),color .25s var(--ease)}
+.cat-row:hover,.cat-row:focus-visible,.cat-row.active{background:#fff5f5;color:#d32f2f;padding-left:19px}
+.cat-row:hover .icon,.cat-row:focus-visible .icon,.cat-row.active .icon{color:#d32f2f;transform:translateX(3px)}
+.cat-row:hover .cat-icon,.cat-row.active .cat-icon{transform:scale(1.12) rotate(-3deg)}
+@keyframes cat-row-in{from{opacity:0;transform:translateX(-9px)}to{opacity:1;transform:none}}
+@keyframes cat-col-in{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+/* Dropdown Pilih Kategori */
+.cat-menu-mega{position:absolute;top:34px;left:0;display:flex;align-items:flex-start;z-index:70;filter:drop-shadow(0 18px 28px rgba(0,0,0,.16))}
+.cat-menu-mega .cat-col{width:240px;animation:cat-col-in .34s var(--ease) both}
+.cat-menu-mega .cat-col-main{width:220px;border-radius:0 0 0 12px;overflow:hidden}
+.cat-menu-mega .cat-col-sub{border-left:1px solid #f0f0f0;animation-delay:.05s}
+.cat-menu-mega .cat-col-prod{border-left:1px solid #f0f0f0;border-radius:0 0 12px 0;overflow:hidden;animation-delay:.1s}
+/* Panel kiri beranda: kolom 2-3 melayang di atas slider saat hover/fokus */
+.cat-panel{overflow:visible;z-index:40}
+.cat-menu-hero{position:relative;height:349px}
+.cat-menu-hero .cat-col-main{width:220px;height:349px;border-radius:0 0 10px 10px;overflow:hidden}
+.cat-menu-hero .cat-col-sub,.cat-menu-hero .cat-col-prod{position:absolute;top:0;width:240px;box-shadow:14px 16px 32px rgba(0,0,0,.14);opacity:0;visibility:hidden;pointer-events:none;transform:translateX(-14px);transition:opacity .3s var(--ease),transform .38s var(--ease),visibility 0s linear .38s}
+.cat-menu-hero .cat-col-sub{left:220px;border-left:1px solid #f0f0f0}
+.cat-menu-hero .cat-col-prod{left:460px;border-left:1px solid #f0f0f0;border-radius:0 0 12px 0;overflow:hidden;transition-delay:.06s,.06s,.44s}
+.cat-menu-hero.show-flyout .cat-col-sub,.cat-menu-hero.show-flyout .cat-col-prod{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition-delay:0s,0s,0s}
+.cat-menu-hero.show-flyout .cat-col-prod{transition-delay:.07s,.07s,0s}
+@media(max-width:1240px){.cat-menu-mega .cat-col-sub,.cat-menu-mega .cat-col-prod,.cat-menu-hero .cat-col-sub,.cat-menu-hero .cat-col-prod{width:220px}.cat-menu-hero .cat-col-prod{left:440px}}
+@media(max-width:1024px){.cat-menu-hero .cat-col-main{width:200px}.cat-menu-hero .cat-col-sub{left:200px}.cat-menu-hero .cat-col-prod{left:420px}}
+/* Mobile: accordion kategori > subkategori > produk */
+.cat-accordion{position:fixed;left:10px;right:10px;top:150px;max-height:calc(100dvh - 235px);overflow:auto;background:#fff;color:#222;border-radius:14px;box-shadow:0 22px 50px rgba(0,0,0,.25);z-index:90;padding:6px}
+.acc-cat{animation:cat-row-in .4s var(--ease) both;animation-delay:var(--d,0ms);border-bottom:1px solid #f3f3f3}
+.acc-cat:last-child{border-bottom:0}
+.acc-cat-head,.acc-sub-head{width:100%;display:flex;align-items:center;gap:11px;text-align:left;padding:13px 12px;font-size:14px;border-radius:10px;transition:background-color .25s var(--ease),color .25s var(--ease)}
+.acc-cat-head{font-weight:600}
+.acc-cat-head>span,.acc-sub-head>span{flex:1}
+.acc-cat-head .icon,.acc-sub-head .icon{width:16px;height:16px;color:#9aa0a6;transition:transform .35s var(--ease),color .25s var(--ease)}
+.acc-cat.open>.acc-cat-head,.acc-sub.open>.acc-sub-head{background:#fff5f5;color:#d32f2f}
+.acc-cat.open>.acc-cat-head .icon,.acc-sub.open>.acc-sub-head .icon{transform:rotate(90deg);color:#d32f2f}
+.acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s var(--ease)}
+.acc-cat.open>.acc-body,.acc-sub.open>.acc-body{grid-template-rows:1fr}
+.acc-inner{overflow:hidden;min-height:0}
+.acc-sub{margin-left:14px;border-left:2px solid #ffe3e3}
+.acc-sub-head{padding:11px 12px;font-size:13.5px}
+.acc-all,.acc-prod{display:block;width:calc(100% - 14px);margin-left:14px;text-align:left;padding:10px 12px;font-size:13.5px;color:#555;border-radius:9px;transition:background-color .25s var(--ease),color .25s var(--ease),transform .3s var(--ease)}
+.acc-all{color:#d32f2f;font-weight:700}
+.acc-prod:hover,.acc-all:hover{background:#fff5f5;color:#d32f2f;transform:translateX(3px)}
+@media(max-width:768px){
+ .cat-panel{display:none}
+ .hero-grid{grid-template-columns:1fr}
+ .mega-menu{position:static}
+}
+@media(prefers-reduced-motion:reduce){
+ .cat-row,.acc-cat{animation:none}
+ .cat-menu-mega .cat-col{animation:none}
+ .cat-menu-hero .cat-col-sub,.cat-menu-hero .cat-col-prod,.acc-body{transition:none}
+ .cat-row:hover,.cat-row.active{padding-left:14px}
+ .cat-row:hover .icon,.cat-row.active .icon,.cat-row:hover .cat-icon,.acc-prod:hover{transform:none}
+}
+.cat-menu-mega .cat-col-main,.cat-menu-mega .cat-col-sub{min-height:365px}
+@media(max-width:768px){
+ .menubar{overflow:visible;animation:none}
+ .menu-in{min-width:0}
+ .menu-link{display:none}
+ .choose-cat{min-width:210px}
+ .cat-accordion{top:232px;max-height:calc(100dvh - 315px)}
+}
