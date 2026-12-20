@@ -83,7 +83,8 @@ function CatIcon({cat}:{cat:string}){
  'Offset Printing':<><path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="8" rx="2"/><rect x="7" y="13.5" width="10" height="7" rx="1" fill="#fff"/><path d="M9 16.4h6M9 18.7h4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/><circle cx="17.6" cy="11" r="1.05" fill="#fff"/></>};
  return <svg className="cat-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{paths[cat]||paths['Print On Paper']}</svg>}
 
-function Logo({onClick}:{onClick?:()=>void}){return <button className="logo" onClick={onClick} aria-label="Zee Print beranda"><span className="logo-mark" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="3" y="3" width="58" height="58" rx="15" fill="#0b2a45"/><path d="M18 17h29L29 40h18v8H18l18-23H18z" fill="#b8e62e"/><path d="M47 17l8-8v8z" fill="#14a3ad"/><circle cx="52" cy="52" r="3" fill="#14a3ad"/></svg></span><span className="logo-text"><strong>ZEE</strong><span>PRINT</span></span></button>}
+function LogoMark(){return <svg viewBox="0 0 50 39" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M16.4992 2H37.5808L22.0816 24.9729H1L16.4992 2Z" fill="#007DFC"/><path d="M17.4231 27.1022L11.4199 36.0002H33.5015L49.0007 13.0273H32.7031L23.2071 27.1022H17.4231Z" fill="#007DFC" fillOpacity="0.72"/></svg>}
+function Logo({onClick}:{onClick?:()=>void}){return <button className="logo" onClick={onClick} aria-label="Zee Print beranda"><span className="logo-mark" aria-hidden="true"><LogoMark/></span><span className="logo-text"><strong>ZEE</strong><span>PRINT</span></span></button>}
 function Placeholder({p,large=false,slide=0}:{p:Product;large?:boolean;slide?:number}){return <div className={'ph product-photo '+(large?'ph-large':'')}><ProductArt product={p} slide={slide}/>{p.promo&&<em>-{p.promo}%</em>}</div>}
 function Stars(){return <span className="stars" aria-label="rating 5">★★★★★</span>}
 function Card({p,i,open}:{p:Product;i:number;open:()=>void}){const price=p.base*(1-(p.promo||0)/100);return <article className="product-card reveal" style={{'--d':((i%5)*70)+'ms'} as React.CSSProperties}><button className="card-img" onClick={open}><Placeholder p={p}/></button><div className="card-body"><button className="card-title" onClick={open}>{p.name}</button><div className="rating"><Stars/><b>{p.rating.toFixed(1)}</b><span>({p.reviews.toLocaleString('id-ID')})</span></div><div className="price-pill"><span>Mulai dari</span><b>{rp(price)}<small>/{p.unit}</small></b></div></div></article>}
@@ -95,11 +96,20 @@ export default function App(){
  const [cart,setCart]=useState<CartItem[]>(()=>load('zeeprint-cart',[]));const [orders,setOrders]=useState<Order[]>(()=>load('zeeprint-orders',[]));
  const [user,setUser]=useState(()=>load('zeeprint-user',''));const [session,setSession]=useState<any>(()=>loadSession());
  const [toast,setToast]=useState('');const [confirm,setConfirm]=useState<any>(null);const [auth,setAuth]=useState('');const [pending,setPending]=useState<null|(()=>void)>(null);
- const [drop,setDrop]=useState('');const [search,setSearch]=useState('');const [history,setHistory]=useState<string[]>(()=>load('zeeprint-search-history',[]));
- const [chatOpen,setChatOpen]=useState(false);const [chatLift,setChatLift]=useState(false);const [messages,setMessages]=useState<any[]>(()=>load('zeeprint-messages',[{from:'admin',text:'Halo, selamat datang. Ada yang bisa kami bantu?',time:'08.00',read:false}]));
+ const [drop,setDropRaw]=useState('');const [closingDrop,setClosingDrop]=useState('');const dropTimerRef=useRef<number|undefined>(undefined);const [search,setSearch]=useState('');const [history,setHistory]=useState<string[]>(()=>load('zeeprint-search-history',[]));
+ const [chatOpen,setChatOpenRaw]=useState(false);const [chatClosing,setChatClosing]=useState(false);const chatTimerRef=useRef<number|undefined>(undefined);const [chatLift,setChatLift]=useState(false);const [messages,setMessages]=useState<any[]>(()=>load('zeeprint-messages',[{from:'admin',text:'Halo, selamat datang. Ada yang bisa kami bantu?',time:'08.00',read:false}]));
  const [addresses,setAddresses]=useState<any[]>(()=>load('zeeprint-addresses',[]));const [reviews,setReviews]=useState<any[]>(()=>load('zeeprint-reviews',[]));const [notifRead,setNotifRead]=useState<string[]>(()=>load('zeeprint-notif-read',[]));
- const navigate=(path:string)=>{location.hash='#/'+path.replace(/^\//,'');setDrop('');setChatOpen(false)};
- useEffect(()=>{const f=()=>{setRoute(parseRoute());setDrop('');window.scrollTo({top:0})};addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f)},[]);
+ const setDrop=(v:string)=>{window.clearTimeout(dropTimerRef.current);
+  if(!v){if(drop){setClosingDrop(drop);setDropRaw('');dropTimerRef.current=window.setTimeout(()=>setClosingDrop(''),260)}return}
+  setClosingDrop('');setDropRaw(v);window.clearTimeout(chatTimerRef.current);setChatClosing(false);setChatOpenRaw(false)};
+ const toggleDrop=(v:string)=>setDrop(drop===v?'':v);
+ const openChat=()=>{window.clearTimeout(chatTimerRef.current);window.clearTimeout(dropTimerRef.current);setClosingDrop('');setDropRaw('');setChatClosing(false);setChatOpenRaw(true);setMessages((ms:any[])=>ms.map(m=>({...m,read:true})))};
+ const closeChat=()=>{if(!chatOpen||chatClosing)return;window.clearTimeout(chatTimerRef.current);setChatClosing(true);chatTimerRef.current=window.setTimeout(()=>{setChatOpenRaw(false);setChatClosing(false)},260)};
+ const toggleChat=()=>chatOpen?closeChat():openChat();
+ const panelOn=(n:string)=>drop===n||closingDrop===n;
+ const panelCls=(n:string,base:string)=>base+' header-panel'+(closingDrop===n?' closing':'');
+ const navigate=(path:string)=>{location.hash='#/'+path.replace(/^\//,'');window.clearTimeout(dropTimerRef.current);window.clearTimeout(chatTimerRef.current);setClosingDrop('');setDropRaw('');setChatClosing(false);setChatOpenRaw(false)};
+ useEffect(()=>{const f=()=>{setRoute(parseRoute());window.clearTimeout(dropTimerRef.current);setClosingDrop('');setDropRaw('');window.scrollTo({top:0})};addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f)},[]);
  useEffect(()=>{const els=[...document.querySelectorAll('.reveal:not(.inview)')];if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('inview'));return}
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('inview');io.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -36px'});
   els.forEach(e=>io.observe(e));return()=>io.disconnect()},[route.raw,products.length]);
@@ -120,6 +130,7 @@ export default function App(){
  useEffect(()=>{if(!cityOpen)return;const f=(e:KeyboardEvent)=>{if(e.key==='Escape')closeCityModal()};addEventListener('keydown',f);return()=>removeEventListener('keydown',f)},[cityOpen,city,cityPick,cityPicking]);
  useEffect(()=>{if(!introCityRef.current)showPromoSoon();return()=>window.clearTimeout(promoTimerRef.current)},[]);
  useEffect(()=>{if(!promoOpen)return;const f=(e:KeyboardEvent)=>{if(e.key==='Escape')closePromo()};addEventListener('keydown',f);return()=>removeEventListener('keydown',f)},[promoOpen]);
+ useEffect(()=>{const f=(e:KeyboardEvent)=>{if(e.key!=='Escape'||cityOpen||promoOpen||auth)return;if(chatOpen)closeChat();else if(drop)setDrop('')};addEventListener('keydown',f);return()=>removeEventListener('keydown',f)},[chatOpen,chatClosing,drop,cityOpen,promoOpen,auth]);
  const cartTotal=cart.reduce((a,i)=>a+i.qty*i.unitPrice,0);const unread=messages.filter(m=>m.from==='admin'&&!m.read).length;
  const notifications=[...orders.slice(0,5).map(o=>({id:o.id,title:o.status,text:'Pesanan '+o.id+' · '+rp(o.total),route:'profile?tab=pesanan'})),{id:'promo',title:'Flash Promo',text:'Diskon produk pilihan, syarat berlaku.',route:'promo'}];
  const unreadNotif=notifications.filter(n=>!notifRead.includes(n.id)).length;
@@ -135,22 +146,24 @@ export default function App(){
   <header className="midbar"><div className="container mid-in"><Logo onClick={()=>navigate('beranda')}/>
    <div className="city-wrap" onClick={e=>e.stopPropagation()}><button className="city-pill" aria-haspopup="dialog" onClick={()=>{window.clearTimeout(promoTimerRef.current);introCityRef.current=true;setDrop('');setCityPick(city||'Semarang');setCityOpen(true)}}><Icon n="pin"/><span>{city||'Pilih Kota'}</span><Icon n="down"/></button></div>
    <div className="search-wrap" onClick={e=>e.stopPropagation()}><div className="search-pill"><input value={search} onFocus={()=>setDrop('search')} onChange={e=>setSearch(e.target.value)} onKeyDown={e=>e.key==='Enter'&&submitSearch()} placeholder="Mau Print Apa Hari ini?"/><button aria-label="Cari" onClick={()=>submitSearch()}><Icon n="search"/></button></div>
-   {drop==='search'&&<div className="dropdown search-drop"><div className="drop-head"><b>Pencarian Terakhir</b>{history.length>0&&<button onClick={()=>setHistory([])}>Hapus semua</button>}</div>{history.length?history.map(h=><div className="history-row" key={h}><button onClick={()=>{setSearch(h);submitSearch(h)}}>{h}</button><button aria-label="Hapus riwayat" onClick={()=>setHistory(history.filter(x=>x!==h))}>×</button></div>):<p>Belum ada riwayat pencarian.</p>}<small>Populer: Print A3+ Color, MMT, Kartu Nama</small></div>}</div>
+   {panelOn('search')&&<div className={panelCls('search','dropdown search-drop')} role="menu" aria-label="Pencarian terakhir"><div className="drop-head"><b>Pencarian Terakhir</b>{history.length>0&&<button onClick={()=>setHistory([])}>Hapus semua</button>}</div>{history.length?history.map(h=><div className="history-row" key={h}><button onClick={()=>{setSearch(h);submitSearch(h)}}>{h}</button><button aria-label="Hapus riwayat" onClick={()=>setHistory(history.filter(x=>x!==h))}>×</button></div>):<p>Belum ada riwayat pencarian.</p>}<small>Populer: Print A3+ Color, MMT, Kartu Nama</small></div>}</div>
    <div className="header-icons" onClick={e=>e.stopPropagation()}>
-    <span className="icon-wrap"><button className="hicon" aria-label="Keranjang" onClick={()=>setDrop(drop==='cart'?'':'cart')}><Icon n="cart"/>{cart.length>0&&<em>{cart.length}</em>}</button>
-    {drop==='cart'&&<div className="dropdown mini-cart"><b>Keranjang</b>{cart.length?cart.slice(0,4).map(i=><div className="mini-row" key={i.key}><span>{i.name}<small>{i.qty} × {rp(i.unitPrice)}</small></span><b>{rp(i.qty*i.unitPrice)}</b></div>):<p>Keranjang masih kosong.</p>}<div className="mini-total"><span>Sub total</span><b>{rp(cartTotal)}</b></div><small>Biaya pengiriman dihitung saat Checkout</small><div className="drop-actions"><button className="btn outline" onClick={()=>navigate('kategorigrid')}>Lanjut Order</button><button className="btn primary" onClick={()=>navigate(cart.length?'checkout':'kategorigrid')}>{cart.length?'Checkout':'Mulai Berbelanja'}</button></div></div>}</span>
-    <span className="icon-wrap"><button className="hicon" aria-label="Notifikasi" onClick={()=>setDrop(drop==='notif'?'':'notif')}><Icon n="bell"/>{unreadNotif>0&&<em>{unreadNotif}</em>}</button>
-    {drop==='notif'&&<div className="dropdown notif-drop"><b>Notifikasi Status Order</b><div className="status-grid">{STATUSES.map(s=><span key={s}>{s}<b>{orders.filter(o=>o.status===s).length}</b></span>)}</div>{notifications.map(n=><button className="notif-row" key={n.id} onClick={()=>{setNotifRead(r=>[...new Set([...r,n.id])]);navigate(n.route)}}><b>{n.title}</b><small>{n.text}</small></button>)}<div className="promo-mini">Flash Promo produk pilihan</div></div>}</span>
-    <button className="hicon" aria-label="Chat" onClick={()=>{setChatOpen(true);setMessages(ms=>ms.map(m=>({...m,read:true})))}}><Icon n="mail"/>{unread>0&&<em>{unread}</em>}</button>
-    <button className="hicon hide-tablet" aria-label="Ulasan" onClick={()=>navigate('profile?tab=ulasan')}><Icon n="star"/></button>
+    <span className="icon-wrap"><button className={'hicon'+(drop==='cart'?' active':'')} aria-label="Keranjang" aria-haspopup="true" aria-expanded={drop==='cart'} onClick={()=>toggleDrop('cart')}><Icon n="cart"/>{cart.length>0&&<em key={cart.length} className="badge-pop">{cart.length}</em>}</button>
+    {panelOn('cart')&&<div className={panelCls('cart','dropdown mini-cart')} role="menu" aria-label="Keranjang belanja"><b>Keranjang</b>{cart.length?cart.slice(0,4).map(i=><div className="mini-row" key={i.key}><span>{i.name}<small>{i.qty} × {rp(i.unitPrice)}</small></span><b>{rp(i.qty*i.unitPrice)}</b></div>):<p>Keranjang masih kosong.</p>}<div className="mini-total"><span>Sub total</span><b>{rp(cartTotal)}</b></div><small>Biaya pengiriman dihitung saat Checkout</small><div className="drop-actions"><button className="btn outline" onClick={()=>navigate('kategorigrid')}>Lanjut Order</button><button className="btn primary" onClick={()=>navigate(cart.length?'checkout':'kategorigrid')}>{cart.length?'Checkout':'Mulai Berbelanja'}</button></div></div>}</span>
+    <span className="icon-wrap"><button className={'hicon'+(drop==='notif'?' active':'')} aria-label="Notifikasi" aria-haspopup="true" aria-expanded={drop==='notif'} onClick={()=>toggleDrop('notif')}><Icon n="bell"/>{unreadNotif>0&&<em key={unreadNotif} className="badge-pop">{unreadNotif}</em>}</button>
+    {panelOn('notif')&&<div className={panelCls('notif','dropdown notif-drop')} role="menu" aria-label="Notifikasi status order"><b>Notifikasi Status Order</b><div className="status-grid">{STATUSES.map(s=><span key={s}>{s}<b>{orders.filter(o=>o.status===s).length}</b></span>)}</div>{notifications.map(n=><button className="notif-row" key={n.id} onClick={()=>{setNotifRead(r=>[...new Set([...r,n.id])]);navigate(n.route)}}><b>{n.title}</b><small>{n.text}</small></button>)}<div className="promo-mini">Flash Promo produk pilihan</div></div>}</span>
+    <span className="icon-wrap"><button className={'hicon'+(drop==='messages'?' active':'')} aria-label="Pesan" aria-haspopup="true" aria-expanded={drop==='messages'} onClick={()=>toggleDrop('messages')}><Icon n="mail"/>{unread>0&&<em key={unread} className="badge-pop">{unread}</em>}</button>
+    {panelOn('messages')&&<div className={panelCls('messages','dropdown msg-drop')} role="menu" aria-label="Pesan masuk"><b>Pesan</b>{messages.length?[...messages].slice(-4).reverse().map((m:any,i:number)=><button className="msg-row" key={i} onClick={openChat}><span className="msg-avatar" aria-hidden="true">{m.from==='admin'?<LogoMark/>:(user?user[0]:'A')}</span><span className="msg-copy"><b>{m.from==='admin'?'Admin Zee Print':'Kamu'}{m.from==='admin'&&!m.read&&<i className="msg-dot" aria-label="belum dibaca"/>}</b><small>{m.image?'Gambar: '+m.image:m.text}</small></span><small className="msg-time">{m.time}</small></button>):<p>Belum ada pesan.</p>}<div className="drop-actions"><button className="btn primary" onClick={openChat}>Buka Chat Zee</button></div></div>}</span>
+    <span className="icon-wrap hide-tablet"><button className={'hicon'+(drop==='reviews'?' active':'')} aria-label="Ulasan" aria-haspopup="true" aria-expanded={drop==='reviews'} onClick={()=>toggleDrop('reviews')}><Icon n="star"/></button>
+    {panelOn('reviews')&&<div className={panelCls('reviews','dropdown review-drop')} role="menu" aria-label="Ulasan pelanggan"><b>Ulasan Pelanggan</b><div className="review-head"><strong>5.0</strong><span><Stars/><small>{products.reduce((a,p)=>a+p.reviews,0).toLocaleString('id-ID')} ulasan produk</small></span></div>{[...products].sort((a,b)=>b.reviews-a.reviews).slice(0,3).map(p=><button className="review-row" key={p.id} onClick={()=>openProduct(p)}><span><b>{p.name}</b><small><Stars/> {p.rating.toFixed(1)} · {p.reviews.toLocaleString('id-ID')} ulasan</small></span><Icon n="chev"/></button>)}<div className="drop-actions"><button className="btn outline" onClick={()=>navigate('profile?tab=ulasan')}>Ulasan Saya</button><button className="btn primary" onClick={()=>navigate('kategorigrid')}>Lihat Produk</button></div></div>}</span>
    </div>
-   {user?<div className="account-wrap" onClick={e=>e.stopPropagation()}><button className="btn outline account-btn" onClick={()=>setDrop(drop==='account'?'':'account')}><Icon n="user"/>{user.split(' ')[0]}</button>
-   {drop==='account'&&<div className="dropdown account-drop"><button onClick={()=>navigate('profile?tab=alamat')}>Alamat</button><button onClick={()=>navigate('profile?tab=pesanan')}>Pesanan Saya</button><button onClick={()=>navigate('profile?tab=password')}>Ubah Password</button><button onClick={()=>setConfirm({msg:'Keluar dari akun?',fn:()=>{setUser('');setSession(null);saveSession(null);navigate('beranda')}})}>Logout</button></div>}</div>
+   {user?<div className="account-wrap" onClick={e=>e.stopPropagation()}><button className={'btn outline account-btn'+(drop==='account'?' active':'')} aria-haspopup="true" aria-expanded={drop==='account'} onClick={()=>toggleDrop('account')}><Icon n="user"/>{user.split(' ')[0]}</button>
+   {panelOn('account')&&<div className={panelCls('account','dropdown account-drop')} role="menu" aria-label="Menu akun"><button onClick={()=>navigate('profile?tab=alamat')}>Alamat</button><button onClick={()=>navigate('profile?tab=pesanan')}>Pesanan Saya</button><button onClick={()=>navigate('profile?tab=password')}>Ubah Password</button><button onClick={()=>setConfirm({msg:'Keluar dari akun?',fn:()=>{setUser('');setSession(null);saveSession(null);navigate('beranda')}})}>Logout</button></div>}</div>
    :<div className="auth-btns"><button className="btn outline" onClick={()=>setAuth('login')}>Masuk</button><button className="btn primary" onClick={()=>setAuth('daftar')}>Daftar</button></div>}
   </div></header>
   <nav className="menubar"><div className="container menu-in" onClick={e=>e.stopPropagation()}>
-   <span className="mega-wrap"><button className="choose-cat" onClick={()=>setDrop(drop==='mega'?'':'mega')}><Icon n="menu"/>Pilih Kategori<Icon n="down"/></button>
-   {drop==='mega'&&<MegaMenu navigate={navigate} products={products} open={openProduct} close={()=>setDrop('')}/>}</span>
+   <span className="mega-wrap"><button className={'choose-cat'+(drop==='mega'?' active':'')} aria-haspopup="true" aria-expanded={drop==='mega'} onClick={()=>toggleDrop('mega')}><Icon n="menu"/>Pilih Kategori<Icon n="down"/></button>
+   {panelOn('mega')&&<MegaMenu navigate={navigate} products={products} open={openProduct} close={()=>setDrop('')} closing={closingDrop==='mega'}/>}</span>
    {[['beranda','Beranda'],['kategorigrid','Semua Produk'],['promo','Promo'],['jam-layanan','Jam Layanan'],['tentang-kami','Tentang Kami']].map(([r,l])=><button key={r} className={'menu-link '+(route.name===r?'active':'')} onClick={()=>navigate(r)}>{l}</button>)}
    <span className="help">Pusat Bantuan:{(BRANCHES[city||'Semarang']).map(b=><button key={b.name} onClick={()=>say('WhatsApp cabang '+b.name+' masih nomor dummy demo')}>{b.name}</button>)}</span>
   </div></nav>
@@ -167,9 +180,9 @@ export default function App(){
   :<Content route={route} products={products} navigate={navigate} open={openProduct} say={say}/>}
   </main>
   <Footer navigate={navigate} city={city||'Semarang'} say={say}/>
-  <nav className="bottomnav"><button className={route.name==='beranda'?'active':''} onClick={()=>navigate('beranda')}><Icon n="home"/><small>Home</small></button><button onClick={()=>navigate('profile?tab=pesanan')}><Icon n="cart"/><small>Transaksi</small></button><button onClick={()=>{setChatOpen(true);setMessages(ms=>ms.map(m=>({...m,read:true})))}}><Icon n="chat"/><small>Chat</small>{unread>0&&<em>{unread}</em>}</button><button onClick={()=>navigate('profile?tab=notifikasi')}><Icon n="bell"/><small>Notifikasi</small>{unreadNotif>0&&<em>{unreadNotif}</em>}</button><button onClick={()=>user?navigate('profile'):setAuth('login')}><Icon n="user"/><small>Akun</small></button></nav>
-  <button className={'chat-zee '+(chatLift?'lifted':'')} onClick={()=>{setChatOpen(true);setMessages(ms=>ms.map(m=>({...m,read:true})))}}><span className="chat-mascot" aria-hidden="true">Z</span><span>Chat Zee</span>{unread>0&&<em>{unread}</em>}</button>
-  {chatOpen&&<ChatPanel messages={messages} setMessages={setMessages} close={()=>setChatOpen(false)} user={user} requireAuth={requireAuth}/>}
+  <nav className="bottomnav"><button className={route.name==='beranda'?'active':''} onClick={()=>navigate('beranda')}><Icon n="home"/><small>Home</small></button><button onClick={()=>navigate('profile?tab=pesanan')}><Icon n="cart"/><small>Transaksi</small></button><button className={chatOpen?'active':''} aria-expanded={chatOpen} onClick={toggleChat}><Icon n="chat"/><small>Chat</small>{unread>0&&<em key={unread} className="badge-pop">{unread}</em>}</button><button onClick={()=>navigate('profile?tab=notifikasi')}><Icon n="bell"/><small>Notifikasi</small>{unreadNotif>0&&<em key={unreadNotif} className="badge-pop">{unreadNotif}</em>}</button><button onClick={()=>user?navigate('profile'):setAuth('login')}><Icon n="user"/><small>Akun</small></button></nav>
+  <button className={'chat-zee '+(chatLift?'lifted ':'')+(chatOpen?'open':'')} aria-expanded={chatOpen} onClick={toggleChat}><span className="chat-mascot" aria-hidden="true"><LogoMark/></span><span>Chat Zee</span>{unread>0&&<em key={unread} className="badge-pop">{unread}</em>}</button>
+  {chatOpen&&<ChatPanel messages={messages} setMessages={setMessages} close={closeChat} closing={chatClosing} user={user} requireAuth={requireAuth}/>}
   {cityOpen&&<div className="overlay city-overlay" onClick={closeCityModal}><div className="dialog city-modal" role="dialog" aria-modal="true" aria-labelledby="city-modal-title" onClick={e=>e.stopPropagation()}>
    <button className="city-modal-x" aria-label="Tutup pilih kota" onClick={closeCityModal}><Icon n="x"/></button>
    <div className="city-modal-head"><h2 id="city-modal-title">Pilih Kota</h2><p>Pilih kota untuk menampilkan produk dan layanan yang tersedia di cabang terdekat</p></div>
@@ -210,7 +223,7 @@ function PromoCalendarArt(){const rows=[0,1,2,3];const cols=[0,1,2,3,4,5,6];retu
  {Array.from({length:9}).map((_,i)=><g key={i}><circle cx={134+i*11.5} cy="34" r="3.4" fill="#f8fafc" stroke="#94a3b8" strokeWidth="1.4"/></g>)}</g>
 </svg>}
 function Confirm({confirm,close}:any){return <div className="overlay" onClick={close}><div className="dialog small" onClick={e=>e.stopPropagation()}><h3>Konfirmasi</h3><p>{confirm.msg}</p><div className="actions"><button className="btn outline" onClick={close}>Batal</button><button className="btn primary" onClick={()=>{confirm.fn();close()}}>Ya, lanjutkan</button></div></div></div>}
-function CategoryMenu({navigate,products,open,close,mode}:{navigate:(r:string)=>void;products:Product[];open:(p:Product)=>void;close?:()=>void;mode:'mega'|'hero'}){
+function CategoryMenu({navigate,products,open,close,mode,closing}:{navigate:(r:string)=>void;products:Product[];open:(p:Product)=>void;close?:()=>void;mode:'mega'|'hero';closing?:boolean}){
  const [activeCat,setActiveCat]=useState(CATS[0]);
  const [activeSub,setActiveSub]=useState(Object.keys(TAXONOMY[CATS[0]])[0]);
  const [hovering,setHovering]=useState(mode==='mega');
@@ -237,7 +250,7 @@ function CategoryMenu({navigate,products,open,close,mode}:{navigate:(r:string)=>
  const goProduct=(name:string)=>{const p=products.find(x=>norm(x.name)===norm(name));if(p)open(p);else navigate('search?q='+encodeURIComponent(name));close?.()};
  const enterCat=(c:string)=>{setActiveCat(c);setActiveSub(Object.keys(TAXONOMY[c])[0])};
  if(mobile&&mode==='mega'){
-  return <div className="cat-accordion" role="menu" aria-label="Pilih Kategori">
+  return <div className={'cat-accordion header-panel'+(closing?' closing':'')} role="menu" aria-label="Pilih Kategori">
    {CATS.map((c,i)=><div key={c} className={'acc-cat '+(openCat===c?'open':'')} style={{'--d':(i*30)+'ms'} as React.CSSProperties}>
     <button type="button" className="acc-cat-head" aria-expanded={openCat===c} onClick={()=>{setOpenCat(openCat===c?'':c);setOpenSub('')}}>
      <CatIcon cat={c}/><span>{c}</span><Icon n="chev"/></button>
@@ -254,7 +267,7 @@ function CategoryMenu({navigate,products,open,close,mode}:{navigate:(r:string)=>
     </div></div>
    </div>)}
   </div>}
- return <div ref={rootRef} className={'cat-menu cat-menu-'+mode+(hovering?' show-flyout':'')}
+ return <div ref={rootRef} className={'cat-menu cat-menu-'+mode+(hovering?' show-flyout':'')+(closing?' closing':'')}
    style={{'--sub-y':subY+'px','--prod-y':prodY+'px'} as React.CSSProperties}
    onMouseEnter={()=>setHovering(true)}
    onMouseLeave={()=>{if(mode==='hero')setHovering(false);else close?.()}}
@@ -277,8 +290,8 @@ function CategoryMenu({navigate,products,open,close,mode}:{navigate:(r:string)=>
      <span>{name}</span></button>)}
   </div>
  </div>}
-function MegaMenu({navigate,products,open,close}:any){
- return <CategoryMenu navigate={navigate} products={products} open={open} close={close} mode="mega"/>}
+function MegaMenu({navigate,products,open,close,closing}:any){
+ return <CategoryMenu navigate={navigate} products={products} open={open} close={close} mode="mega" closing={closing}/>}
 
 function SectionHead({title,navigate,route='kategorigrid'}:any){return <div className="section-head reveal"><h2>{title}</h2><span className="dotted"/><button onClick={()=>navigate(route)}>Lihat Semua</button></div>}
 function ProductCarousel({items,open}:{items:Product[];open:(p:Product)=>void}){
@@ -477,7 +490,7 @@ function ChatMessages({messages,setMessages,from}:any){const [text,setText]=useS
  if(from==='customer')setTimeout(()=>setMessages((ms:any[])=>[...ms,{from:'admin',text:'Terima kasih, pesan diterima. Admin akan membalas sesuai jam layanan.',time:new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}),read:false}]),700)};
  return <div className="chat-box"><div className="chat-messages">{messages.map((m:any,i:number)=><div key={i} className={'bubble '+(m.from===from?'mine':'theirs')}>{m.image&&<div className="chat-image">Gambar: {m.image}</div>}{m.text}<small>{m.time}</small></div>)}</div>
  <div className="chat-input"><label className="attach">＋<input type="file" accept="image/*" hidden onChange={e=>{const n=e.target.files?.[0]?.name;if(n)setMessages([...messages,{from,text:'',image:n,time:'baru',read:true}])}}/></label><input value={text} onChange={e=>setText(e.target.value)} onKeyDown={e=>e.key==='Enter'&&send()} placeholder="Tulis pesan..."/><button className="btn primary" onClick={send}>Kirim</button></div></div>}
-function ChatPanel({messages,setMessages,close,user,requireAuth}:any){return <div className="chat-panel"><div className="chat-head"><span className="chat-avatar" aria-hidden="true">Z</span><div><b>Chat Zee</b><small>Online sesuai jam layanan</small></div><button onClick={close}><Icon n="x"/></button></div>
+function ChatPanel({messages,setMessages,close,closing,user,requireAuth}:any){return <div className={'chat-panel header-panel'+(closing?' closing':'')} role="dialog" aria-label="Chat Zee"><div className="chat-head"><span className="chat-avatar" aria-hidden="true"><LogoMark/></span><div><b>Chat Zee</b><small>Online sesuai jam layanan</small></div><button aria-label="Tutup chat" onClick={close}><Icon n="x"/></button></div>
  {user?<ChatMessages messages={messages} setMessages={setMessages} from="customer"/>:<div className="empty">Masuk dulu untuk chat dengan admin.<button className="btn primary" onClick={()=>requireAuth(()=>{})}>Masuk / Daftar</button></div>}</div>}
 function Auth({mode,close,switchMode,done,say}:any){const [f,setF]=useState({name:'',phone:'',email:'',pass:'',agree:false});const [err,setErr]=useState('');const [busy,setBusy]=useState(false);const [forgot,setForgot]=useState(false);
  const submit=async()=>{if(forgot){say('Link reset password dikirim, berlaku 1 jam');close();return}

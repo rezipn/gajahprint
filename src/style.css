@@ -504,3 +504,91 @@ footer .logo-mark,footer .logo-mark svg{width:38px;height:38px}
 footer .logo-text{font-size:20px;white-space:nowrap}
 footer .footer-grid>div>button.logo{display:flex;align-items:center}
 @media(max-width:480px){.side-banners button{height:auto;min-height:104px;padding:16px 18px}}
+
+/* Panel header: pop dari ikon, isi stagger, tutup halus */
+@keyframes header-panel-in{0%{opacity:0;transform:translateY(-8px) scale(.9)}55%{opacity:1;transform:translateY(2px) scale(1.02)}100%{opacity:1;transform:none}}
+@keyframes header-panel-out{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-6px) scale(.93)}}
+@keyframes panel-item-in{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+@keyframes badge-pop{0%{transform:scale(.3)}55%{transform:scale(1.45)}100%{transform:scale(1)}}
+@keyframes chat-panel-in{0%{opacity:0;transform:translateY(22px) scale(.9)}55%{opacity:1;transform:translateY(-3px) scale(1.015)}100%{opacity:1;transform:none}}
+@keyframes chat-panel-out{from{opacity:1;transform:none}to{opacity:0;transform:translateY(16px) scale(.93)}}
+.dropdown.header-panel{transform-origin:top right;animation:header-panel-in .36s var(--ease) both;max-height:calc(100dvh - 170px);overflow-y:auto;overscroll-behavior:contain}
+.dropdown.search-drop.header-panel,.dropdown.account-drop.header-panel{transform-origin:top left}
+.dropdown.account-drop.header-panel{transform-origin:top right}
+.dropdown.header-panel.closing{animation:header-panel-out .24s var(--ease) both;pointer-events:none}
+.dropdown.header-panel>*{animation:panel-item-in .38s var(--ease) both}
+.dropdown.header-panel>*:nth-child(1){animation-delay:.04s}
+.dropdown.header-panel>*:nth-child(2){animation-delay:.09s}
+.dropdown.header-panel>*:nth-child(3){animation-delay:.14s}
+.dropdown.header-panel>*:nth-child(4){animation-delay:.19s}
+.dropdown.header-panel>*:nth-child(5){animation-delay:.24s}
+.dropdown.header-panel>*:nth-child(6){animation-delay:.29s}
+.dropdown.header-panel>*:nth-child(n+7){animation-delay:.34s}
+.dropdown.header-panel.closing>*{animation:none}
+.dropdown.header-panel .status-grid span{animation:panel-item-in .36s var(--ease) both}
+.dropdown.header-panel .status-grid span:nth-child(2){animation-delay:.12s}
+.dropdown.header-panel .status-grid span:nth-child(3){animation-delay:.17s}
+.dropdown.header-panel .status-grid span:nth-child(4){animation-delay:.22s}
+.hicon.active{background:var(--zee-mint);color:var(--zee-teal-dark);transform:translateY(-1.5px) scale(1.08)}
+.hicon.active .icon{transform:scale(1.08) rotate(-4deg)}
+.hicon .icon{transition:transform .3s var(--ease)}
+.account-btn.active{background:var(--zee-mint);box-shadow:0 6px 16px rgba(14,124,134,.18)}
+.choose-cat.active{background:rgba(184,230,46,.28)}
+.badge-pop{animation:badge-pop .45s var(--ease) both}
+.msg-row,.review-row{width:100%;display:flex;align-items:center;gap:10px;text-align:left;padding:9px;border-radius:10px;transition:background-color .22s var(--ease),transform .28s var(--ease)}
+.msg-row:hover,.review-row:hover{background:#eff9f6;transform:translateX(3px)}
+.msg-avatar{width:36px;height:36px;flex:0 0 auto;border-radius:50%;background:linear-gradient(135deg,var(--zee-lime),#8fce1d);color:var(--zee-navy);display:grid;place-items:center;font-weight:800}
+.msg-copy{flex:1;min-width:0;display:grid}
+.msg-copy b{display:flex;align-items:center;gap:6px;font-size:13.5px}
+.msg-copy small{color:#6b7c8c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msg-dot{width:8px;height:8px;border-radius:50%;background:var(--zee-teal);flex:0 0 auto}
+.msg-time{color:#93a5b3;flex:0 0 auto}
+.msg-drop .drop-actions .btn{flex:1}
+.review-head{display:flex;align-items:center;gap:12px;background:#eff9f6;border-radius:11px;padding:10px 12px;margin-bottom:6px}
+.review-head strong{font-size:28px;color:var(--zee-navy);line-height:1}
+.review-head span{display:grid;gap:1px}
+.review-head small{color:#6b7c8c}
+.review-row>span{flex:1;min-width:0;display:grid}
+.review-row small{color:#6b7c8c}
+.review-row>.icon{width:16px;color:#9aa0a6;flex:0 0 auto}
+.review-drop .drop-actions{margin-top:10px}
+.review-drop .drop-actions .btn{flex:1}
+.cat-menu-mega.closing{animation:header-panel-out .24s var(--ease) both;transform-origin:top left;pointer-events:none}
+.cat-accordion.header-panel{transform-origin:top left;animation:header-panel-in .36s var(--ease) both}
+.cat-accordion.header-panel.closing{animation:header-panel-out .24s var(--ease) both;pointer-events:none}
+.chat-panel.header-panel{transform-origin:bottom right;animation:chat-panel-in .4s var(--ease) both}
+.chat-panel.header-panel.closing{animation:chat-panel-out .24s var(--ease) both;pointer-events:none}
+.chat-panel .chat-head{animation:panel-item-in .38s var(--ease) .05s both}
+.chat-panel .chat-box,.chat-panel>.empty{animation:panel-item-in .4s var(--ease) .12s both}
+.chat-panel .bubble{animation:panel-item-in .38s var(--ease) both}
+.chat-panel .bubble:nth-child(2){animation-delay:.1s}
+.chat-panel .bubble:nth-child(3){animation-delay:.16s}
+.chat-panel .bubble:nth-child(n+4){animation-delay:.2s}
+.chat-panel.closing .chat-head,.chat-panel.closing .chat-box,.chat-panel.closing>.empty,.chat-panel.closing .bubble{animation:none}
+.chat-zee.open{background:var(--zee-mint);border-color:var(--zee-lime)}
+.chat-zee.open .chat-mascot{transform:scale(1.12) rotate(-6deg)}
+@media(max-width:768px){
+ .dropdown.header-panel{width:min(320px,calc(100vw - 24px));max-height:calc(100dvh - 250px)}
+ .dropdown.search-drop.header-panel{width:100%;min-width:0}
+ .chat-panel.header-panel{width:calc(100vw - 28px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .dropdown.header-panel,.dropdown.header-panel>*,.dropdown.header-panel .status-grid span,.cat-menu-mega.closing,.cat-accordion.header-panel,.chat-panel.header-panel,.chat-panel .chat-head,.chat-panel .chat-box,.chat-panel>.empty,.chat-panel .bubble,.badge-pop{animation:none}
+ .hicon.active,.msg-row:hover,.review-row:hover{transform:none}
+}
+
+/* Logo Zee Print: mark SVG kiriman Rezi, biru #007DFC */
+:root{--zee-blue:#007dfc}
+.logo-mark{width:46px;height:36px;filter:drop-shadow(0 5px 10px rgba(0,125,252,.28))}
+.logo-mark svg{width:46px;height:36px}
+.logo-text strong{color:var(--zee-blue)}
+.logo-text span{color:var(--zee-navy)}
+footer .logo-mark,footer .logo-mark svg{width:40px;height:32px}
+footer .logo-text strong{color:#3395fd}
+footer .logo-text span{color:#fff}
+.admin-shell aside .logo-text strong{color:#3395fd}
+.admin-shell aside .logo-text span{color:#fff}
+.chat-mascot,.chat-avatar,.msg-avatar{background:#e8f3fe;color:var(--zee-blue)}
+.chat-mascot svg,.chat-avatar svg,.msg-avatar svg{width:24px;height:19px;display:block}
+@media(max-width:1024px){.logo-mark,.logo-mark svg{width:40px;height:32px}}
+@media(max-width:480px){.logo-mark,.logo-mark svg{width:36px;height:28px}}
