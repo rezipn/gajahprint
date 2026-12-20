@@ -1,7 +1,7 @@
 import {useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import CityArt from './CityArt';
 import ProductArt from './ProductArt';
-import {supabaseEnabled,sbSelect,sbInsert,sbUpdate,sbAuth,loadSession,saveSession,sbUploadDesign} from './supabase';
+import {supabaseEnabled,sbSelect,sbInsert,sbUpdate,sbAuth,loadSession,saveSession,sbUploadDesign,sbGoogleEnabled,sbGoogleUrl,sbResetPassword,sbUser,parseOAuthCallback} from './supabase';
 
 type Opt={label:string;mult?:number;add?:number};
 type Product={id:string;name:string;cat:string;sub:string;base:number;unit:string;rating:number;reviews:number;desc:string;eta:string;promo?:number;hue:string;tag?:string};
@@ -110,6 +110,9 @@ export default function App(){
  const panelCls=(n:string,base:string)=>base+' header-panel'+(closingDrop===n?' closing':'');
  const navigate=(path:string)=>{location.hash='#/'+path.replace(/^\//,'');window.clearTimeout(dropTimerRef.current);window.clearTimeout(chatTimerRef.current);setClosingDrop('');setDropRaw('');setChatClosing(false);setChatOpenRaw(false)};
  useEffect(()=>{const f=()=>{setRoute(parseRoute());window.clearTimeout(dropTimerRef.current);setClosingDrop('');setDropRaw('');window.scrollTo({top:0})};addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f)},[]);
+ useEffect(()=>{const cb=parseOAuthCallback();if(!cb)return;window.history.replaceState(null,'',location.pathname+'#/beranda');setRoute(parseRoute());
+  if(cb.error){say('Login Google gagal: '+cb.error);return}
+  (async()=>{try{const u=await sbUser(cb.session.access_token);const ses={...cb.session,user:u};saveSession(ses);setSession(ses);const n=u.user_metadata?.full_name||u.user_metadata?.name||u.email?.split('@')[0]||'Pengguna';setUser(n);save('zeeprint-user',n);say('Selamat datang, '+n)}catch{say('Login Google gagal, coba lagi ya')}})()},[]);
  useEffect(()=>{const els=[...document.querySelectorAll('.reveal:not(.inview)')];if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('inview'));return}
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('inview');io.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -36px'});
   els.forEach(e=>io.observe(e));return()=>io.disconnect()},[route.raw,products.length]);
@@ -492,21 +495,39 @@ function ChatMessages({messages,setMessages,from}:any){const [text,setText]=useS
  <div className="chat-input"><label className="attach">＋<input type="file" accept="image/*" hidden onChange={e=>{const n=e.target.files?.[0]?.name;if(n)setMessages([...messages,{from,text:'',image:n,time:'baru',read:true}])}}/></label><input value={text} onChange={e=>setText(e.target.value)} onKeyDown={e=>e.key==='Enter'&&send()} placeholder="Tulis pesan..."/><button className="btn primary" onClick={send}>Kirim</button></div></div>}
 function ChatPanel({messages,setMessages,close,closing,user,requireAuth}:any){return <div className={'chat-panel header-panel'+(closing?' closing':'')} role="dialog" aria-label="Chat Zee"><div className="chat-head"><span className="chat-avatar" aria-hidden="true"><LogoMark/></span><div><b>Chat Zee</b><small>Online sesuai jam layanan</small></div><button aria-label="Tutup chat" onClick={close}><Icon n="x"/></button></div>
  {user?<ChatMessages messages={messages} setMessages={setMessages} from="customer"/>:<div className="empty">Masuk dulu untuk chat dengan admin.<button className="btn primary" onClick={()=>requireAuth(()=>{})}>Masuk / Daftar</button></div>}</div>}
-function Auth({mode,close,switchMode,done,say}:any){const [f,setF]=useState({name:'',phone:'',email:'',pass:'',agree:false});const [err,setErr]=useState('');const [busy,setBusy]=useState(false);const [forgot,setForgot]=useState(false);
- const submit=async()=>{if(forgot){say('Link reset password dikirim, berlaku 1 jam');close();return}
-  if(mode==='daftar'&&(!f.name||!f.phone||!f.agree)){setErr('Lengkapi nama, No Telpon/WA, dan persetujuan S&K');return}
-  if(!f.email||f.pass.length<6){setErr('Email wajib dan password minimal 6 karakter');return}
+function GoogleG(){return <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.6 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>}
+function Auth({mode,close,switchMode,done,say}:any){const [f,setF]=useState({name:'',phone:'',email:'',pass:'',agree:false});const [err,setErr]=useState('');const [busy,setBusy]=useState(false);const [gBusy,setGBusy]=useState(false);const [forgot,setForgot]=useState(false);const [showPass,setShowPass]=useState(false);
+ const submit=async()=>{setErr('');
+  if(forgot){if(!/^\S+@\S+\.\S+$/.test(f.email)){setErr('Masukkan email yang valid untuk menerima link reset.');return}
+   setBusy(true);try{if(supabaseEnabled)await sbResetPassword(f.email);say('Link reset password dikirim ke '+f.email+', berlaku 1 jam');close()}catch(e:any){setErr(e.message)}finally{setBusy(false)}return}
+  if(mode==='daftar'&&(!f.name||!f.phone||!f.agree)){setErr('Lengkapi nama, No Telpon/WA, dan persetujuan S&K.');return}
+  if(!/^\S+@\S+\.\S+$/.test(f.email)||f.pass.length<6){setErr('Email harus valid dan password minimal 6 karakter.');return}
   if(!supabaseEnabled){done(f.name||f.email.split('@')[0]);return}
   setBusy(true);try{const ses=await sbAuth(mode,f.email,f.pass,f.name);done(f.name||ses.user.user_metadata?.full_name||f.email.split('@')[0],ses)}catch(e:any){setErr(e.message)}finally{setBusy(false)}};
- return <div className="overlay" onClick={close}><div className="dialog auth-dialog" onClick={e=>e.stopPropagation()}><button className="dialog-x" onClick={close}><Icon n="x"/></button><Logo/><h2>{forgot?'Lupa Password':mode==='login'?'Masuk':'Daftar'}</h2>
- {mode==='daftar'&&!forgot&&<><label>Nama Lengkap<input value={f.name} onChange={e=>setF({...f,name:e.target.value})}/></label><label>No Telpon / WA<input value={f.phone} onChange={e=>setF({...f,phone:e.target.value})}/></label></>}
- <label>Email<input value={f.email} onChange={e=>setF({...f,email:e.target.value})}/></label>
- {!forgot&&<label>Password<input type="password" value={f.pass} onChange={e=>setF({...f,pass:e.target.value})} placeholder="Minimal 6 karakter"/></label>}
- {mode==='daftar'&&!forgot&&<label className="check"><input type="checkbox" checked={f.agree} onChange={e=>setF({...f,agree:e.target.checked})}/>Saya menyetujui Syarat & Ketentuan</label>}
- {err&&<p className="error">{err}</p>}<button className="btn primary full big" disabled={busy} onClick={submit}>{busy?'Memproses...':forgot?'Kirim Link Reset':mode==='login'?'Masuk':'Daftar'}</button>
- {!forgot&&mode==='login'&&<button className="text-link" onClick={()=>setForgot(true)}>Lupa password?</button>}
- <button className="text-link" onClick={()=>{setForgot(false);switchMode(mode==='login'?'daftar':'login')}}>{mode==='login'?'Belum punya akun? Daftar':'Sudah punya akun? Masuk'}</button></div></div>}
-
+ const google=async()=>{setErr('');if(!supabaseEnabled){setErr('Login Google belum aktif di demo ini.');return}
+  setGBusy(true);const on=await sbGoogleEnabled();if(!on){setGBusy(false);setErr('Login Google belum aktif. Aktifkan provider Google di Supabase Auth → Providers, lalu coba lagi.');return}
+  window.location.href=sbGoogleUrl()};
+ const title=forgot?'Lupa Password':mode==='login'?'Selamat Datang':'Buat Akun';
+ const sub=forgot?'Masukkan email akunmu, kami kirim link untuk membuat password baru.':mode==='login'?'Masuk untuk melanjutkan pesanan dan memantau status produksi.':'Daftar untuk mulai order dan memantau status produksi.';
+ return <div className="overlay auth-overlay" onClick={close}><div className="dialog auth-dialog" role="dialog" aria-modal="true" aria-label={title} onClick={e=>e.stopPropagation()}>
+  <button className="dialog-x auth-x" aria-label="Tutup" onClick={close}><Icon n="x"/></button>
+  <div className="auth-head"><Logo/><h2>{title}</h2><p>{sub}</p></div>
+  {!forgot&&<div className="auth-tabs" role="tablist"><button role="tab" aria-selected={mode==='login'} className={mode==='login'?'active':''} onClick={()=>{setErr('');switchMode('login')}}>Masuk</button><button role="tab" aria-selected={mode==='daftar'} className={mode==='daftar'?'active':''} onClick={()=>{setErr('');switchMode('daftar')}}>Daftar</button></div>}
+  <div className="auth-body" key={forgot?'forgot':mode}>
+  {mode==='daftar'&&!forgot&&<><label>Nama Lengkap<input autoComplete="name" placeholder="Nama sesuai KTP" value={f.name} onChange={e=>setF({...f,name:e.target.value})}/></label><label>No Telpon / WA<input autoComplete="tel" inputMode="tel" placeholder="08xxxxxxxxxx" value={f.phone} onChange={e=>setF({...f,phone:e.target.value})}/></label></>}
+  <label>Email<input type="email" autoComplete="email" placeholder="nama@email.com" value={f.email} onChange={e=>setF({...f,email:e.target.value})} onKeyDown={e=>e.key==='Enter'&&submit()}/></label>
+  {!forgot&&<label>Password<span className="pass-wrap"><input type={showPass?'text':'password'} autoComplete={mode==='login'?'current-password':'new-password'} value={f.pass} onChange={e=>setF({...f,pass:e.target.value})} onKeyDown={e=>e.key==='Enter'&&submit()} placeholder="Minimal 6 karakter"/><button type="button" className="pass-toggle" onClick={()=>setShowPass(!showPass)}>{showPass?'Sembunyikan':'Lihat'}</button></span></label>}
+  {!forgot&&mode==='login'&&<div className="auth-forgot"><button className="text-link" onClick={()=>{setErr('');setForgot(true)}}>Lupa password?</button></div>}
+  {mode==='daftar'&&!forgot&&<label className="check"><input type="checkbox" checked={f.agree} onChange={e=>setF({...f,agree:e.target.checked})}/>Saya menyetujui Syarat &amp; Ketentuan</label>}
+  {err&&<p className="error auth-error" role="alert">{err}</p>}
+  <button className="btn primary full big auth-submit" disabled={busy||gBusy} onClick={submit}>{busy?'Memproses...':forgot?'Kirim Link Reset':mode==='login'?'Masuk':'Daftar'}</button>
+  {!forgot&&<><div className="auth-divider"><span>atau</span></div>
+  <button className="btn google-btn full big" disabled={busy||gBusy} onClick={google}><GoogleG/>{gBusy?'Menghubungkan ke Google...':'Lanjut dengan Google'}</button></>}
+  </div>
+  <p className="auth-switch">{forgot?<><span>Ingat passwordmu?</span><button className="text-link" onClick={()=>{setErr('');setForgot(false);switchMode('login')}}>Kembali Masuk</button></>
+   :mode==='login'?<><span>Belum punya akun?</span><button className="text-link" onClick={()=>{setErr('');switchMode('daftar')}}>Daftar</button></>
+   :<><span>Sudah punya akun?</span><button className="text-link" onClick={()=>{setErr('');switchMode('login')}}>Masuk</button></>}</p>
+ </div></div>}
 function Content({route,products,navigate,open,say}:any){
  if(route.name==='promo')return <section className="container section"><div className="flash-banner static"><span><small>Flash Promo dummy Zee Print</small><b>Flash Promo</b><em>Diskon produk pilihan. Voucher demo ZEE10 dan HEMAT25 dapat dicoba di keranjang.</em></span></div><div className="product-grid">{products.filter((p:Product)=>p.promo).slice(0,10).map((p:Product,i:number)=><Card key={p.id} p={p} i={i} open={()=>open(p)}/>)}</div></section>;
  if(route.name==='jam-layanan')return <section className="container narrow"><div className="panel"><div className="row"><span>Senin–Jumat</span><b>08:00–00:00</b></div><div className="row"><span>Sabtu–Minggu</span><b>08:00–20:00</b></div><div className="row"><span>Libur Nasional</span><b className="red">Tetap buka</b></div>{Object.entries(BRANCHES).map(([city,bs])=><div key={city}><h3>{city}</h3>{bs.map(b=><div className="row" key={b.name}><span>{b.name}<small>{b.addr}</small></span><b>{b.phone}</b></div>)}</div>)}</div></section>;

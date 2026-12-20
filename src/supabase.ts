@@ -34,3 +34,27 @@ export async function sbUploadDesign(file: File, userId: string, token: string) 
   if (!r.ok) throw new Error('Upload desain gagal (' + r.status + ')');
   return path;
 }
+
+export async function sbGoogleEnabled(): Promise<boolean> {
+  if (!supabaseEnabled) return false;
+  try { const s = await req('/auth/v1/settings'); return Boolean(s?.external?.google); } catch { return false; }
+}
+export function sbGoogleUrl(): string {
+  const redirect = window.location.origin + window.location.pathname;
+  return `${URL_}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(redirect)}`;
+}
+export async function sbResetPassword(email: string) {
+  const redirect = window.location.origin + window.location.pathname;
+  return req('/auth/v1/recover', { method: 'POST', body: JSON.stringify({ email, redirect_to: redirect }) });
+}
+export const sbUser = (token: string) => req('/auth/v1/user', {}, token);
+export function parseOAuthCallback(): { session?: any; error?: string } | null {
+  const hash = window.location.hash.replace(/^#\/?/, '');
+  const hp = new URLSearchParams(hash);
+  const qp = new URLSearchParams(window.location.search);
+  const err = hp.get('error_description') || qp.get('error_description') || hp.get('error') || qp.get('error');
+  if (err) return { error: decodeURIComponent(err.replace(/\+/g, ' ')) };
+  const access_token = hp.get('access_token');
+  if (!access_token) return null;
+  return { session: { access_token, refresh_token: hp.get('refresh_token') || '', expires_in: Number(hp.get('expires_in') || 3600), token_type: hp.get('token_type') || 'bearer', user: null } };
+}
