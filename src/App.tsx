@@ -461,7 +461,7 @@ function Cart({cart,setCart,navigate,setConfirm,total,city,products}:any){
  useEffect(()=>{if(!modal)return;const f=(e:KeyboardEvent)=>{if(e.key==='Escape')setModal('')};addEventListener('keydown',f);return()=>removeEventListener('keydown',f)},[modal]);
  const shipping=method==='Ambil di Toko'?0:courier.includes('Instan')?25000:courier.includes('Kargo')?45000:15000;
  const apply=()=>{const code=voucher.trim().toUpperCase();if(code==='ZEE10'&&total>=50000){setDiscount(Math.min(50000,total*.1));setMsg('Voucher ZEE10 aktif')}else if(code==='HEMAT25'&&total>=200000){setDiscount(25000);setMsg('Voucher HEMAT25 aktif')}else{setDiscount(0);setMsg('Kode tidak valid atau minimum belanja belum tercapai')}};
- if(!cart.length)return <section className="container narrow"><div className="empty">Keranjang masih kosong.<button className="btn primary" onClick={()=>navigate('kategorigrid')}>Mulai Berbelanja</button></div></section>;
+ if(!cart.length)return <section className="container cart-empty-wrap"><div className="panel cart-empty"><span className="cart-empty-icon"><Icon n="cart"/></span><h2>Keranjang Anda Kosong</h2><p>Belum ada produk di keranjang. Yuk, mulai pilih kebutuhan cetak Anda.</p><button className="btn primary" onClick={()=>navigate('kategorigrid')}>Mulai Berbelanja</button></div></section>;
  const goCheckout=()=>{setModal('');navigate('checkout?discount='+discount+'&branch='+encodeURIComponent(branch)+'&method='+encodeURIComponent(method)+'&courier='+encodeURIComponent(courier))};
  const choosePack=(withPack:boolean)=>{
   setCart((c:CartItem[])=>{

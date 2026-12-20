@@ -932,3 +932,75 @@ body:has(.cart-layout) .breadcrumb span:last-child{color:#52606d;font-weight:500
  .cart-trash{margin:0}
 }
 @media(max-width:560px){.cart-table{min-width:0;width:100%}.cart-prod{min-width:0}.cart-note{max-width:100%}}
+
+/* Keranjang: container 1210 mengikuti audit, tema hijau Zee Print */
+body:has(.cart-layout),body:has(.cart-empty-wrap){background:#edf1f6}
+body:has(.cart-layout) .page-head,body:has(.cart-empty-wrap) .page-head{width:100%;max-width:none;margin:0;padding:18px max(20px,calc((100% - 1210px)/2));background:#fff;border-bottom:1px solid #eef1f4}
+body:has(.cart-layout) .page-head h1,body:has(.cart-empty-wrap) .page-head h1{font-size:24px;line-height:1.3;font-weight:700;letter-spacing:-.2px;color:#17202a}
+body:has(.cart-empty-wrap) .breadcrumb{align-items:center;gap:9px;font-size:13.5px;color:#7a8794}
+body:has(.cart-empty-wrap) .breadcrumb button{color:#7a8794;font-weight:500}
+body:has(.cart-empty-wrap) .breadcrumb button::before{content:"⌂";margin-right:7px;color:#98a5b1;font-size:15px}
+body:has(.cart-empty-wrap) .breadcrumb span:last-child{color:#52606d;font-weight:500}
+.cart-layout{width:min(1210px,calc(100% - 40px));grid-template-columns:minmax(0,1fr) 390px;gap:24px;padding:28px 0 52px}
+.cart-panel-head{padding:24px 26px 20px}
+.cart-panel-head h2{font-size:22px}
+.cart-panel-head .btn.danger{min-height:40px;padding:8px 18px;font-size:13.5px}
+.cart-table{min-width:640px}
+.cart-table th{padding:15px 14px;font-size:12.5px}
+.cart-table th:first-child,.cart-table td:first-child{padding-left:26px}
+.cart-table th:nth-child(1){width:112px}.cart-table th:nth-child(3){width:78px}.cart-table th:nth-child(4){width:98px}.cart-table th:nth-child(5){width:106px}.cart-table th:nth-child(6){width:56px}
+.cart-table td{padding:20px 14px}
+.cart-thumb{width:80px;height:80px;border-radius:12px}
+.cart-prod b{font-size:15.5px}
+.cart-prod ul,.cart-prod p{font-size:13.5px;line-height:1.6}
+.cart-price{font-size:14px}
+.cart-total-cell{font-size:15.5px}
+.cart-subtotal{padding:20px 26px 23px;font-size:15px}
+.cart-subtotal b{font-size:18px}
+.cart-summary{padding:24px 24px 23px}
+.cart-summary>h2{font-size:20px}
+.summary-label{margin:20px 0 12px;padding:10px 13px;font-size:15.5px}
+.branch-choices{gap:12px}
+.branch-choices button{min-height:104px;padding:15px 12px}
+.branch-choices button b{font-size:16px}
+.branch-choices button small{font-size:12.5px;line-height:1.55}
+.ship-choices{gap:12px}
+.ship-choices button{min-height:68px;padding:12px 14px}
+.ship-choices button b{font-size:15px}
+.ship-icon{width:40px;height:40px}
+.summary-lines .row{font-size:14.5px}
+.summary-lines .row.total{font-size:16px}
+.summary-lines .row.total b{font-size:19px}
+.cart-actions .btn{min-height:52px;font-size:15px}
+.cart-empty-wrap{width:min(1210px,calc(100% - 40px));padding:34px 0 64px;font-family:Poppins,system-ui,sans-serif}
+.cart-empty{display:grid;justify-items:center;text-align:center;padding:62px 24px;border:1px solid #e5ebef;border-radius:18px;box-shadow:0 10px 30px rgba(15,35,55,.055);animation:panel-item-in .5s var(--ease) both}
+.cart-empty-icon{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:#e9fbef;color:#008f25;box-shadow:inset 0 0 0 1px #c9f0d2}
+.cart-empty-icon .icon{width:40px;height:40px}
+.cart-empty h2{margin:22px 0 8px;font-size:26px;line-height:1.35;font-weight:700;color:#17202a}
+.cart-empty p{margin:0 0 24px;color:#64748b;font-size:15px;line-height:1.65}
+.cart-empty .btn{min-height:50px;padding:12px 28px;font-size:15px;font-weight:600;background:linear-gradient(120deg,#00b52e,#008f25);box-shadow:0 12px 26px rgba(0,168,43,.26)}
+@media(max-width:1180px){.cart-layout{grid-template-columns:minmax(0,1fr) 350px;gap:20px}}
+@media(max-width:980px){.cart-layout{width:min(820px,calc(100% - 32px));grid-template-columns:1fr}.cart-empty-wrap{width:min(820px,calc(100% - 32px))}}
+@media(max-width:560px){
+ body:has(.cart-empty-wrap) .page-head{padding:16px 14px;flex-direction:row;align-items:center;gap:12px}
+ body:has(.cart-layout) .page-head h1,body:has(.cart-empty-wrap) .page-head h1{font-size:20px}
+ .cart-layout{width:calc(100% - 24px);padding:18px 0 38px}
+ .cart-panel-head{padding:21px 18px 17px}
+ .cart-panel-head h2{font-size:20px}
+ .cart-table td:first-child{padding-left:0}
+ .cart-summary{padding:22px 18px 20px}
+ .cart-empty-wrap{width:calc(100% - 24px);padding:20px 0 42px}
+ .cart-empty{padding:44px 20px;border-radius:16px}
+ .cart-empty-icon{width:72px;height:72px}
+ .cart-empty h2{font-size:22px}
+ .cart-empty p{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.cart-empty{animation:none}}
+.cart-table{min-width:0}
+.cart-table th,.cart-table td{padding-left:10px;padding-right:10px}
+.cart-table th:first-child,.cart-table td:first-child{padding-left:22px}
+.cart-table th:nth-child(1){width:104px}.cart-table th:nth-child(3){width:72px}.cart-table th:nth-child(4){width:92px}.cart-table th:nth-child(5){width:100px}.cart-table th:nth-child(6){width:54px}
+.cart-note{max-width:260px}
+@media(max-width:560px){.cart-table th,.cart-table td{padding-left:0;padding-right:0}.cart-table td:first-child{padding-left:0}}
+.cart-table th{font-size:11.5px;letter-spacing:.55px;white-space:nowrap}
+.cart-table th:nth-child(5){width:96px}.cart-table th:nth-child(6){width:64px}
