@@ -57,7 +57,7 @@ function optionsFor(p:Product){const a3=p.id.includes('a3')||p.unit.includes('A3
  :a3?[{label:'A3+ 48,7 × 32,4 cm',mult:1},{label:'A3 42 × 29,7 cm',mult:.9},{label:'A4 29,7 × 21 cm',mult:.6}]
  :[{label:'Ukuran standar',mult:1},{label:'Ukuran besar',mult:1.5},{label:'Ukuran kecil',mult:.75}];
  return{sizes,materials,finishing:[{label:'Tanpa laminasi',add:0},{label:'Laminasi Doff 1 muka',add:Math.max(1000,p.base*.25)},{label:'Laminasi Glossy 1 muka',add:Math.max(1000,p.base*.25)},{label:'Laminasi Doff 2 muka',add:Math.max(2000,p.base*.45)},{label:'Extra Hologram',add:Math.max(3000,p.base*.6)}]}}
-function Icon({n}:{n:string}){const paths:Record<string,React.ReactNode>={pin:<><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></>,search:<><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></>,cart:<><path d="M3 4h2l2.4 12.2a2 2 0 0 0 2 1.8h8.9a2 2 0 0 0 2-1.6L22 8H6"/><circle cx="10" cy="21" r="1"/><circle cx="19" cy="21" r="1"/></>,bell:<><path d="M18 9a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></>,mail:<><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></>,star:<path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>,menu:<path d="M4 6h16M4 12h16M4 18h16"/>,chev:<path d="m9 5 7 7-7 7"/>,down:<path d="m5 9 7 7 7-7"/>,home:<><path d="m3 11 9-8 9 8"/><path d="M5 10v11h14V10"/></>,user:<><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></>,chat:<path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/>,truck:<><path d="M2 6h12v11H2zM14 10h4l4 4v3h-8"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></>,shield:<path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/>,clock:<><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></>,headset:<><path d="M4 13a8 8 0 0 1 16 0"/><path d="M4 13v4h3v-7H4zM20 13v4h-3v-7h3zM17 19c0 1.5-2 2-5 2"/></>,upload:<><path d="M12 16V4m0 0L7 9m5-5 5 5"/><path d="M4 20h16"/></>,x:<path d="M5 5l14 14M19 5 5 19"/>,check:<path d="m4 12 5 5L20 6"/>,box:<><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></>,card:<><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></>,phone:<path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2C10 20 4 14 3 6a2 2 0 0 1 2-2z"/>};
+function Icon({n}:{n:string}){const paths:Record<string,React.ReactNode>={pin:<><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></>,search:<><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></>,cart:<><path d="M3 4h2l2.4 12.2a2 2 0 0 0 2 1.8h8.9a2 2 0 0 0 2-1.6L22 8H6"/><circle cx="10" cy="21" r="1"/><circle cx="19" cy="21" r="1"/></>,bell:<><path d="M18 9a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></>,mail:<><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></>,star:<path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>,menu:<path d="M4 6h16M4 12h16M4 18h16"/>,chev:<path d="m9 5 7 7-7 7"/>,down:<path d="m5 9 7 7 7-7"/>,home:<><path d="m3 11 9-8 9 8"/><path d="M5 10v11h14V10"/></>,user:<><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></>,chat:<path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/>,truck:<><path d="M2 6h12v11H2zM14 10h4l4 4v3h-8"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></>,shield:<path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/>,clock:<><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></>,headset:<><path d="M4 13a8 8 0 0 1 16 0"/><path d="M4 13v4h3v-7H4zM20 13v4h-3v-7h3zM17 19c0 1.5-2 2-5 2"/></>,upload:<><path d="M12 16V4m0 0L7 9m5-5 5 5"/><path d="M4 20h16"/></>,x:<path d="M5 5l14 14M19 5 5 19"/>,check:<path d="m4 12 5 5L20 6"/>,box:<><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></>,card:<><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></>,trash:<><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></>,leaf:<><path d="M5 19C5 10 11 4 20 4c0 9-6 15-15 15z"/><path d="M5 19c3-6 7-9 12-11"/></>,store:<><path d="M4 10v10h16V10M3 6l1.5-3h15L21 6c0 2-1.5 3.5-3.5 3.5S14 8 14 6c0 2-1.5 3.5-3.5 3.5S7 8 7 6c0 2-1.5 3.5-4 3.5C4.5 9.5 3 8 3 6z"/><path d="M9 20v-5h6v5"/></>,bulb:<><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1 2.1h-5c0-.9-.3-1.6-1-2.1A6 6 0 0 1 12 3z"/></>,alert:<><path d="M12 3 2.5 20h19z"/><path d="M12 10v4M12 17.5v.5"/></>,bag:<><path d="M5 8h14l-1 13H6z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></>,phone:<path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2C10 20 4 14 3 6a2 2 0 0 1 2-2z"/>};
  return <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[n]||paths.star}</svg>}
 function SocialIcon({name}:{name:string}){
  if(name==='Instagram')return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.8"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.1" cy="6.9" r="1.05" fill="currentColor" stroke="none"/></svg>;
@@ -140,7 +140,7 @@ export default function App(){
  const requireAuth=(fn:()=>void)=>{if(user)fn();else{setPending(()=>fn);setAuth('login')}};
  const submitSearch=(q=search)=>{const v=q.trim();if(!v)return;setHistory(h=>[v,...h.filter(x=>norm(x)!==norm(v))].slice(0,10));navigate('search?q='+encodeURIComponent(v))};
  const openProduct=(p:Product)=>navigate('produk/'+p.id);
- const addCart=(item:CartItem,buy=false)=>{setCart(c=>[...c,item]);say('Masuk keranjang: '+item.name);navigate(buy?'checkout':'keranjang')};
+ const addCart=(item:CartItem,buy=false)=>{setCart(c=>[...c,item]);say('Masuk keranjang: '+item.name);navigate('keranjang')};
  if(route.name==='admin')return <Admin products={products} setProducts={setProducts} orders={orders} setOrders={setOrders} reviews={reviews} setReviews={setReviews} messages={messages} setMessages={setMessages} confirm={setConfirm} setConfirm={setConfirm} say={say} session={session} back={()=>navigate('beranda')} toast={toast}/>;
  const product=products.find(p=>p.id===route.param);
  return <div className="app" onClick={()=>drop&&setDrop('')}>
@@ -152,7 +152,7 @@ export default function App(){
    {panelOn('search')&&<div className={panelCls('search','dropdown search-drop')} role="menu" aria-label="Pencarian terakhir"><div className="drop-head"><b>Pencarian Terakhir</b>{history.length>0&&<button onClick={()=>setHistory([])}>Hapus semua</button>}</div>{history.length?history.map(h=><div className="history-row" key={h}><button onClick={()=>{setSearch(h);submitSearch(h)}}>{h}</button><button aria-label="Hapus riwayat" onClick={()=>setHistory(history.filter(x=>x!==h))}>×</button></div>):<p>Belum ada riwayat pencarian.</p>}<small>Populer: Print A3+ Color, MMT, Kartu Nama</small></div>}</div>
    <div className="header-icons" onClick={e=>e.stopPropagation()}>
     <span className="icon-wrap"><button className={'hicon'+(drop==='cart'?' active':'')} aria-label="Keranjang" aria-haspopup="true" aria-expanded={drop==='cart'} onClick={()=>toggleDrop('cart')}><Icon n="cart"/>{cart.length>0&&<em key={cart.length} className="badge-pop">{cart.length}</em>}</button>
-    {panelOn('cart')&&<div className={panelCls('cart','dropdown mini-cart')} role="menu" aria-label="Keranjang belanja"><b>Keranjang</b>{cart.length?cart.slice(0,4).map(i=><div className="mini-row" key={i.key}><span>{i.name}<small>{i.qty} × {rp(i.unitPrice)}</small></span><b>{rp(i.qty*i.unitPrice)}</b></div>):<p>Keranjang masih kosong.</p>}<div className="mini-total"><span>Sub total</span><b>{rp(cartTotal)}</b></div><small>Biaya pengiriman dihitung saat Checkout</small><div className="drop-actions"><button className="btn outline" onClick={()=>navigate('kategorigrid')}>Lanjut Order</button><button className="btn primary" onClick={()=>navigate(cart.length?'checkout':'kategorigrid')}>{cart.length?'Checkout':'Mulai Berbelanja'}</button></div></div>}</span>
+    {panelOn('cart')&&<div className={panelCls('cart','dropdown mini-cart')} role="menu" aria-label="Keranjang belanja"><b>Keranjang</b>{cart.length?cart.slice(0,4).map(i=><div className="mini-row" key={i.key}><span>{i.name}<small>{i.qty} × {rp(i.unitPrice)}</small></span><b>{rp(i.qty*i.unitPrice)}</b></div>):<p>Keranjang masih kosong.</p>}<div className="mini-total"><span>Sub total</span><b>{rp(cartTotal)}</b></div><small>Biaya pengiriman dihitung saat Checkout</small><div className="drop-actions"><button className="btn outline" onClick={()=>navigate('kategorigrid')}>Lanjut Order</button><button className="btn primary" onClick={()=>navigate(cart.length?'keranjang':'kategorigrid')}>{cart.length?'Checkout':'Mulai Berbelanja'}</button></div></div>}</span>
     <span className="icon-wrap"><button className={'hicon'+(drop==='notif'?' active':'')} aria-label="Notifikasi" aria-haspopup="true" aria-expanded={drop==='notif'} onClick={()=>toggleDrop('notif')}><Icon n="bell"/>{unreadNotif>0&&<em key={unreadNotif} className="badge-pop">{unreadNotif}</em>}</button>
     {panelOn('notif')&&<div className={panelCls('notif','dropdown notif-drop')} role="menu" aria-label="Notifikasi status order"><b>Notifikasi Status Order</b><div className="status-grid">{STATUSES.map(s=><span key={s}>{s}<b>{orders.filter(o=>o.status===s).length}</b></span>)}</div>{notifications.map(n=><button className="notif-row" key={n.id} onClick={()=>{setNotifRead(r=>[...new Set([...r,n.id])]);navigate(n.route)}}><b>{n.title}</b><small>{n.text}</small></button>)}<div className="promo-mini">Flash Promo produk pilihan</div></div>}</span>
     <span className="icon-wrap"><button className={'hicon'+(drop==='messages'?' active':'')} aria-label="Pesan" aria-haspopup="true" aria-expanded={drop==='messages'} onClick={()=>toggleDrop('messages')}><Icon n="mail"/>{unread>0&&<em key={unread} className="badge-pop">{unread}</em>}</button>
@@ -175,8 +175,8 @@ export default function App(){
   {route.name==='beranda'?<Home products={products} navigate={navigate} open={openProduct}/>
   :route.name==='kategorigrid'||route.name==='search'?<Listing key={route.raw} products={products} route={route} navigate={navigate} open={openProduct}/>
   :route.name==='produk'&&product?<Detail key={product.id} p={product} city={city||'Semarang'} navigate={navigate} addCart={addCart} requireAuth={requireAuth} session={session} say={say} reviews={reviews}/>
-  :route.name==='keranjang'?<Cart cart={cart} setCart={setCart} navigate={navigate} setConfirm={setConfirm} total={cartTotal}/>
-  :route.name==='checkout'?<Checkout cart={cart} total={cartTotal} city={city||'Semarang'} user={user} addresses={addresses} setAddresses={setAddresses} requireAuth={requireAuth} navigate={navigate} done={async(o:Order)=>{setOrders(x=>[o,...x]);setCart([]);
+  :route.name==='keranjang'?<Cart cart={cart} setCart={setCart} navigate={navigate} setConfirm={setConfirm} total={cartTotal} city={city||'Semarang'} products={products}/>
+  :route.name==='checkout'?<Checkout route={route} cart={cart} total={cartTotal} city={city||'Semarang'} user={user} addresses={addresses} setAddresses={setAddresses} requireAuth={requireAuth} navigate={navigate} done={async(o:Order)=>{setOrders(x=>[o,...x]);setCart([]);
       if(supabaseEnabled&&session){try{const [ord]=await sbInsert('orders',{code:o.id,user_id:session.user.id,customer_name:o.customer,customer_phone:o.phone,city_name:o.city,branch_name:o.branch,fulfillment:o.method==='Ambil di cabang'?'pickup':'delivery',courier:o.method,payment_method:o.payment,subtotal:o.subtotal,shipping_cost:o.shipping,total:o.total,status:o.status},session.access_token);await sbInsert('order_items',o.items.map(i=>({order_id:ord.id,product_slug:i.productId,product_name:i.name,size_label:i.size,material_label:i.material,finishing_label:i.finishing,side_label:i.side,qty:i.qty,unit_price:i.unitPrice,design_link:i.fileName,note:i.note})),session.access_token)}catch{/* pesanan lokal tetap tercatat */}}
       say('Pesanan '+o.id+' dibuat, status Menunggu Verifikasi');navigate('profile?tab=pesanan')}}/>
   :route.name==='profile'?<Profile key={route.raw} route={route} user={user} orders={orders} setOrders={setOrders} addresses={addresses} setAddresses={setAddresses} messages={messages} setMessages={setMessages} reviews={reviews} setReviews={setReviews} notifications={notifications} notifRead={notifRead} setNotifRead={setNotifRead} navigate={navigate} setConfirm={setConfirm} say={say} requireAuth={requireAuth}/>
@@ -432,18 +432,136 @@ function Detail({p,city,navigate,addCart,requireAuth,session,say,reviews}:any){
    <div className="guide-scroll">{GUIDE.map(([name,desc,uses,tags],i)=><article className="guide-card" key={name}><h3><span>{i+1}</span>{name}</h3><p><b>Deskripsi:</b> {desc}</p><p><b>Kegunaan:</b></p><ul>{uses.map(u=><li key={u}>{u}</li>)}</ul><div className="guide-tags">{tags.map(t=><span key={t}>✓ {t}</span>)}</div></article>)}</div></div></div>}
  </section>}
 
-function Cart({cart,setCart,navigate,setConfirm,total}:any){const [voucher,setVoucher]=useState('');const [discount,setDiscount]=useState(0);const [msg,setMsg]=useState('');
+function KemasanArt(){return <svg className="kemasan-art" viewBox="0 0 120 120" role="img" aria-label="Kemasan kantong plastik">
+ <rect width="120" height="120" rx="14" fill="#eef7f0"/>
+ <path d="M38 44h44l4 58H34z" fill="#12212b"/>
+ <path d="M38 44h44l1.4 20H36.6z" fill="#1d3542"/>
+ <path d="M46 44c0-12 6-19 14-19s14 7 14 19" fill="none" stroke="#12212b" strokeWidth="7" strokeLinecap="round"/>
+ <path d="M48 66c8 7 16 7 24 0" fill="none" stroke="#00dc33" strokeWidth="5" strokeLinecap="round"/>
+ <ellipse cx="88" cy="88" rx="17" ry="17" fill="#f4f4f5" stroke="#12212b" strokeWidth="5"/>
+ <ellipse cx="88" cy="88" rx="6" ry="6" fill="#d4d4d8"/>
+ <path d="M76 100c-12 5-24 6-36 3" fill="none" stroke="#12212b" strokeWidth="5" strokeLinecap="round"/>
+</svg>}
+const TIPS:[string,string,string][]=[
+ ['check','1. Pastikan Detail Order Sudah Sesuai','Periksa kembali item, jumlah, dan detail pesanan Anda sebelum melanjutkan checkout.'],
+ ['store','2. Pilih Cabang Toko','Jika ada pilihan cabang toko, pastikan Anda sudah memilih cabang yang diinginkan.'],
+ ['truck','3. Pilih Metode Pengiriman','Pilih antara Ambil di Toko (gratis) atau Antar ke Alamat (pilih kurir).'],
+ ['pin','4. Verifikasi Alamat Pengiriman','Untuk pengiriman ke alamat, pastikan titik lokasi dan alamat lengkap sudah benar sebelum checkout.'],
+ ['alert','5. Checkout & Pembayaran','Penting: Pastikan Anda memilih metode pembayaran terlebih dahulu, kemudian bayar sesuai nominal yang muncul di layar pembayaran karena kami sudah menggunakan sistem pembayaran verifikasi otomatis.']];
+function Cart({cart,setCart,navigate,setConfirm,total,city,products}:any){
+ const [voucher,setVoucher]=useState('');const [discount,setDiscount]=useState(0);const [msg,setMsg]=useState('');
+ const branches=BRANCHES[city]||BRANCHES.Semarang;
+ const [branch,setBranch]=useState(branches[0].name);
+ const [method,setMethod]=useState('Ambil di Toko');
+ const [courier,setCourier]=useState('JNE Reguler');
+ const [modal,setModal]=useState('');
+ const [hideTips,setHideTips]=useState(false);
+ useEffect(()=>{if(!branches.some(b=>b.name===branch))setBranch(branches[0].name)},[city]);
+ useEffect(()=>{if(!modal)return;const f=(e:KeyboardEvent)=>{if(e.key==='Escape')setModal('')};addEventListener('keydown',f);return()=>removeEventListener('keydown',f)},[modal]);
+ const shipping=method==='Ambil di Toko'?0:courier.includes('Instan')?25000:courier.includes('Kargo')?45000:15000;
  const apply=()=>{const code=voucher.trim().toUpperCase();if(code==='ZEE10'&&total>=50000){setDiscount(Math.min(50000,total*.1));setMsg('Voucher ZEE10 aktif')}else if(code==='HEMAT25'&&total>=200000){setDiscount(25000);setMsg('Voucher HEMAT25 aktif')}else{setDiscount(0);setMsg('Kode tidak valid atau minimum belanja belum tercapai')}};
  if(!cart.length)return <section className="container narrow"><div className="empty">Keranjang masih kosong.<button className="btn primary" onClick={()=>navigate('kategorigrid')}>Mulai Berbelanja</button></div></section>;
- return <section className="container cart-layout"><div>{cart.map((i:CartItem)=><div className="panel cart-item" key={i.key}><div><b>{i.name}</b><p>{i.size} · {i.material} · {i.finishing} · {i.side}</p>{i.fileName&&<small>Desain: {i.fileName}</small>}<label>Catatan item<input value={i.note} onChange={e=>setCart(cart.map((x:CartItem)=>x.key===i.key?{...x,note:e.target.value}:x))}/></label></div>
- <div className="qty"><button onClick={()=>setCart(cart.map((x:CartItem)=>x.key===i.key?{...x,qty:Math.max(1,x.qty-1)}:x))}>−</button><b>{i.qty}</b><button onClick={()=>setCart(cart.map((x:CartItem)=>x.key===i.key?{...x,qty:x.qty+1}:x))}>+</button></div><b>{rp(i.qty*i.unitPrice)}</b>
- <button className="btn danger sm" onClick={()=>setConfirm({msg:'Hapus '+i.name+' dari keranjang?',fn:()=>setCart(cart.filter((x:CartItem)=>x.key!==i.key))})}>Hapus</button></div>)}</div>
- <aside className="panel summary"><h2>Ringkasan</h2><div className="row"><span>Sub total</span><b>{rp(total)}</b></div><label>Kode promo / voucher<div className="inline-field"><input value={voucher} onChange={e=>setVoucher(e.target.value)} placeholder="ZEE10"/><button className="btn outline" onClick={apply}>Pakai</button></div></label>{msg&&<p className="muted">{msg}</p>}
- {discount>0&&<div className="row"><span>Diskon</span><b className="red">-{rp(discount)}</b></div>}<div className="row total"><span>Total sementara</span><b>{rp(total-discount)}</b></div><small>Biaya pengiriman dihitung saat Checkout.</small>
- <button className="btn outline full" onClick={()=>navigate('kategorigrid')}>Lanjut Order</button><button className="btn primary full" onClick={()=>navigate('checkout'+(discount?'?discount='+discount:''))}>Checkout</button></aside></section>}
-function Checkout({cart,total,city,user,addresses,setAddresses,requireAuth,navigate,done}:any){
- const discount=Number(new URLSearchParams(location.hash.split('?')[1]||'').get('discount')||0);
- const [f,setF]=useState({name:user||'',phone:'',address:'',method:'Ambil di Toko',branch:BRANCHES[city][0].name,courier:'JNE Reguler',payment:'QRIS'});
+ const goCheckout=()=>{setModal('');navigate('checkout?discount='+discount+'&branch='+encodeURIComponent(branch)+'&method='+encodeURIComponent(method)+'&courier='+encodeURIComponent(courier))};
+ const choosePack=(withPack:boolean)=>{
+  setCart((c:CartItem[])=>{
+   const has=c.some(i=>i.productId==='kemasan');
+   if(withPack&&!has)return [...c,{key:'kemasan-'+Date.now(),productId:'kemasan',name:'Kemasan',size:'Kemasan / Kantong Plastik',material:'',finishing:'',side:'',qty:1,unitPrice:1500,fileName:'',note:''}];
+   if(!withPack&&has)return c.filter(i=>i.productId!=='kemasan');
+   return c;});
+  if(load('zeeprint-tips-hide',false))goCheckout();else setModal('tips');};
+ const finishTips=()=>{if(hideTips)save('zeeprint-tips-hide',true);goCheckout()};
+ const setQty=(i:CartItem,q:number)=>setCart(cart.map((x:CartItem)=>x.key===i.key?{...x,qty:Math.max(1,q)}:x));
+ return <section className="container cart-layout">
+  <div className="panel cart-panel">
+   <div className="cart-panel-head"><h2>Item Pesanan ({cart.length} item)</h2>
+    <button className="btn danger sm" onClick={()=>setConfirm({msg:'Hapus semua item dari keranjang?',fn:()=>setCart([])})}><Icon n="trash"/>Hapus Semua</button></div>
+   <div className="cart-table-wrap"><table className="cart-table">
+    <thead><tr><th>Gambar</th><th>Produk</th><th>Qty</th><th>Harga</th><th>Total</th><th>Action</th></tr></thead>
+    <tbody>{cart.map((i:CartItem,idx:number)=>{const p=products.find((x:Product)=>x.id===i.productId);return <tr key={i.key} className="cart-row" style={{'--d':(idx*80)+'ms'} as React.CSSProperties}>
+     <td><div className="cart-thumb">{i.productId==='kemasan'?<KemasanArt/>:p?<Placeholder p={p}/>:<span className="cart-thumb-fallback"><Icon n="box"/></span>}</div></td>
+     <td className="cart-prod"><b>{i.name}</b>
+      {i.productId==='kemasan'?<p>{i.size}</p>:<ul>
+       {i.material&&<li>Bahan : {i.material}</li>}
+       {i.size&&<li>Ukuran : {i.size}</li>}
+       {i.side&&<li>Cetak Sisi : {i.side}</li>}
+       {i.finishing&&i.finishing!=='Tanpa laminasi'&&<li>Finishing : {i.finishing}</li>}
+      </ul>}
+      {i.fileName&&<small>Desain: {i.fileName}</small>}
+      {i.productId!=='kemasan'&&<label className="cart-note">Catatan item<input value={i.note} onChange={e=>setCart(cart.map((x:CartItem)=>x.key===i.key?{...x,note:e.target.value}:x))}/></label>}
+     </td>
+     <td><div className="qty"><button aria-label="Kurangi jumlah" onClick={()=>setQty(i,i.qty-1)}>−</button><b>{i.qty}</b><button aria-label="Tambah jumlah" onClick={()=>setQty(i,i.qty+1)}>+</button></div></td>
+     <td className="cart-price">{rp(i.unitPrice)}</td>
+     <td className="cart-total-cell">{rp(i.qty*i.unitPrice)}</td>
+     <td><button className="cart-trash" aria-label={'Hapus '+i.name} onClick={()=>setConfirm({msg:'Hapus '+i.name+' dari keranjang?',fn:()=>setCart(cart.filter((x:CartItem)=>x.key!==i.key))})}><Icon n="trash"/></button></td>
+    </tr>})}</tbody>
+   </table></div>
+   <div className="cart-subtotal"><span>• Subtotal:</span><b>{rp(total)}</b></div>
+  </div>
+  <aside className="panel summary cart-summary">
+   <h2><Icon n="card"/>Ringkasan Pesanan</h2>
+   <h3 className="summary-label"><Icon n="store"/>Pilih Cabang Toko</h3>
+   <div className={'branch-choices'+(branches.length===1?' single':'')}>{branches.map(b=>
+    <button key={b.name} type="button" aria-pressed={branch===b.name} className={branch===b.name?'active':''} onClick={()=>setBranch(b.name)}>
+     <b>{b.name}</b><small>{b.addr}</small></button>)}</div>
+   <h3 className="summary-label"><Icon n="truck"/>Pilihan Pengiriman</h3>
+   <div className="ship-choices">
+    <button type="button" aria-pressed={method==='Ambil di Toko'} className={method==='Ambil di Toko'?'active':''} onClick={()=>setMethod('Ambil di Toko')}>
+     <span className="ship-icon"><Icon n="store"/></span><span><b>Ambil di Toko</b><small>Gratis</small></span></button>
+    <button type="button" aria-pressed={method==='Antar ke Alamat'} className={method==='Antar ke Alamat'?'active':''} onClick={()=>setMethod('Antar ke Alamat')}>
+     <span className="ship-icon"><Icon n="truck"/></span><span><b>Antar Ke Alamat</b><small>Pilih Kurir</small></span></button>
+   </div>
+   {method==='Antar ke Alamat'&&<label className="courier-field">Kurir<select value={courier} onChange={e=>setCourier(e.target.value)}>
+    {['JNE Reguler','J&T Express','SiCepat','AnterAja','Grab Instan','GoSend Instan','Kargo'].map(c=><option key={c}>{c}</option>)}</select></label>}
+   <label className="voucher-field">Kode promo / voucher<div className="inline-field"><input value={voucher} onChange={e=>setVoucher(e.target.value)} placeholder="ZEE10"/><button className="btn outline" onClick={apply}>Pakai</button></div></label>
+   {msg&&<p className="muted voucher-msg">{msg}</p>}
+   <div className="summary-lines">
+    <div className="row"><span>Subtotal ({cart.length} item)</span><b>{rp(total)}</b></div>
+    {discount>0&&<div className="row"><span>Diskon voucher</span><b className="red">-{rp(discount)}</b></div>}
+    <div className="row"><span>Biaya Pengiriman</span><b>{shipping?rp(shipping):'Gratis'}</b></div>
+    <div className="row total"><span>Total</span><b>{rp(total-discount+shipping)}</b></div>
+   </div>
+   <div className="cart-actions">
+    <button className="btn outline" onClick={()=>navigate('kategorigrid')}>← Lanjut Belanja</button>
+    <button className="btn primary" onClick={()=>setModal('tas')}><Icon n="card"/>Checkout</button>
+   </div>
+  </aside>
+  {modal==='tas'&&<div className="overlay checkout-overlay" onClick={()=>setModal('')}>
+   <div className="dialog tas-modal" role="dialog" aria-modal="true" aria-labelledby="tas-title" onClick={e=>e.stopPropagation()}>
+    <div className="tas-head"><span className="tas-head-icon"><Icon n="leaf"/></span><h2 id="tas-title">Bawa Tas Sendiri, Yuk!</h2></div>
+    <div className="tas-body">
+     <p className="tas-lead"><b>#GoGreen</b> — bawa tas sendiri. Kurangi plastik &amp; bantu kami menyesuaikan biaya kemasan/plastik yang terus meningkat.</p>
+     <p>Perlu kemasan? <b>Kemasan / Kantong Plastik</b> · <b>Rp 1.500</b>/pesanan</p>
+     <div className="tas-info ship"><Icon n="truck"/><p><b>Pengiriman ke alamat:</b> Untuk menjaga kondisi produk selama perjalanan, pesanan pengiriman <b>memerlukan kemasan</b> sebagai perlindungan standar.</p></div>
+     <div className="tas-info pickup"><Icon n="store"/><p><b>Pengambilan di toko:</b> Anda dapat membawa tas sendiri atau memilih tanpa kemasan. Tanpa kemasan, risiko lekukan atau kerusakan ringan dapat meningkat—tergantung jenis produk. Silakan sesuaikan dengan kebutuhan Anda.</p></div>
+     <small className="tas-note">Tombol “Tanpa Kemasan” berlaku untuk pesanan pengambilan di toko.</small>
+     <div className="tas-actions">
+      <button className="btn primary" onClick={()=>choosePack(true)}><Icon n="bag"/>Oke, Tambah Kemasan</button>
+      <button className="btn tas-skip" disabled={method!=='Ambil di Toko'} title={method!=='Ambil di Toko'?'Pengiriman ke alamat memerlukan kemasan':undefined} onClick={()=>choosePack(false)}>Tanpa Kemasan</button>
+     </div>
+    </div>
+   </div></div>}
+  {modal==='tips'&&<div className="overlay checkout-overlay" onClick={()=>setModal('')}>
+   <div className="dialog tips-modal" role="dialog" aria-modal="true" aria-labelledby="tips-title" onClick={e=>e.stopPropagation()}>
+    <div className="tips-head"><span className="tas-head-icon"><Icon n="bulb"/></span><h2 id="tips-title">Tips Checkout &amp; Pembayaran</h2>
+     <button className="tips-x" aria-label="Tutup tips checkout" onClick={()=>setModal('')}><Icon n="x"/></button></div>
+    <div className="tips-scroll">{TIPS.map(([icon,title,desc],idx)=>
+     <article key={title} className={'tip-card'+(idx===4?' important':'')} style={{'--d':(idx*90)+'ms'} as React.CSSProperties}>
+      <span className="tip-icon"><Icon n={icon}/></span>
+      <div><h3>{title}</h3><p>{idx===2?<>{'Pilih antara '}<b className="tip-accent">Ambil di Toko</b>{' (gratis) atau '}<b className="tip-accent">Antar ke Alamat</b>{' (pilih kurir).'}</>
+       :idx===4?<><b className="tip-accent">Penting:</b>{' Pastikan Anda memilih metode pembayaran terlebih dahulu, kemudian bayar sesuai nominal yang muncul di layar pembayaran karena kami sudah menggunakan sistem '}<b>pembayaran verifikasi otomatis.</b></>
+       :desc}</p></div>
+     </article>)}</div>
+    <div className="tips-foot">
+     <label className="check tips-hide"><input type="checkbox" checked={hideTips} onChange={e=>setHideTips(e.target.checked)}/>Jangan tampilkan lagi</label>
+     <button className="btn primary" onClick={finishTips}><Icon n="check"/>Mengerti</button>
+    </div>
+   </div></div>}
+ </section>}
+function Checkout({route,cart,total,city,user,addresses,setAddresses,requireAuth,navigate,done}:any){
+ const q=route?.query||new URLSearchParams(location.hash.split('?')[1]||'');
+ const discount=Number(q.get('discount')||0);
+ const qBranch=q.get('branch')||'';const qMethod=q.get('method')==='Antar ke Alamat'?'Kirim':'Ambil di Toko';
+ const [f,setF]=useState({name:user||'',phone:'',address:'',method:qMethod,branch:BRANCHES[city].some(b=>b.name===qBranch)?qBranch:BRANCHES[city][0].name,courier:q.get('courier')||'JNE Reguler',payment:'QRIS'});
  const shipping=f.method==='Ambil di Toko'?0:f.courier.includes('Instan')?25000:f.courier.includes('Kargo')?45000:15000;const set=(k:string,v:string)=>setF({...f,[k]:v});
  if(!cart.length)return <section className="container narrow"><div className="empty">Keranjang kosong, checkout belum bisa dilanjutkan.<button className="btn primary" onClick={()=>navigate('kategorigrid')}>Lihat Produk</button></div></section>;
  const submit=()=>requireAuth(()=>{if(!f.name||!f.phone||(f.method!=='Ambil di Toko'&&!f.address)){alert('Lengkapi nama, nomor WhatsApp, dan alamat pengiriman.');return}
