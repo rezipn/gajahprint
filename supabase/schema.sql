@@ -36,7 +36,7 @@ create table if not exists public.orders(
   customer_name text,customer_phone text,city_id uuid references public.cities(id),branch_id uuid references public.branches(id),
   city_name text,branch_name text,fulfillment text default 'pickup',courier text,payment_method text,
   address_snapshot jsonb,subtotal numeric default 0,shipping_cost numeric default 0,discount numeric default 0,total numeric default 0,
-  status text default 'Menunggu Verifikasi',payment_proof_path text,created_at timestamptz default now());
+  status text default 'Menunggu Pembayaran',payment_proof_path text,created_at timestamptz default now());
 create table if not exists public.order_items(id uuid primary key default gen_random_uuid(),order_id uuid references public.orders(id) on delete cascade,product_slug text,product_name text,size_label text,material_label text,finishing_label text,side_label text,qty int default 1,unit_price numeric default 0,design_file_path text,design_link text,note text);
 create table if not exists public.order_status_histories(id uuid primary key default gen_random_uuid(),order_id uuid references public.orders(id) on delete cascade,status text,note text,created_at timestamptz default now());
 create table if not exists public.payments(id uuid primary key default gen_random_uuid(),order_id uuid references public.orders(id) on delete cascade,method text,provider text,amount numeric,status text default 'pending',proof_path text,verified_by uuid,verified_at timestamptz,created_at timestamptz default now());
@@ -236,7 +236,7 @@ on conflict(slug) do nothing;
 insert into public.faqs(category,question,answer,sort_order)
 select v.category,v.question,v.answer,v.ord from (values
 ('Order','Bagaimana cara order?','Pilih kota, produk, upload desain, checkout.',1),
-('Pembayaran','Bayar pakai apa?','Transfer BCA/Mandiri atau QRIS.',2),
+('Pembayaran','Bayar pakai apa?','QRIS demo nominal terkunci untuk simulasi; pembayaran asli menyusul setelah gateway aktif.',2),
 ('Pengiriman','Bisa ambil di cabang?','Bisa, pilih cabang kota produksi.',3)) v(category,question,answer,ord)
 where not exists(select 1 from public.faqs f where f.question=v.question);
 insert into public.settings(key,value) values

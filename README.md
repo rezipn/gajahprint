@@ -42,15 +42,20 @@ update public.profiles set role='super_admin' where id =
 Role lain: `admin_cabang`, `cs`, `produksi`, `customer`.
 
 ## Route penting
-- Pelanggan: `#/beranda`, `#/kategorigrid`, `#/search?q=...`, `#/produk/print-a3-color`, `#/keranjang`, `#/checkout`, `#/profile`.
+- Pelanggan: `#/beranda`, `#/kategorigrid`, `#/search?q=...`, `#/produk/print-a3-color`, `#/keranjang`, `#/checkout`, `#/pembayaran/<id-pesanan>`, `#/profile`.
 - Admin terpisah dan tidak ditampilkan di navigasi pelanggan: `#/admin`.
 
 ## Catatan jujur
 - Harga di frontend masih dihitung di browser; sebelum go-live asli,
   hitung ulang harga di server (Supabase Edge Function / RPC) dan jangan
   percaya total dari frontend.
-- Pembayaran QRIS (Midtrans/Xendit), ongkir (RajaOngkir/Biteship), email,
-  dan WhatsApp butuh Edge Function + kredensial klien; di demo alurnya dummy.
+- Demo transaksi end-to-end: checkout membuat QRIS dummy nominal terkunci
+  (countdown 15 menit, label DEMO/DUMMY). Tombol **Saya Sudah Bayar (Simulasi)**
+  mengubah status ke Pembayaran Diterima, lalu otomatis tiap 5 detik:
+  Dalam Proses Produksi → Selesai Produksi → Pengiriman/Siap Diambil → Selesai.
+  Pesanan dan riwayat status tersimpan di profil/localStorage.
+- Pembayaran QRIS asli (Midtrans/Xendit), ongkir (RajaOngkir/Biteship), email,
+  dan WhatsApp butuh Edge Function + kredensial klien; QR demo tidak bisa dibayar.
 - Upload desain ke bucket `design-files` sudah disiapkan (`sbUploadDesign`
   di `src/supabase.ts`, folder per user id, RLS storage), tinggal disambung
   ke form bila akun Supabase sudah dibuat.
