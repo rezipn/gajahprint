@@ -344,17 +344,17 @@ footer .footer-grid>div>button.play-btn{display:inline-flex;flex-direction:row;a
 .cat-menu-mega{position:absolute;top:34px;left:0;display:flex;align-items:flex-start;z-index:70;filter:drop-shadow(0 18px 28px rgba(0,0,0,.16))}
 .cat-menu-mega .cat-col{width:240px;animation:cat-col-in .34s var(--ease) both}
 .cat-menu-mega .cat-col-main{width:220px;border-radius:0 0 0 12px;overflow:hidden}
-.cat-menu-mega .cat-col-sub{border-left:1px solid #f0f0f0;animation-delay:.05s}
-.cat-menu-mega .cat-col-prod{border-left:1px solid #f0f0f0;border-radius:0 0 12px 0;overflow:hidden;animation-delay:.1s}
+.cat-menu-mega .cat-col-sub{border-left:1px solid #f0f0f0;border-radius:0 0 12px 12px;overflow:hidden;animation:none;transform:translateY(var(--sub-y,0px));transition:transform .42s var(--ease)}
+.cat-menu-mega .cat-col-prod{border-left:1px solid #f0f0f0;border-radius:0 0 12px 12px;overflow:hidden;animation:none;transform:translateY(var(--prod-y,0px));transition:transform .42s var(--ease)}
 /* Panel kiri beranda: kolom 2-3 melayang di atas slider saat hover/fokus */
 .cat-panel{overflow:visible;z-index:40}
 .cat-menu-hero{position:relative;height:349px}
 .cat-menu-hero .cat-col-main{width:220px;height:349px;border-radius:0 0 10px 10px;overflow:hidden}
-.cat-menu-hero .cat-col-sub,.cat-menu-hero .cat-col-prod{position:absolute;top:0;width:240px;box-shadow:14px 16px 32px rgba(0,0,0,.14);opacity:0;visibility:hidden;pointer-events:none;transform:translateX(-14px);transition:opacity .3s var(--ease),transform .38s var(--ease),visibility 0s linear .38s}
-.cat-menu-hero .cat-col-sub{left:220px;border-left:1px solid #f0f0f0}
-.cat-menu-hero .cat-col-prod{left:460px;border-left:1px solid #f0f0f0;border-radius:0 0 12px 0;overflow:hidden;transition-delay:.06s,.06s,.44s}
-.cat-menu-hero.show-flyout .cat-col-sub,.cat-menu-hero.show-flyout .cat-col-prod{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition-delay:0s,0s,0s}
-.cat-menu-hero.show-flyout .cat-col-prod{transition-delay:.07s,.07s,0s}
+.cat-menu-hero .cat-col-sub,.cat-menu-hero .cat-col-prod{position:absolute;top:0;width:240px;box-shadow:14px 16px 32px rgba(0,0,0,.14);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s var(--ease),transform .42s var(--ease),visibility 0s linear .42s}
+.cat-menu-hero .cat-col-sub{left:220px;border-left:1px solid #f0f0f0;border-radius:0 0 12px 12px;overflow:hidden;transform:translate(-14px,var(--sub-y,0px))}
+.cat-menu-hero .cat-col-prod{left:460px;border-left:1px solid #f0f0f0;border-radius:0 0 12px 12px;overflow:hidden;transform:translate(-14px,var(--prod-y,0px));transition-delay:.06s,.06s,.48s}
+.cat-menu-hero.show-flyout .cat-col-sub{opacity:1;visibility:visible;pointer-events:auto;transform:translate(0,var(--sub-y,0px));transition-delay:0s,0s,0s}
+.cat-menu-hero.show-flyout .cat-col-prod{opacity:1;visibility:visible;pointer-events:auto;transform:translate(0,var(--prod-y,0px));transition-delay:.07s,.07s,0s}
 @media(max-width:1240px){.cat-menu-mega .cat-col-sub,.cat-menu-mega .cat-col-prod,.cat-menu-hero .cat-col-sub,.cat-menu-hero .cat-col-prod{width:220px}.cat-menu-hero .cat-col-prod{left:440px}}
 @media(max-width:1024px){.cat-menu-hero .cat-col-main{width:200px}.cat-menu-hero .cat-col-sub{left:200px}.cat-menu-hero .cat-col-prod{left:420px}}
 /* Mobile: accordion kategori > subkategori > produk */
@@ -383,11 +383,11 @@ footer .footer-grid>div>button.play-btn{display:inline-flex;flex-direction:row;a
 @media(prefers-reduced-motion:reduce){
  .cat-row,.acc-cat{animation:none}
  .cat-menu-mega .cat-col{animation:none}
- .cat-menu-hero .cat-col-sub,.cat-menu-hero .cat-col-prod,.acc-body{transition:none}
+ .cat-menu-hero .cat-col-sub,.cat-menu-hero .cat-col-prod,.cat-menu-mega .cat-col-sub,.cat-menu-mega .cat-col-prod,.acc-body{transition:none}
  .cat-row:hover,.cat-row.active{padding-left:14px}
  .cat-row:hover .icon,.cat-row.active .icon,.cat-row:hover .cat-icon,.acc-prod:hover{transform:none}
 }
-.cat-menu-mega .cat-col-main,.cat-menu-mega .cat-col-sub{min-height:365px}
+.cat-menu-mega .cat-col-main{min-height:350px}
 @media(max-width:768px){
  .menubar{overflow:visible;animation:none}
  .menu-in{min-width:0}

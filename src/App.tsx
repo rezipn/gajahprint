@@ -1,4 +1,4 @@
-import {useEffect,useMemo,useRef,useState} from 'react';
+import {useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import CityArt from './CityArt';
 import ProductArt from './ProductArt';
 import {supabaseEnabled,sbSelect,sbInsert,sbUpdate,sbAuth,loadSession,saveSession,sbUploadDesign} from './supabase';
@@ -217,9 +217,21 @@ function CategoryMenu({navigate,products,open,close,mode}:{navigate:(r:string)=>
  const [mobile,setMobile]=useState(false);
  const [openCat,setOpenCat]=useState('');
  const [openSub,setOpenSub]=useState('');
+ const rootRef=useRef<HTMLDivElement>(null);
+ const [rootTop,setRootTop]=useState<number|null>(null);
  useEffect(()=>{const mq=matchMedia('(max-width:768px)');const upd=()=>setMobile(mq.matches);upd();mq.addEventListener?.('change',upd);return()=>mq.removeEventListener?.('change',upd)},[]);
+ useLayoutEffect(()=>{const measure=()=>{const el=rootRef.current;if(!el)return;const top=el.getBoundingClientRect().top;setRootTop(prev=>prev===null||Math.abs(prev-top)>0.5?top:prev)};measure();addEventListener('resize',measure);addEventListener('scroll',measure,{passive:true});return()=>{removeEventListener('resize',measure);removeEventListener('scroll',measure)}},[mobile]);
  const subs=Object.keys(TAXONOMY[activeCat]);
  const items=TAXONOMY[activeCat][activeSub]||[];
+ // Kolom subkategori sejajar baris kategori yang dihover, kolom produk sejajar
+ // baris subkategori; keduanya digeser naik hanya bila akan keluar viewport.
+ const ROW=35;
+ const catIdx=Math.max(0,CATS.indexOf(activeCat));
+ const subIdx=Math.max(0,subs.indexOf(activeSub));
+ const available=rootTop===null?Number.POSITIVE_INFINITY:innerHeight-12-rootTop;
+ const clampY=(ideal:number,height:number)=>Math.max(0,Math.min(ideal,Math.max(0,available-height)));
+ const subY=clampY(catIdx*ROW,subs.length*ROW);
+ const prodY=clampY(subY+subIdx*ROW,items.length*ROW);
  const goCat=(c:string)=>{navigate('kategorigrid?kategori='+encodeURIComponent(c));close?.()};
  const goSub=(c:string,sub:string)=>{navigate('kategorigrid?kategori='+encodeURIComponent(c)+'&sub='+encodeURIComponent(sub));close?.()};
  const goProduct=(name:string)=>{const p=products.find(x=>norm(x.name)===norm(name));if(p)open(p);else navigate('search?q='+encodeURIComponent(name));close?.()};
@@ -242,7 +254,8 @@ function CategoryMenu({navigate,products,open,close,mode}:{navigate:(r:string)=>
     </div></div>
    </div>)}
   </div>}
- return <div className={'cat-menu cat-menu-'+mode+(hovering?' show-flyout':'')}
+ return <div ref={rootRef} className={'cat-menu cat-menu-'+mode+(hovering?' show-flyout':'')}
+   style={{'--sub-y':subY+'px','--prod-y':prodY+'px'} as React.CSSProperties}
    onMouseEnter={()=>setHovering(true)}
    onMouseLeave={()=>{if(mode==='hero')setHovering(false);else close?.()}}
    onFocus={()=>setHovering(true)} role="menu" aria-label="Kategori produk">
@@ -252,13 +265,13 @@ function CategoryMenu({navigate,products,open,close,mode}:{navigate:(r:string)=>
      onMouseEnter={()=>enterCat(c)} onFocus={()=>enterCat(c)} onClick={()=>goCat(c)}>
      <CatIcon cat={c}/><span>{c}</span><Icon n="chev"/></button>)}
   </div>
-  <div className="cat-col cat-col-sub" key={'sub-'+activeCat}>
+  <div className="cat-col cat-col-sub">
    {subs.map((sub,i)=><button type="button" key={sub} role="menuitem" className={'cat-row sub-row '+(activeSub===sub?'active':'')}
      style={{'--d':(i*24)+'ms'} as React.CSSProperties}
      onMouseEnter={()=>setActiveSub(sub)} onFocus={()=>setActiveSub(sub)} onClick={()=>goSub(activeCat,sub)}>
      <span>{sub}</span><Icon n="chev"/></button>)}
   </div>
-  <div className="cat-col cat-col-prod" key={'prod-'+activeCat+'-'+activeSub}>
+  <div className="cat-col cat-col-prod">
    {items.map((name,i)=><button type="button" key={name} role="menuitem" className="cat-row prod-row"
      style={{'--d':(i*24)+'ms'} as React.CSSProperties} onClick={()=>goProduct(name)}>
      <span>{name}</span></button>)}
