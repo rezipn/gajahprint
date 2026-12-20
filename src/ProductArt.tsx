@@ -4,7 +4,7 @@ type ArtProduct={id:string;name:string;cat:string;sub:string};
 type Palette={a:string;b:string;c:string;dark:string;light:string;paper:string};
 
 const PALETTES:Palette[]=[
- {a:'#d32f2f',b:'#ff8a65',c:'#ffd54f',dark:'#7f1d1d',light:'#fff1f2',paper:'#ffffff'},
+ {a:'#0e7c86',b:'#35c4b5',c:'#b8e62e',dark:'#0b2a45',light:'#e6f6f3',paper:'#ffffff'},
  {a:'#0369a1',b:'#38bdf8',c:'#a7f3d0',dark:'#0c4a6e',light:'#e0f2fe',paper:'#ffffff'},
  {a:'#047857',b:'#34d399',c:'#fde68a',dark:'#064e3b',light:'#ecfdf5',paper:'#fffef7'},
  {a:'#6d28d9',b:'#c084fc',c:'#fbcfe8',dark:'#4c1d95',light:'#f5f3ff',paper:'#ffffff'},
@@ -152,7 +152,7 @@ export default function ProductArt({product,slide=0}:{product:ArtProduct;slide?:
        {landscape(116,66,228,112,16)}
        <text x="140" y="96" fontSize="22" fontWeight="900" fill="#fff">2027</text>
        <text x="230" y="214" textAnchor="middle" fontSize="25" fontWeight="900" letterSpacing="4" fill={dark}>JANUARY</text>
-       <g>{Array.from({length:4}).map((_,r)=>Array.from({length:7}).map((_,col)=><text key={r+'-'+col} x={150+col*27} y={244+r*20} textAnchor="middle" fontSize="13" fontWeight="700" fill={col===0?'#dc2626':'#64748b'}>{r*7+col+1}</text>))}</g>
+       <g>{Array.from({length:4}).map((_,r)=>Array.from({length:7}).map((_,col)=><text key={r+'-'+col} x={150+col*27} y={244+r*20} textAnchor="middle" fontSize="13" fontWeight="700" fill={col===0?'#0e7c86':'#64748b'}>{r*7+col+1}</text>))}</g>
      </g>
      {Array.from({length:11}).map((_,i)=><g key={i}><rect x={132+i*19} y="48" width="8" height="30" rx="4" fill="none" stroke="#94a3b8" strokeWidth="3"/></g>)}
    </g>;

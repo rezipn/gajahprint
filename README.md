@@ -1,8 +1,8 @@
-# Gajah Print — Web-to-Print (React + Supabase)
+# Zee Print — Web-to-Print (React + Supabase)
 
-Ecommerce percetakan hasil rombak visual mengikuti audit situs asli: frontend React + Vite + TypeScript,
+Demo ecommerce percetakan Zee Print (identitas teal, navy, lime): frontend React + Vite + TypeScript,
 backend Supabase (Postgres + Auth + Storage + RLS). Versi Laravel tetap
-disimpan terpisah di `~/workspace/gajahprint/` sebagai cadangan server klien.
+disimpan terpisah di `~/workspace/gajahprint/` sebagai cadangan.
 
 Tanpa konfigurasi apa pun aplikasi langsung jalan **mode dummy lokal**
 (data contoh, tersimpan di localStorage browser) untuk presentasi.
@@ -56,7 +56,7 @@ Role lain: `admin_cabang`, `cs`, `produksi`, `customer`.
   ke form bila akun Supabase sudah dibuat.
 - Logo, banner, foto produk, harga asli masih placeholder/dummy.
 
-## 5. Deploy GitHub Pages (repo `gajahprint`)
+## 5. Deploy GitHub Pages (repo demo saat ini `gajahprint`)
 1. Buat repo publik baru bernama `gajahprint` di GitHub, push isi folder ini ke branch `main`
    (file `.env` tidak ikut, sudah di `.gitignore`).
 2. Di repo → Settings → Secrets and variables → Actions → tab **Variables**,

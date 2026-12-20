@@ -6,7 +6,7 @@ const URL_ = ((import.meta as any).env?.VITE_SUPABASE_URL as string | undefined)
 const API_KEY = ((import.meta as any).env?.VITE_SUPABASE_PUBLISHABLE_KEY || (import.meta as any).env?.VITE_SUPABASE_ANON_KEY) as string | undefined;
 export const supabaseEnabled = Boolean(URL_ && API_KEY);
 export type Session = { access_token: string; refresh_token?: string; user: { id: string; email?: string; user_metadata?: any } };
-const SKEY = 'gp-supabase-session';
+const SKEY = 'zeeprint-supabase-session';
 export const loadSession = (): Session | null => { try { return JSON.parse(localStorage.getItem(SKEY) || 'null'); } catch { return null; } };
 export const saveSession = (s: Session | null) => s ? localStorage.setItem(SKEY, JSON.stringify(s)) : localStorage.removeItem(SKEY);
 async function req(path: string, init: RequestInit = {}, token?: string) {
