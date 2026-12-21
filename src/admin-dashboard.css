@@ -213,7 +213,7 @@
  .ckd-pop{width:min(290px,86vw)}
  .ckd-pop.search{width:min(330px,86vw)}
  .ckd-form{grid-template-columns:1fr}
- .ckd-ship{flex-wrap:wrap}
+ .ckd-ship{flex-wrap:wrap}.ckd-shipmain{flex:1 1 calc(100% - 64px)}.ckd-shipactions{flex:1 1 100%;padding-left:64px}.ckd-shipactions .ckd-input.sm{flex:1;min-width:0}
  .ckd-bar-row{grid-template-columns:130px 1fr 52px}
  .ckd-skeleton{grid-template-columns:1fr}
 }
