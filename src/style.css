@@ -1123,3 +1123,10 @@ body:has(.cart-empty-wrap) .breadcrumb span:last-child{color:#52606d;font-weight
 /* Profil mobile: grid tidak boleh melebar karena tab status panjang */
 .profile-layout>*{min-width:0}.profile-panel,.order-card{max-width:100%;overflow:hidden}.wrap-tabs{max-width:100%}
 @media(max-width:768px){.profile-layout{grid-template-columns:minmax(0,1fr)}.profile-menu,.profile-panel{width:100%;min-width:0}.wrap-tabs button{max-width:100%;white-space:normal;text-align:left}.order-card .actions{flex-wrap:wrap}.order-card .actions .btn{max-width:100%}}
+
+/* Search pill: satu border tunggal seperti referensi, warna hijau Codekita */
+.search-pill{height:44px;background:#fff;border:2.5px solid var(--zee-green-dark);border-radius:999px;padding:2px;box-shadow:none}
+.search-pill:focus-within{border-color:var(--zee-green-dark);box-shadow:none}
+.search-pill input{border:0!important;outline:0!important;box-shadow:none!important;background:transparent;appearance:none;-webkit-appearance:none;height:100%;padding:0 16px}
+.search-pill input:focus{border:0!important;outline:0!important;box-shadow:none!important}
+.search-pill button{width:36px;height:36px;margin-left:2px;background:var(--zee-green);color:var(--zee-on-green);box-shadow:none}
