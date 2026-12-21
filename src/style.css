@@ -73,7 +73,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .help button:hover{background:#fff;color:#008f25;transform:translateY(-1px)}
 .city-pill:hover{border-color:#65d98a;box-shadow:0 5px 16px rgba(0,168,43,.1)}
 .search-pill{transition:border-color .25s var(--ease),box-shadow .3s var(--ease)}
-.search-pill:focus-within{border-color:#65d98a;box-shadow:0 0 0 4px rgba(0,168,43,.09)}
+.search-pill:focus-within{border-color:#65d98a;box-shadow:none}
 .search-pill button:hover{transform:scale(1.08) rotate(-6deg)}
 .side-banners button{transition:transform .4s var(--ease),box-shadow .4s var(--ease),filter .35s var(--ease)}
 .side-banners button:hover{transform:translateY(-3px);filter:brightness(1.07);box-shadow:0 14px 28px rgba(0,0,0,.16)}
@@ -418,7 +418,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .city-pill{background:var(--zee-mint);border-color:#c4f0d0;color:var(--zee-navy)}
 .city-pill:hover{border-color:var(--zee-lime);box-shadow:0 5px 16px rgba(0,168,43,.16)}
 .search-pill{background:#f1fbf2;border-color:#d8f2de}
-.search-pill:focus-within{border-color:var(--zee-teal-bright);box-shadow:0 0 0 4px rgba(0,220,51,.28)}
+.search-pill:focus-within{border-color:var(--zee-teal-bright);box-shadow:none}
 .search-pill button{background:linear-gradient(135deg,var(--zee-teal-bright),var(--zee-teal-dark))}
 .hicon{color:#526b7d}.hicon:hover{background:var(--zee-mint);color:var(--zee-teal-dark)}
 .hicon em,.bottomnav em,.chat-zee em{background:var(--zee-lime);color:var(--zee-navy);font-weight:800}
