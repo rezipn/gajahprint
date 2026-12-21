@@ -43,6 +43,29 @@ const DUMMY_USERS=[
  ['Dimas Saputra','dimas@contoh.id','Kudus',4,760000],['Maya Kusuma','maya@contoh.id','Yogyakarta',3,540000],
 ] as const;
 
+const DUMMY_ORDERS=[
+ {id:'CK-DMY-2401',date:'21 Des 2026, 14.42',customer:'Rina Amelia',phone:'0812-3456-7801',city:'Semarang',method:'JNE Reguler',branch:'Gayamsari',payment:'QRIS Demo',items:[{name:'Kartu Nama Standart',qty:4,unitPrice:15000}],subtotal:60000,shipping:10000,total:70000,status:'Pengiriman',resi:'JNE8821045571',address:'Jl. Majapahit No. 88, Semarang',demo:true,dummy:true},
+ {id:'CK-DMY-2402',date:'21 Des 2026, 13.18',customer:'Budi Santoso',phone:'0813-2874-1190',city:'Demak',method:'J&T Express',branch:'Gayamsari',payment:'Transfer BCA',items:[{name:'MMT | Spanduk',qty:3,unitPrice:20000}],subtotal:180000,shipping:14000,total:194000,status:'Dalam Proses Produksi',resi:'',address:'Jl. Sultan Fatah No. 21, Demak',demo:true,dummy:true},
+ {id:'CK-DMY-2403',date:'21 Des 2026, 11.05',customer:'Sari Wulandari',phone:'0857-9912-6634',city:'Surakarta',method:'Ambil di cabang',branch:'Solo',payment:'QRIS Demo',items:[{name:'Stiker Chromo',qty:500,unitPrice:450}],subtotal:225000,shipping:0,total:225000,status:'Siap Diambil',resi:'',address:'',demo:true,dummy:true},
+ {id:'CK-DMY-2404',date:'21 Des 2026, 10.31',customer:'Andi Pratama',phone:'0821-7745-9028',city:'Semarang',method:'GrabExpress Instant',branch:'Sriwijaya',payment:'QRIS Demo',items:[{name:'Y Banner',qty:2,unitPrice:70000}],subtotal:140000,shipping:22000,total:162000,status:'Selesai Produksi',resi:'GRB-771204',address:'Jl. Pandanaran No. 45, Semarang',demo:true,dummy:true},
+ {id:'CK-DMY-2405',date:'21 Des 2026, 09.14',customer:'Dimas Saputra',phone:'0896-3318-4472',city:'Kudus',method:'SiCepat Reguler',branch:'Gayamsari',payment:'Transfer Mandiri',items:[{name:'Brosur A5',qty:1000,unitPrice:190}],subtotal:190000,shipping:16000,total:206000,status:'Pembayaran Diterima',resi:'',address:'Jl. Sunan Muria No. 17, Kudus',demo:true,dummy:true},
+ {id:'CK-DMY-2406',date:'20 Des 2026, 19.48',customer:'Maya Kusuma',phone:'0819-2207-8156',city:'Yogyakarta',method:'AnterAja Reguler',branch:'Solo',payment:'QRIS Demo',items:[{name:'Kalender Meja',qty:25,unitPrice:28000}],subtotal:700000,shipping:28000,total:728000,status:'Menunggu Pembayaran',resi:'',address:'Jl. Malioboro No. 112, Yogyakarta',demo:true,dummy:true},
+ {id:'CK-DMY-2407',date:'20 Des 2026, 16.22',customer:'Fajar Nugroho',phone:'0852-6641-7309',city:'Semarang',method:'Ambil di cabang',branch:'Gayamsari',payment:'Tunai di kasir',items:[{name:'Print A3+ Color',qty:40,unitPrice:1700}],subtotal:68000,shipping:0,total:68000,status:'Selesai',resi:'',address:'',demo:true,dummy:true},
+ {id:'CK-DMY-2408',date:'20 Des 2026, 14.07',customer:'Laras Puspita',phone:'0878-1029-5561',city:'Surakarta',method:'GoSend Same Day',branch:'Solo',payment:'QRIS Demo',items:[{name:'Undangan Pernikahan',qty:300,unitPrice:2500}],subtotal:750000,shipping:18000,total:768000,status:'Pengiriman',resi:'GS-99182734',address:'Jl. Slamet Riyadi No. 301, Surakarta',demo:true,dummy:true},
+ {id:'CK-DMY-2409',date:'20 Des 2026, 10.53',customer:'Rizky Ramadhan',phone:'0812-9087-4416',city:'Semarang',method:'JNE Reguler',branch:'Sriwijaya',payment:'Transfer BCA',items:[{name:'Paper Bag Custom',qty:200,unitPrice:4500}],subtotal:900000,shipping:20000,total:920000,status:'Selesai',resi:'JNE7719048820',address:'Jl. Setiabudi No. 66, Semarang',demo:true,dummy:true},
+ {id:'CK-DMY-2410',date:'19 Des 2026, 15.36',customer:'Nabila Zahra',phone:'0822-7315-2084',city:'Demak',method:'J&T Express',branch:'Gayamsari',payment:'QRIS Demo',items:[{name:'Plakat Akrilik',qty:6,unitPrice:85000}],subtotal:510000,shipping:15000,total:525000,status:'Menunggu Pembayaran',resi:'',address:'Jl. Bhayangkara No. 9, Demak',demo:true,dummy:true},
+];
+const DUMMY_REVIEWS=[
+ {id:'dmr1',name:'Rina Amelia',rating:5,text:'Hasil cetak tajam, warna sesuai file. Pengiriman cepat.',status:'pending',dummy:true},
+ {id:'dmr2',name:'Budi Santoso',rating:5,text:'Spanduk rapi dan admin responsif saat konfirmasi desain.',status:'approved',dummy:true},
+ {id:'dmr3',name:'Laras Puspita',rating:4,text:'Undangan bagus, semoga pilihan kertas premium ditambah.',status:'pending',dummy:true},
+];
+const DUMMY_MESSAGES=[
+ {from:'customer',text:'Halo admin, pesanan kartu nama saya sudah masuk produksi?',time:'14.36',dummy:true},
+ {from:'admin',text:'Halo Kak Rina, sudah masuk produksi dan estimasi kirim hari ini.',time:'14.38',dummy:true},
+ {from:'customer',text:'Siap, terima kasih admin.',time:'14.40',dummy:true},
+];
+
 function LogoMark(){return <svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M0 20C0 12.5231 0 8.78461 1.60769 6C2.66091 4.17577 4.17577 2.66091 6 1.60769C8.78461 0 12.5231 0 20 0C27.4769 0 31.2154 0 34 1.60769C35.8242 2.66091 37.3391 4.17577 38.3923 6C40 8.78461 40 12.5231 40 20C40 27.4769 40 31.2154 38.3923 34C37.3391 35.8242 35.8242 37.3391 34 38.3923C31.2154 40 27.4769 40 20 40C12.5231 40 8.78461 40 6 38.3923C4.17577 37.3391 2.66091 35.8242 1.60769 34C0 31.2154 0 27.4769 0 20Z" fill="#00DC33"/><path fillRule="evenodd" clipRule="evenodd" d="M28.0441 7.60927C28.8868 6.80331 30.2152 6.79965 31.0622 7.58229L31.1425 7.66005L31.4164 7.94729C34.1911 10.9318 35.2251 14.4098 34.9599 17.8065C34.6908 21.2511 33.1012 24.4994 30.8836 27.0664C28.6673 29.6316 25.7084 31.6519 22.51 32.5287C19.2714 33.4164 15.7294 33.1334 12.6547 30.9629C10.0469 29.1218 9.05406 26.1465 8.98661 23.2561C7.52323 22.5384 5.98346 21.6463 4.36789 20.5615L3.941 20.2716L3.85006 20.206C2.93285 19.5053 2.72313 18.2084 3.39161 17.2564C4.06029 16.3043 5.36233 16.046 6.34665 16.6512L6.44134 16.7126L6.83024 16.9771C7.79805 17.6269 8.72153 18.1903 9.59966 18.6767C10.1661 16.6889 11.1047 14.7802 12.3413 13.207C14.1938 10.8501 16.9713 8.96525 20.374 9.24647C23.439 9.49995 25.7036 11.081 26.8725 13.3122C28.0044 15.4728 28.0211 18.0719 27.0319 20.307C26.0234 22.5857 23.976 24.484 21.0309 25.2662C18.9114 25.8291 16.4284 25.7905 13.6267 25.0367V25.0377C12.5115 24.7375 11.3427 24.323 10.1212 23.7846C9.8472 23.6638 9.60873 23.8483 10.1212 24.1686C11.5636 25.1924 13.5956 26.0505 14.1836 26.3385C14.4615 26.788 14.8061 27.1568 15.2011 27.4356C17.0188 28.7188 19.1451 28.9539 21.3396 28.3523C23.5743 27.7397 25.8141 26.2625 27.5514 24.2516C29.2873 22.2423 30.4065 19.8348 30.5909 17.4727C30.765 15.2439 30.1218 12.9543 28.1842 10.8736L27.9927 10.6731L27.9162 10.5906C27.1538 9.72748 27.2018 8.41516 28.0441 7.60927ZM20.0092 13.5651C18.6033 13.4489 17.1196 14.189 15.8013 15.8662C14.7973 17.1436 14.0376 18.8033 13.6503 20.5112C16.4093 21.4544 18.4655 21.4608 19.8942 21.0814C21.5481 20.6422 22.5399 19.6477 23.0172 18.5693C23.5137 17.4472 23.4628 16.2245 22.9813 15.3055C22.5369 14.4571 21.6422 13.7002 20.0092 13.5651Z" fill="#fff"/></svg>}
 const I=({n}:{n:string})=>{const p:Record<string,React.ReactNode>={search:<><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></>,bell:<><path d="M18 9a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></>,chev:<path d="m6 9 6 6 6-6"/>,dl:<><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M4 20h16"/></>,x:<path d="M5 5l14 14M19 5 5 19"/>,check:<path d="m4 12 5 5L20 6"/>,truck:<><path d="M2 6h12v11H2zM14 10h4l4 4v3h-8"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/></>,store:<><path d="M4 10v10h16V10M3 6l1.5-3h15L21 6c0 2-1.5 3.5-3.5 3.5S14 8 14 6c0 2-1.5 3.5-3.5 3.5S7 8 7 6c0 2-1.5 3.5-4 3.5C4.5 9.5 3 8 3 6z"/></>};
  return <svg className="ckd-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{p[n]||p.check}</svg>};
@@ -66,6 +89,12 @@ export default function AdminDashboard(props:any){
  const[orderQ,setOrderQ]=useState('');const[statusF,setStatusF]=useState('Semua');
  const[txF,setTxF]=useState('Semua');const[shipF,setShipF]=useState('Semua');
  const[chatText,setChatText]=useState('');const[actAll,setActAll]=useState(false);
+ const[dummyOrders,setDummyOrders]=useState<any[]>(DUMMY_ORDERS);
+ const[dummyReviews,setDummyReviews]=useState<any[]>(DUMMY_REVIEWS);
+ const[localMessages,setLocalMessages]=useState<any[]>([]);
+ const allOrders=[...orders,...dummyOrders];
+ const allReviews=[...reviews,...dummyReviews];
+ const allMessages=[...messages,...(messages.length?localMessages:DUMMY_MESSAGES),...(messages.length?[]:localMessages)];
  const navRef=useRef<HTMLElement>(null);
 
  useEffect(()=>{const t=setTimeout(()=>setLoading(false),520);return()=>clearTimeout(t)},[]);
@@ -75,12 +104,12 @@ export default function AdminDashboard(props:any){
  const data=useMemo(()=>series(period),[period]);
  const maxV=Math.max(...data.map(d=>Math.max(d.sold,d.ret)),10);
  const scale=period===7?0.26:period===30?1:2.85;
- const realRevenue=orders.reduce((a:number,o:any)=>a+o.total,0);
+ const realRevenue=allOrders.reduce((a:number,o:any)=>a+o.total,0);
  const revenue=Math.round(27430000*scale)+realRevenue;
- const customers=Math.round(1226*scale)+new Set(orders.map((o:any)=>o.customer)).size;
- const totalOrders=Math.round(15210*scale/10)+orders.length;
- const unpaid=orders.filter((o:any)=>o.status==='Menunggu Pembayaran').length;
- const pendingReviews=reviews.filter((r:any)=>r.status==='pending').length;
+ const customers=Math.round(1226*scale)+new Set(allOrders.map((o:any)=>o.customer)).size;
+ const totalOrders=Math.round(15210*scale/10)+allOrders.length;
+ const unpaid=allOrders.filter((o:any)=>o.status==='Menunggu Pembayaran').length;
+ const pendingReviews=allReviews.filter((r:any)=>r.status==='pending').length;
 
  const enriched=useMemo(()=>products.map((p:any)=>{
   const h=hash(p.id);const sold=Math.round(p.reviews*0.58+(h%180));const stock=8+(h%220);
@@ -96,12 +125,11 @@ export default function AdminDashboard(props:any){
  const sortBy=(k:string)=>{if(sortKey===k)setSortDir(d=>-d);else{setSortKey(k);setSortDir(k==='name'?1:-1)}setPage(1)};
 
  const activity=useMemo(()=>{
-  const real=orders.slice(0,3).map((o:any)=>[o.customer||'Pelanggan','memesan',o.items?.[0]?.name||o.id,o.date||'baru saja']);
+  const real=allOrders.slice(0,3).map((o:any)=>[o.customer||'Pelanggan','memesan',o.items?.[0]?.name||o.id,o.date||'baru saja']);
   return[...real,...DUMMY_ACTIVITY];
- },[orders]);
-
+ },[allOrders]);
  const exportOverview=()=>{downloadCsv('codekita-overview.csv',[['Produk','Kategori','Stok (dummy)','Terjual (dummy)','Harga','Status'],...enriched.map((p:any)=>[p.name,p.cat,p.stock,p.sold,p.base,p.status])]);say('Export overview diunduh (CSV)')};
- const exportOrders=()=>{downloadCsv('codekita-transaksi.csv',[['ID','Tanggal','Pelanggan','Kota','Pembayaran','Status','Total'],...orders.map((o:any)=>[o.id,o.date,o.customer,o.city,o.payment,o.status,o.total])]);say('Export transaksi diunduh (CSV)')};
+ const exportOrders=()=>{downloadCsv('codekita-transaksi.csv',[['ID','Tanggal','Pelanggan','Kota','Pembayaran','Status','Total','Sumber'],...allOrders.map((o:any)=>[o.id,o.date,o.customer,o.city,o.payment,o.status,o.total,o.dummy?'dummy':'data aplikasi'])]);say('Export transaksi diunduh (CSV)')};
 
  const saveProduct=()=>{
   if(!form?.name||!form?.base){say('Nama dan harga produk wajib diisi');return}
@@ -111,17 +139,22 @@ export default function AdminDashboard(props:any){
   setForm(null);say('Produk tersimpan');
   if(supabaseEnabled&&session)sbInsert('products',{slug:row.id||'p'+Date.now(),name:row.name,base_price:row.base,unit:row.unit,description:row.desc,eta:row.eta},session.access_token).catch(()=>{});
  };
+ const updateOrder=(o:any,patch:any)=>{
+  if(o.dummy)setDummyOrders(prev=>prev.map((x:any)=>x.id===o.id?{...x,...patch}:x));
+  else setOrders(orders.map((x:any)=>x.id===o.id?{...x,...patch}:x));
+ };
+ const removeOrder=(o:any)=>{if(o.dummy){setDummyOrders(prev=>prev.filter((x:any)=>x.id!==o.id));say('Pesanan dummy '+o.id+' dihapus')}else deleteOrder(o)};
  const setOrderStatus=(o:any,status:string)=>{
-  setOrders(orders.map((x:any)=>x.id===o.id?{...x,status,demo:false,nextAt:undefined,history:[...(x.history||[]),{status,at:Date.now()}]}:x));
-  say('Status '+o.id+' → '+status);
-  if(supabaseEnabled&&session)sbUpdate('orders','code=eq.'+o.id,{status},session.access_token).catch(()=>{});
+  updateOrder(o,{status,nextAt:undefined,history:[...(o.history||[]),{status,at:Date.now()}]});
+  say('Status '+o.id+' → '+status+(o.dummy?' (dummy)':''));
+  if(!o.dummy&&supabaseEnabled&&session)sbUpdate('orders','code=eq.'+o.id,{status},session.access_token).catch(()=>{});
  };
  const advance=(o:any)=>{const i=ALL_STATUSES.indexOf(o.status);if(i<ALL_STATUSES.length-1)setOrderStatus(o,ALL_STATUSES[i+1]);else say('Pesanan sudah selesai')};
  const globalSearch=(e:React.FormEvent)=>{e.preventDefault();const q=globalQ.trim().toLowerCase();if(!q)return;
-  if(orders.some((o:any)=>o.id.toLowerCase().includes(q))){setOrderQ(globalQ);go('orders')}
+  if(allOrders.some((o:any)=>o.id.toLowerCase().includes(q))){setOrderQ(globalQ);go('orders')}
   else{setProdQ(globalQ);setTableQ(globalQ);go('products')}
   setSearchOpen(false)};
- const sendChat=()=>{if(!chatText.trim())return;setMessages([...messages,{from:'admin',text:chatText.trim(),time:new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}),read:true}]);setChatText('');say('Balasan terkirim')};
+ const sendChat=()=>{if(!chatText.trim())return;setLocalMessages(prev=>[...prev,{from:'admin',text:chatText.trim(),time:new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}),read:true}]);setChatText('');say('Balasan terkirim')};
 
  const chart=(tall=false)=>(
   <div className={'ckd-chart'+(tall?' tall':'')} onMouseLeave={()=>setHover(-1)}>
@@ -130,8 +163,8 @@ export default function AdminDashboard(props:any){
     {data.map((d,i)=>(
      <button type="button" key={i} className={'ckd-bargroup'+(hover===i?' on':'')} onMouseEnter={()=>setHover(i)} onFocus={()=>setHover(i)} onClick={()=>setHover(i)} aria-label={d.label+': '+d.sold+' terjual, '+d.ret+' retur'}>
       <span className="ckd-barwrap">
-       {showRet&&<i className="ret" style={{height:(d.ret/maxV*100)+'%',animationDelay:(i*22)+'ms'}}/>}
-       {showSold&&<i className="sold" style={{height:(d.sold/maxV*100)+'%',animationDelay:(i*22)+'ms'}}/>}
+       {showRet&&<i className="ret" style={{height:(d.ret/maxV*100)+'%',animationDelay:(i*55)+'ms'}}/>}
+       {showSold&&<i className="sold" style={{height:(d.sold/maxV*100)+'%',animationDelay:(i*55)+'ms'}}/>}
       </span>
       {(period===7||i%5===0||i===data.length-1)&&<small>{d.label}</small>}
       {hover===i&&<span className="ckd-tip"><b>{d.label}</b><span><i className="dot sold"/>{d.sold} terjual</span><span><i className="dot ret"/>{d.ret} retur</span></span>}
@@ -143,9 +176,9 @@ export default function AdminDashboard(props:any){
   <div className="ckd-stats">
    <article className="ckd-card ckd-stat hero rise" style={{'--d':'0ms'} as React.CSSProperties}>
     <div><h3>Total Revenue</h3><p className="ckd-big">{rp(revenue)} <em className="up">+12,3%</em></p><small>{rp(Math.round(revenue/1.123))} periode lalu</small></div>
-    <div className="ckd-mini-bars" aria-hidden="true">{[42,58,50,74,88].map((h,i)=><span key={i}><i style={{height:(h*0.62)+'px',animationDelay:(i*90)+'ms'}}/><small>{['Apr','Mei','Jun','Jul','Agu'][i]}</small></span>)}</div>
+    <div className="ckd-mini-bars" aria-hidden="true">{[42,58,50,74,88].map((h,i)=><span key={i}><i style={{height:(h*0.62)+'px',animationDelay:(i*140)+'ms'}}/><small>{['Apr','Mei','Jun','Jul','Agu'][i]}</small></span>)}</div>
    </article>
-   <article className="ckd-card ckd-stat rise" style={{'--d':'90ms'} as React.CSSProperties}>
+   <article className="ckd-card ckd-stat rise" style={{'--d':'150ms'} as React.CSSProperties}>
     <div><h3>Total Customers</h3><p className="ckd-big">{customers.toLocaleString('id-ID')} <em className="up">+2,2%</em></p><small>{Math.round(customers*0.46).toLocaleString('id-ID')} pelanggan periode lalu</small></div>
     <div className="ckd-donutwrap">
      <svg className="ckd-donut" viewBox="0 0 80 80" role="img" aria-label="Distribusi pelanggan 63 persen bisnis, 37 persen personal">
@@ -155,7 +188,7 @@ export default function AdminDashboard(props:any){
      <small><i className="dot sold"/>Bisnis 63% · <i className="dot ret"/>Personal 37%</small>
     </div>
    </article>
-   <article className="ckd-card ckd-stat rise" style={{'--d':'180ms'} as React.CSSProperties}>
+   <article className="ckd-card ckd-stat rise" style={{'--d':'300ms'} as React.CSSProperties}>
     <div><h3>Total Orders</h3><p className="ckd-big">{totalOrders.toLocaleString('id-ID')} <em className="up">+5,6%</em></p><small>{Math.round(totalOrders*0.66).toLocaleString('id-ID')} order periode lalu</small></div>
     <div className="ckd-spark">
      <svg viewBox="0 0 140 56" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ckdSpark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#00DC33" stopOpacity=".35"/><stop offset="1" stopColor="#00DC33" stopOpacity="0"/></linearGradient></defs>
@@ -168,14 +201,14 @@ export default function AdminDashboard(props:any){
 
  const productTable=(full=false)=>{
   const rows=full?tableRows.slice(0,10):pageRows;
-  return <div className="ckd-card rise" style={{'--d':'320ms'} as React.CSSProperties}>
+  return <div className="ckd-card rise" style={{'--d':'560ms'} as React.CSSProperties}>
    <div className="ckd-cardhead"><h3>Product sales</h3>
     <label className="ckd-search"><I n="search"/><input value={tableQ} onChange={e=>{setTableQ(e.target.value);setPage(1)}} placeholder="Cari produk…" aria-label="Cari produk di tabel"/></label></div>
    <div className="ckd-tablewrap"><table className="ckd-table">
     <thead><tr>{[['name','Name'],['stock','Stock'],['sold','Sold'],['base','Price'],['status','Status']].map(([k,l])=>(
      <th key={k}><button onClick={()=>sortBy(k)} aria-label={'Urutkan '+l}>{l}{sortKey===k?(sortDir===1?' ↑':' ↓'):''}</button></th>))}</tr></thead>
-    <tbody>{rows.map((p:any)=>(
-     <tr key={p.id} onClick={()=>{setProdQ(p.name);go('products')}} title="Buka di Products">
+    <tbody>{rows.map((p:any,i:number)=>(
+     <tr key={p.id} className="ckd-row-in" style={{animationDelay:(i*150)+'ms'} as React.CSSProperties} onClick={()=>{setProdQ(p.name);go('products')}} title="Buka di Products">
       <td><span className="ckd-prod"><span className="ckd-thumb"><ProductArt product={p}/></span><span><b>{p.name}</b><small>{p.cat}</small></span></span></td>
       <td>{p.stock}</td><td>{p.sold.toLocaleString('id-ID')}</td><td>{rp(p.base)}<small>/{p.unit}</small></td>
       <td><em className={'ckd-pill '+(p.status==='Stok menipis'?'warn':p.status==='Terlaris'?'hot':'ok')}>{p.status}</em></td>
@@ -191,18 +224,18 @@ export default function AdminDashboard(props:any){
  const ordersTable=(list:any[])=>(
   <div className="ckd-tablewrap"><table className="ckd-table">
    <thead><tr><th>Pesanan</th><th>Pelanggan</th><th>Kota / Cabang</th><th>Total</th><th>Status</th><th>Resi</th><th>Aksi</th></tr></thead>
-   <tbody>{list.map((o:any)=>(
-    <tr key={o.id}><td><b>{o.id}</b><small>{o.date}{o.demo?' · DEMO':''}</small></td>
+   <tbody>{list.map((o:any,i:number)=>(
+    <tr key={o.id} className="ckd-row-in" style={{animationDelay:(i*150)+'ms'} as React.CSSProperties}><td><b>{o.id}</b><small>{o.date}{o.dummy?' · DUMMY':o.demo?' · DEMO':''}</small></td>
      <td>{o.customer}<small>{o.phone}</small></td><td>{o.city}<small>{o.branch} · {o.method}</small></td>
      <td>{rp(o.total)}</td>
      <td><select className="ckd-select sm" value={o.status} onChange={e=>setOrderStatus(o,e.target.value)} aria-label={'Status '+o.id}>{ALL_STATUSES.map(s=><option key={s}>{s}</option>)}</select></td>
-     <td><input className="ckd-input sm" value={o.resi||''} placeholder="Input resi" onChange={e=>setOrders(orders.map((x:any)=>x.id===o.id?{...x,resi:e.target.value}:x))} aria-label={'Resi '+o.id}/></td>
+     <td><input className="ckd-input sm" value={o.resi||''} placeholder="Input resi" onChange={e=>updateOrder(o,{resi:e.target.value})} aria-label={'Resi '+o.id}/></td>
      <td><span className="ckd-rowbtns"><button className="ckd-btn ghost sm" onClick={()=>advance(o)}>Lanjut status</button>
-      <button className="ckd-btn danger sm" onClick={()=>setConfirm({msg:'Hapus permanen pesanan '+o.id+'? Tindakan ini tidak bisa dibatalkan.',confirmLabel:'Hapus Permanen',danger:true,fn:()=>deleteOrder(o)})}>Hapus</button></span></td></tr>))}
+      <button className="ckd-btn danger sm" onClick={()=>setConfirm({msg:'Hapus permanen pesanan '+o.id+'? Tindakan ini tidak bisa dibatalkan.',confirmLabel:'Hapus Permanen',danger:true,fn:()=>removeOrder(o)})}>Hapus</button></span></td></tr>))}
     {!list.length&&<tr><td colSpan={7} className="ckd-empty">Belum ada pesanan pada filter ini. Buat order demo dari toko untuk mengisi data.</td></tr>}
    </tbody></table></div>);
 
- const filteredOrders=orders.filter((o:any)=>(statusF==='Semua'||o.status===statusF)&&(!orderQ||(o.id+' '+o.customer).toLowerCase().includes(orderQ.toLowerCase())));
+ const filteredOrders=allOrders.filter((o:any)=>(statusF==='Semua'||o.status===statusF)&&(!orderQ||(o.id+' '+o.customer).toLowerCase().includes(orderQ.toLowerCase())));
 
  return <div className="ckd">
   <header className="ckd-top">
@@ -245,7 +278,7 @@ export default function AdminDashboard(props:any){
     </div>
     <div className="ckd-grid-top">
      {statCards}
-     <section className="ckd-card ckd-sales rise" style={{'--d':'120ms'} as React.CSSProperties}>
+     <section className="ckd-card ckd-sales rise" style={{'--d':'220ms'} as React.CSSProperties}>
       <div className="ckd-cardhead"><h3>Product Sales</h3>
        <div className="ckd-legend">
         <button className={showSold?'on':''} onClick={()=>setShowSold(v=>!v)} aria-pressed={showSold}><i className="dot sold"/>Product sold</button>
@@ -255,19 +288,19 @@ export default function AdminDashboard(props:any){
      </section>
     </div>
     <div className="ckd-grid-bottom">
-     <section className="ckd-card rise" style={{'--d':'240ms'} as React.CSSProperties}>
+     <section className="ckd-card rise" style={{'--d':'420ms'} as React.CSSProperties}>
       <div className="ckd-cardhead"><h3>Top sales by city</h3><em className="ckd-demo">dummy</em></div>
       {CITIES.map(([city,pct,code],i)=>(
-       <button key={city} className="ckd-city" onClick={()=>{setOrderQ('');setStatusF('Semua');go('orders');say('Menampilkan pesanan, kota teratas '+city+' (dummy)')}}>
+       <button key={city} className="ckd-city ckd-row-in" style={{animationDelay:(i*150)+'ms'} as React.CSSProperties} onClick={()=>{setOrderQ('');setStatusF('Semua');go('orders');say('Menampilkan pesanan, kota teratas '+city+' (dummy)')}}>
         <span className="ckd-flag">{code}</span><span className="ckd-cityname">{city}</span>
-        <span className="ckd-progress"><i style={{width:pct+'%',animationDelay:(i*110)+'ms'}}/></span><b>{pct}%</b>
+        <span className="ckd-progress"><i style={{width:pct+'%',animationDelay:(i*160)+'ms'}}/></span><b>{pct}%</b>
        </button>))}
      </section>
      {productTable()}
-     <section className="ckd-card rise" style={{'--d':'400ms'} as React.CSSProperties}>
+     <section className="ckd-card rise" style={{'--d':'700ms'} as React.CSSProperties}>
       <div className="ckd-cardhead"><h3>Activity</h3><button className="ckd-link" onClick={()=>setActAll(v=>!v)}>{actAll?'Ringkas':'View all'}</button></div>
       {(actAll?activity:activity.slice(0,4)).map(([name,verb,prod,time],i)=>(
-       <button key={i} className="ckd-activity" onClick={()=>go('orders')}>
+       <button key={i} className="ckd-activity ckd-row-in" style={{animationDelay:(i*150)+'ms'} as React.CSSProperties} onClick={()=>go('orders')}>
         <span className="ckd-ava" style={{'--h':(hash(name)%360)} as React.CSSProperties}>{name[0]}</span>
         <span><b>{name}</b><small>{verb} <em>{prod}</em></small></span><time>{time}</time>
        </button>))}
@@ -284,20 +317,20 @@ export default function AdminDashboard(props:any){
      <div className="ckd-legend"><button className={showSold?'on':''} onClick={()=>setShowSold(v=>!v)}><i className="dot sold"/>Product sold</button>
      <button className={showRet?'on':''} onClick={()=>setShowRet(v=>!v)}><i className="dot ret"/>Product return</button></div></div>{chart(true)}</section>
     <div className="ckd-grid-2">
-     <section className="ckd-card rise" style={{'--d':'120ms'} as React.CSSProperties}><h3>Terjual per kategori (dummy)</h3>
+     <section className="ckd-card rise" style={{'--d':'220ms'} as React.CSSProperties}><h3>Terjual per kategori (dummy)</h3>
       {CATS.map((c,i)=>{const v=enriched.filter((p:any)=>p.cat===c).reduce((a:number,p:any)=>a+p.sold,0);const mx=Math.max(...CATS.map(x=>enriched.filter((p:any)=>p.cat===x).reduce((a:number,p:any)=>a+p.sold,0)),1);
-       return <div className="ckd-bar-row" key={c}><span>{c}</span><span className="ckd-progress"><i style={{width:(v/mx*100)+'%',animationDelay:(i*70)+'ms'}}/></span><b>{v.toLocaleString('id-ID')}</b></div>})}
+       return <div className="ckd-bar-row ckd-row-in" style={{animationDelay:(i*130)+'ms'} as React.CSSProperties} key={c}><span>{c}</span><span className="ckd-progress"><i style={{width:(v/mx*100)+'%',animationDelay:(i*130)+'ms'}}/></span><b>{v.toLocaleString('id-ID')}</b></div>})}
      </section>
-     <section className="ckd-card rise" style={{'--d':'200ms'} as React.CSSProperties}><h3>Pesanan per status (data aplikasi)</h3>
-      {ALL_STATUSES.map((s,i)=>{const v=orders.filter((o:any)=>o.status===s).length;
-       return <button className="ckd-bar-row btn" key={s} onClick={()=>{setStatusF(s);go('orders')}}><span>{s}</span><span className="ckd-progress"><i style={{width:Math.min(100,v*25)+'%',animationDelay:(i*70)+'ms'}}/></span><b>{v}</b></button>})}
+     <section className="ckd-card rise" style={{'--d':'380ms'} as React.CSSProperties}><h3>Pesanan per status (data aplikasi)</h3>
+      {ALL_STATUSES.map((s,i)=>{const v=allOrders.filter((o:any)=>o.status===s).length;
+       return <button className="ckd-bar-row btn ckd-row-in" style={{animationDelay:(i*130)+'ms'} as React.CSSProperties} key={s} onClick={()=>{setStatusF(s);go('orders')}}><span>{s}</span><span className="ckd-progress"><i style={{width:Math.min(100,v*25)+'%',animationDelay:(i*130)+'ms'}}/></span><b>{v}</b></button>})}
       <p className="ckd-note">Klik status untuk membuka daftar pesanan terfilter.</p>
      </section>
     </div>
    </>}
 
    {tab==='orders'&&<>
-    <div className="ckd-head rise"><div><h1>Orders</h1><p>{orders.length} pesanan tercatat di aplikasi ini</p></div>
+    <div className="ckd-head rise"><div><h1>Orders</h1><p>{allOrders.length} pesanan · {orders.length} data aplikasi + {dummyOrders.length} dummy berlabel</p></div>
      <button className="ckd-btn primary" onClick={exportOrders}><I n="dl"/> Export</button></div>
     <section className="ckd-card rise">
      <div className="ckd-toolbar">
@@ -325,8 +358,8 @@ export default function AdminDashboard(props:any){
      <div className="ckd-toolbar"><label className="ckd-search grow"><I n="search"/><input value={prodQ} onChange={e=>setProdQ(e.target.value)} placeholder="Cari produk…" aria-label="Cari produk"/></label></div>
      <div className="ckd-tablewrap"><table className="ckd-table">
       <thead><tr><th>Produk</th><th>Kategori</th><th>Harga</th><th>Stock</th><th>Sold</th><th>Aksi</th></tr></thead>
-      <tbody>{enriched.filter((p:any)=>!prodQ||p.name.toLowerCase().includes(prodQ.toLowerCase())).map((p:any)=>(
-       <tr key={p.id}><td><span className="ckd-prod"><span className="ckd-thumb"><ProductArt product={p}/></span><span><b>{p.name}</b><small>{p.sub}</small></span></span></td>
+      <tbody>{enriched.filter((p:any)=>!prodQ||p.name.toLowerCase().includes(prodQ.toLowerCase())).map((p:any,i:number)=>(
+       <tr key={p.id} className="ckd-row-in" style={{animationDelay:(Math.min(i,12)*120)+'ms'} as React.CSSProperties}><td><span className="ckd-prod"><span className="ckd-thumb"><ProductArt product={p}/></span><span><b>{p.name}</b><small>{p.sub}</small></span></span></td>
         <td>{p.cat}</td><td>{rp(p.base)}/{p.unit}</td><td>{p.stock}</td><td>{p.sold.toLocaleString('id-ID')}</td>
         <td><span className="ckd-rowbtns"><button className="ckd-btn ghost sm" onClick={()=>setForm({...p})}>Edit</button>
          <button className="ckd-btn danger sm" onClick={()=>setConfirm({msg:'Hapus produk '+p.name+'?',fn:()=>setProducts(products.filter((x:any)=>x.id!==p.id))})}>Hapus</button></span></td></tr>))}
@@ -335,42 +368,42 @@ export default function AdminDashboard(props:any){
    </>}
 
    {tab==='transactions'&&<>
-    <div className="ckd-head rise"><div><h1>Transactions</h1><p>Pembayaran pesanan · QRIS demo belum terhubung gateway</p></div>
+    <div className="ckd-head rise"><div><h1>Transactions</h1><p>Pembayaran pesanan · QRIS demo belum terhubung gateway <em className="ckd-demo">termasuk {dummyOrders.length} transaksi dummy</em></p></div>
      <button className="ckd-btn primary" onClick={exportOrders}><I n="dl"/> Export</button></div>
     <div className="ckd-kpis">
-     {[['Total tercatat',rp(realRevenue)],['Sudah dibayar',rp(orders.filter((o:any)=>o.status!=='Menunggu Pembayaran').reduce((a:number,o:any)=>a+o.total,0))],['Menunggu pembayaran',String(unpaid)],['Transaksi',String(orders.length)]].map(([l,v],i)=>(
-      <article className="ckd-card ckd-kpi rise" key={l} style={{'--d':(i*80)+'ms'} as React.CSSProperties}><small>{l}</small><b>{v}</b></article>))}
+     {[['Total tercatat',rp(realRevenue)],['Sudah dibayar',rp(allOrders.filter((o:any)=>o.status!=='Menunggu Pembayaran').reduce((a:number,o:any)=>a+o.total,0))],['Menunggu pembayaran',String(unpaid)],['Transaksi',String(allOrders.length)]].map(([l,v],i)=>(
+      <article className="ckd-card ckd-kpi rise" key={l} style={{'--d':(i*170)+'ms'} as React.CSSProperties}><small>{l}</small><b>{v}</b></article>))}
     </div>
     <section className="ckd-card rise">
      <div className="ckd-toolbar">{['Semua','Sudah dibayar','Menunggu'].map(f=><button key={f} className={'ckd-chip'+(txF===f?' on':'')} onClick={()=>setTxF(f)}>{f}</button>)}</div>
      <div className="ckd-tablewrap"><table className="ckd-table">
       <thead><tr><th>Transaksi</th><th>Pelanggan</th><th>Metode</th><th>Status</th><th>Nominal</th><th>Aksi</th></tr></thead>
-      <tbody>{orders.filter((o:any)=>txF==='Semua'||(txF==='Menunggu'?o.status==='Menunggu Pembayaran':o.status!=='Menunggu Pembayaran')).map((o:any)=>(
-       <tr key={o.id}><td><b>{o.id}</b><small>{o.date}</small></td><td>{o.customer}</td><td>{o.payment}</td>
+      <tbody>{allOrders.filter((o:any)=>txF==='Semua'||(txF==='Menunggu'?o.status==='Menunggu Pembayaran':o.status!=='Menunggu Pembayaran' )).map((o:any,i:number)=>(
+       <tr key={o.id} className="ckd-row-in" style={{animationDelay:(i*150)+'ms'} as React.CSSProperties}><td><b>{o.id}</b><small>{o.date}{o.dummy?' · DUMMY':''}</small></td><td>{o.customer}{o.dummy&&<small>pelanggan dummy</small>}</td><td>{o.payment}</td>
         <td><em className={'ckd-pill '+(o.status==='Menunggu Pembayaran'?'warn':'ok')}>{o.status==='Menunggu Pembayaran'?'Menunggu':'Dibayar'}</em><small>{o.status}</small></td>
         <td>{rp(o.total)}</td><td><button className="ckd-btn ghost sm" onClick={()=>{setOrderQ(o.id);go('orders')}}>Detail order</button></td></tr>))}
-       {!orders.length&&<tr><td colSpan={6} className="ckd-empty">Belum ada transaksi. Checkout demo dari toko akan muncul di sini.</td></tr>}
+       {!allOrders.length&&<tr><td colSpan={6} className="ckd-empty">Belum ada transaksi pada filter ini.</td></tr>}
       </tbody></table></div>
     </section>
    </>}
 
    {tab==='shipping'&&<>
-    <div className="ckd-head rise"><div><h1>Shipping</h1><p>Pengiriman kurir dan pengambilan cabang</p></div></div>
+    <div className="ckd-head rise"><div><h1>Shipping</h1><p>Pengiriman kurir dan pengambilan cabang <em className="ckd-demo">termasuk {dummyOrders.length} pengiriman dummy</em></p></div></div>
     <section className="ckd-card rise">
      <div className="ckd-toolbar">{['Semua','Kurir','Ambil di toko','Selesai'].map(f=><button key={f} className={'ckd-chip'+(shipF===f?' on':'')} onClick={()=>setShipF(f)}>{f}</button>)}</div>
      <div className="ckd-shiplist">
-      {orders.filter((o:any)=>shipF==='Semua'||(shipF==='Selesai'?o.status==='Selesai':shipF==='Ambil di toko'?/ambil/i.test(o.method):!/ambil/i.test(o.method))).map((o:any)=>(
-       <article className="ckd-ship" key={o.id}>
+      {allOrders.filter((o:any)=>shipF==='Semua'||(shipF==='Selesai'?o.status==='Selesai':shipF==='Ambil di toko'?/ambil/i.test(o.method):!/ambil/i.test(o.method) )).map((o:any,i:number)=>(
+       <article className="ckd-ship ckd-row-in" style={{animationDelay:(i*160)+'ms'} as React.CSSProperties} key={o.id}>
         <span className="ckd-shipicon"><I n={/ambil/i.test(o.method)?'store':'truck'}/></span>
-        <span className="ckd-shipmain"><b>{o.id} · {o.customer}</b><small>{o.method} · {o.branch}, {o.city}{o.address?' · '+o.address:''}</small>
+        <span className="ckd-shipmain"><b>{o.id} · {o.customer}</b>{o.dummy&&<em className="ckd-demo fit">DUMMY</em>}<small>{o.method} · {o.branch}, {o.city}{o.address?' · '+o.address:''}</small>
          <span className="ckd-progress"><i style={{width:(Math.max(0,ALL_STATUSES.indexOf(o.status))+1)/ALL_STATUSES.length*100+'%'}}/></span>
          <small>{o.status}</small></span>
         <span className="ckd-shipactions">
-         <input className="ckd-input sm" value={o.resi||''} placeholder="Resi" aria-label={'Resi '+o.id} onChange={e=>setOrders(orders.map((x:any)=>x.id===o.id?{...x,resi:e.target.value}:x))}/>
+         <input className="ckd-input sm" value={o.resi||''} placeholder="Resi" aria-label={'Resi '+o.id} onChange={e=>updateOrder(o,{resi:e.target.value})}/>
          <button className="ckd-btn primary sm" disabled={o.status==='Selesai'} onClick={()=>advance(o)}>{o.status==='Selesai'?'Selesai':'Lanjut status'}</button>
         </span>
        </article>))}
-      {!orders.length&&<div className="ckd-empty">Belum ada pengiriman. Pesanan demo akan muncul di sini.</div>}
+      {!allOrders.filter((o:any)=>shipF==='Semua'||(shipF==='Selesai'?o.status==='Selesai':shipF==='Ambil di toko'?/ambil/i.test(o.method):!/ambil/i.test(o.method))).length&&<div className="ckd-empty">Belum ada pengiriman pada filter ini.</div>}
      </div>
     </section>
    </>}
@@ -392,15 +425,15 @@ export default function AdminDashboard(props:any){
     </section>
     <div className="ckd-grid-2">
      <section className="ckd-card rise"><h3>Moderasi ulasan</h3>
-      {reviews.length?reviews.map((r:any)=>(
-       <div className="ckd-review" key={r.id}><span><b>{r.name}</b> · {r.rating} ★<small>{r.text} · {r.status}</small></span>
-        <span className="ckd-rowbtns"><button className="ckd-btn primary sm" onClick={()=>setReviews(reviews.map((x:any)=>x.id===r.id?{...x,status:'approved'}:x))}>Setujui</button>
-        <button className="ckd-btn danger sm" onClick={()=>setConfirm({msg:'Tolak ulasan ini?',fn:()=>setReviews(reviews.map((x:any)=>x.id===r.id?{...x,status:'rejected'}:x))})}>Tolak</button></span></div>))
+      {allReviews.length?allReviews.map((r:any)=>(
+       <div className="ckd-review" key={r.id}><span><b>{r.name}</b> · {r.rating} ★{r.dummy&&<em className="ckd-demo">DUMMY</em>}<small>{r.text} · {r.status}</small></span>
+        <span className="ckd-rowbtns"><button className="ckd-btn primary sm" onClick={()=>r.dummy?setDummyReviews(prev=>prev.map((x:any)=>x.id===r.id?{...x,status:'approved'}:x)):setReviews(reviews.map((x:any)=>x.id===r.id?{...x,status:'approved'}:x))}>Setujui</button>
+        <button className="ckd-btn danger sm" onClick={()=>setConfirm({msg:'Tolak ulasan ini?',fn:()=>r.dummy?setDummyReviews(prev=>prev.filter((x:any)=>x.id!==r.id)):setReviews(reviews.map((x:any)=>x.id===r.id?{...x,status:'rejected'}:x))})}>Tolak</button></span></div>))
       :<div className="ckd-empty">Belum ada ulasan masuk.</div>}
      </section>
      <section className="ckd-card rise"><h3>Inbox chat</h3>
-      <div className="ckd-chat">{messages.map((m:any,i:number)=>(
-       <div key={i} className={'ckd-msg '+(m.from==='admin'?'me':'them')}><span>{m.image?'Gambar: '+m.image:m.text}</span><small>{m.from==='admin'?'Admin':'Pelanggan'} · {m.time}</small></div>))}
+      <div className="ckd-chat">{allMessages.map((m:any,i:number)=>(
+       <div key={i} className={'ckd-msg '+(m.from==='admin'?'me':'them')}><span>{m.image?'Gambar: '+m.image:m.text}</span><small>{m.from==='admin'?'Admin':'Pelanggan'} · {m.time}{m.dummy?' · dummy':''}</small></div>))}
       </div>
       <form className="ckd-chatform" onSubmit={e=>{e.preventDefault();sendChat()}}>
        <input value={chatText} onChange={e=>setChatText(e.target.value)} placeholder="Balas sebagai admin…" aria-label="Balasan chat admin"/>
