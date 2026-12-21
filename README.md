@@ -43,7 +43,11 @@ Role lain: `admin_cabang`, `cs`, `produksi`, `customer`.
 
 ## Route penting
 - Pelanggan: `#/beranda`, `#/kategorigrid`, `#/search?q=...`, `#/produk/print-a3-color`, `#/keranjang`, `#/checkout`, `#/pembayaran/<id-pesanan>`, `#/profile`.
-- Admin terpisah dan tidak ditampilkan di navigasi pelanggan: `#/admin`.
+- Admin: `#/admin`. Menu **Dashboard Admin** di dropdown akun header hanya
+  tampil untuk role admin (`super_admin`/`admin_cabang`/`cs`/`produksi`);
+  pelanggan biasa tidak melihatnya.
+- Buat password akun Google: `#/buat-password` (dibuka dari link email
+  recovery Supabase; token `type=recovery` di hash diarahkan aplikasi ke sini).
 
 ## Catatan jujur
 - Harga di frontend masih dihitung di browser; sebelum go-live asli,
@@ -101,3 +105,18 @@ Langkah sekali jalan:
    Kalau kosong, email loginmu beda dari yang ditulis.
 5. Login ulang di website, buka `#/admin`. Aksi admin berikutnya
    (ubah produk/pesanan/dll lewat Supabase) otomatis masuk History.
+
+
+## Buat Password untuk akun Google (2026-12-21)
+
+Akun yang masuk dengan Google dan belum punya identity `email` tidak lagi
+melihat form "Password saat ini". Di Akun Saya tab-nya menjadi **Buat
+Password**: tombolnya mengirim email recovery Supabase
+(`POST /auth/v1/recover`, `redirect_to` = URL dasar situs yang terdaftar di
+Auth → URL Configuration). Link email kembali dengan hash
+`#access_token=...&type=recovery`, aplikasi membuka `#/buat-password`, dan
+password baru disimpan lewat `PUT /auth/v1/user`. Setelah itu login
+email + password dan Google sama-sama bisa dipakai. Form Ubah Password lama
+hanya tampil untuk akun yang sudah punya password email (termasuk akun
+Google+email), dan kini benar-benar memverifikasi password saat ini lalu
+mengubahnya di Supabase.

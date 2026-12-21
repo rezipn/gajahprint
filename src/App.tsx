@@ -2,7 +2,7 @@ import {useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import CityArt from './CityArt';
 import ProductArt from './ProductArt';
 import AdminDashboard from './AdminDashboard';
-import {supabaseEnabled,sbSelect,sbInsert,sbUpdate,sbDelete,sbAuth,loadSession,saveSession,sbUploadDesign,sbGoogleEnabled,sbGoogleUrl,sbResetPassword,sbUser,parseOAuthCallback} from './supabase';
+import {supabaseEnabled,sbSelect,sbInsert,sbUpdate,sbDelete,sbAuth,loadSession,saveSession,sbUploadDesign,sbGoogleEnabled,sbGoogleUrl,sbResetPassword,sbUpdatePassword,sbUser,parseOAuthCallback} from './supabase';
 
 type Opt={label:string;mult?:number;add?:number};
 type Product={id:string;name:string;cat:string;sub:string;base:number;unit:string;rating:number;reviews:number;desc:string;eta:string;promo?:number;hue:string;tag?:string};
@@ -13,6 +13,9 @@ const rp=(n:number)=>'Rp'+Math.round(n).toLocaleString('id-ID');
 const load=<T,>(k:string,d:T):T=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}};
 const save=(k:string,v:any)=>localStorage.setItem(k,JSON.stringify(v));
 const norm=(s:string)=>s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const ADMIN_ROLES=['super_admin','admin_cabang','cs','produksi'];
+function authProviders(u:any):string[]{const list=[...(Array.isArray(u?.identities)?u.identities.map((i:any)=>i?.provider):[]),...(Array.isArray(u?.app_metadata?.providers)?u.app_metadata.providers:[]),u?.app_metadata?.provider];return [...new Set(list.filter(Boolean).map((x:any)=>String(x).toLowerCase()))]}
+const googleOnlyUser=(u:any)=>{const ps=authProviders(u);return ps.includes('google')&&!ps.includes('email')};
 
 export const TAXONOMY:Record<string,Record<string,string[]>>={
 'Print On Paper':{'Buku & Katalog':['Buku dan Majalah'],'Print A3+':['Print A3+ Color','Print A3+ Black White','Long Print'],'Brosur & Flyer':['Brosur A5','Brosur A4','Brosur A6','Flyer 10x21'],'Kartu Nama':['Kartu Nama Standart'],'Thank You Card':['Thank You Card'],'Co Card':['Co Card'],'Hang Tag':['Hang Tag'],'Notebook':['Notebook'],'Buku Yasin':['Buku Yasin'],'Undangan dll.':['Undangan']},
@@ -128,7 +131,7 @@ export default function App(){
  const introCityRef=useRef(!load('zeeprint-city',''));const promoTimerRef=useRef<number|undefined>(undefined);
  const [products,setProducts]=useState<Product[]>(()=>{const old=load<any[]>('zeeprint-products-v2',[]);return old.length?old:SEED});
  const [cart,setCart]=useState<CartItem[]>(()=>load('zeeprint-cart',[]));const [deletedOrderIds,setDeletedOrderIds]=useState<string[]>(()=>loadDeletedOrderIds());const [orders,setOrdersRaw]=useState<Order[]>(()=>normalizeOrders(load(ORDER_STORAGE_KEY,[]),loadDeletedOrderIds()));
- const [user,setUser]=useState(()=>load('zeeprint-user',''));const [session,setSession]=useState<any>(()=>loadSession());
+ const [user,setUser]=useState(()=>load('zeeprint-user',''));const [session,setSession]=useState<any>(()=>loadSession());const [profileRole,setProfileRole]=useState('');const [recovery,setRecovery]=useState<any>(null);const [recoveryError,setRecoveryError]=useState('');
  const [toast,setToast]=useState('');const [statusNotice,setStatusNotice]=useState<any>(null);const toastTimerRef=useRef<number|undefined>(undefined);const noticeTimerRef=useRef<number|undefined>(undefined);const ordersRef=useRef<Order[]>(orders);const deletedOrderIdsRef=useRef<string[]>(deletedOrderIds);const setOrders=(next:any)=>{const value=typeof next==='function'?next(ordersRef.current):next;const clean=normalizeOrders(Array.isArray(value)?value:[],deletedOrderIdsRef.current);ordersRef.current=clean;save(ORDER_STORAGE_KEY,clean);setOrdersRaw(clean)};const [confirm,setConfirm]=useState<any>(null);const [auth,setAuth]=useState('');const [pending,setPending]=useState<null|(()=>void)>(null);
  const [drop,setDropRaw]=useState('');const [closingDrop,setClosingDrop]=useState('');const dropTimerRef=useRef<number|undefined>(undefined);const [search,setSearch]=useState('');const [history,setHistory]=useState<string[]>(()=>load('zeeprint-search-history',[]));
  const [chatOpen,setChatOpenRaw]=useState(false);const [chatClosing,setChatClosing]=useState(false);const chatTimerRef=useRef<number|undefined>(undefined);const [chatLift,setChatLift]=useState(false);const [messages,setMessages]=useState<any[]>(()=>load('zeeprint-messages',[{from:'admin',text:'Halo, selamat datang. Ada yang bisa kami bantu?',time:'08.00',read:false}]));
@@ -144,9 +147,19 @@ export default function App(){
  const panelCls=(n:string,base:string)=>base+' header-panel'+(closingDrop===n?' closing':'');
  const navigate=(path:string)=>{location.hash='#/'+path.replace(/^\//,'');window.clearTimeout(dropTimerRef.current);window.clearTimeout(chatTimerRef.current);setClosingDrop('');setDropRaw('');setChatClosing(false);setChatOpenRaw(false)};
  useEffect(()=>{const f=()=>{setRoute(parseRoute());window.clearTimeout(dropTimerRef.current);setClosingDrop('');setDropRaw('');window.scrollTo({top:0})};addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f)},[]);
- useEffect(()=>{const cb=parseOAuthCallback();if(!cb)return;window.history.replaceState(null,'',location.pathname+'#/beranda');setRoute(parseRoute());
+ useEffect(()=>{const cb=parseOAuthCallback();if(!cb)return;const isRecovery=cb.type==='recovery';
+  window.history.replaceState(null,'',location.pathname+(isRecovery?'#/buat-password':'#/beranda'));setRoute(parseRoute());
+  if(isRecovery){setCityOpen(false);setPromoOpen(false);introCityRef.current=false;
+   if(cb.error){setRecoveryError(cb.error);return}
+   setRecovery(cb.session);
+   (async()=>{try{const u=await sbUser(cb.session.access_token);setRecovery((r:any)=>r?{...r,user:u}:r)}catch{/* form tetap tampil, error muncul saat simpan bila token kedaluwarsa */}})();return}
   if(cb.error){say('Login Google gagal: '+cb.error);return}
   (async()=>{try{const u=await sbUser(cb.session.access_token);const ses={...cb.session,user:u};saveSession(ses);setSession(ses);const n=u.user_metadata?.full_name||u.user_metadata?.name||u.email?.split('@')[0]||'Pengguna';setUser(n);save('zeeprint-user',n);say('Selamat datang, '+n)}catch{say('Login Google gagal, coba lagi ya')}})()},[]);
+ useEffect(()=>{if(!supabaseEnabled||!session?.access_token||!session?.user?.id){setProfileRole('');return}let live=true;
+  (async()=>{try{const [u,rows]=await Promise.all([sbUser(session.access_token).catch(()=>null),sbSelect('profiles','select=role&id=eq.'+encodeURIComponent(session.user.id),session.access_token).catch(()=>null)]);
+   if(!live)return;if(u&&JSON.stringify(u)!==JSON.stringify(session.user)){const ses={...session,user:u};saveSession(ses);setSession(ses)}
+   setProfileRole(Array.isArray(rows)?(rows[0]?.role||'customer'):'');
+  }catch{if(live)setProfileRole('')}})();return()=>{live=false}},[session?.access_token,session?.user?.id]);
  useEffect(()=>{const els=[...document.querySelectorAll('.reveal:not(.inview)')];if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('inview'));return}
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('inview');io.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -36px'});
   els.forEach(e=>io.observe(e));return()=>io.disconnect()},[route.raw,products.length]);
@@ -211,7 +224,7 @@ export default function App(){
     {panelOn('reviews')&&<div className={panelCls('reviews','dropdown review-drop')} role="menu" aria-label="Ulasan pelanggan"><b>Ulasan Pelanggan</b><div className="review-head"><strong>5.0</strong><span><Stars/><small>{products.reduce((a,p)=>a+p.reviews,0).toLocaleString('id-ID')} ulasan produk</small></span></div>{[...products].sort((a,b)=>b.reviews-a.reviews).slice(0,3).map(p=><button className="review-row" key={p.id} onClick={()=>openProduct(p)}><span><b>{p.name}</b><small><Stars/> {p.rating.toFixed(1)} · {p.reviews.toLocaleString('id-ID')} ulasan</small></span><Icon n="chev"/></button>)}<div className="drop-actions"><button className="btn outline" onClick={()=>navigate('profile?tab=ulasan')}>Ulasan Saya</button><button className="btn primary" onClick={()=>navigate('kategorigrid')}>Lihat Produk</button></div></div>}</span>
    </div>
    {user?<div className="account-wrap" onClick={e=>e.stopPropagation()}><button className={'btn outline account-btn'+(drop==='account'?' active':'')} aria-haspopup="true" aria-expanded={drop==='account'} onClick={()=>toggleDrop('account')}><Icon n="user"/>{user.split(' ')[0]}</button>
-   {panelOn('account')&&<div className={panelCls('account','dropdown account-drop')} role="menu" aria-label="Menu akun"><button onClick={()=>navigate('profile?tab=alamat')}>Alamat</button><button onClick={()=>navigate('profile?tab=pesanan')}>Pesanan Saya</button><button onClick={()=>navigate('profile?tab=password')}>Ubah Password</button><button onClick={()=>setConfirm({msg:'Keluar dari akun?',fn:()=>{setUser('');setSession(null);saveSession(null);navigate('beranda')}})}>Logout</button></div>}</div>
+   {panelOn('account')&&<div className={panelCls('account','dropdown account-drop')} role="menu" aria-label="Menu akun"><button onClick={()=>navigate('profile?tab=alamat')}>Alamat</button><button onClick={()=>navigate('profile?tab=pesanan')}>Pesanan Saya</button>{ADMIN_ROLES.includes(profileRole)&&<button className="account-admin-link" onClick={()=>navigate('admin')}>Dashboard Admin</button>}<button onClick={()=>navigate('profile?tab=password')}>{googleOnlyUser(session?.user)?'Buat Password':'Ubah Password'}</button><button onClick={()=>setConfirm({msg:'Keluar dari akun?',fn:()=>{setUser('');setSession(null);setProfileRole('');saveSession(null);navigate('beranda')}})}>Logout</button></div>}</div>
    :<div className="auth-btns"><button className="btn outline" onClick={()=>setAuth('login')}>Masuk</button><button className="btn primary" onClick={()=>setAuth('daftar')}>Daftar</button></div>}
   </div></header>
   <nav className="menubar"><div className="container menu-in" onClick={e=>e.stopPropagation()}>
@@ -230,7 +243,8 @@ export default function App(){
       if(supabaseEnabled&&session){try{const [ord]=await sbInsert('orders',{code:o.id,user_id:session.user.id,customer_name:o.customer,customer_phone:o.phone,city_name:o.city,branch_name:o.branch,fulfillment:o.method==='Ambil di cabang'?'pickup':'delivery',courier:o.method,payment_method:o.payment,subtotal:o.subtotal,shipping_cost:o.shipping,total:o.total,status:o.status},session.access_token);setOrders((prev:Order[])=>prev.map(x=>orderKey(x.id)===orderKey(o.id)?{...x,remoteId:ord.id}:x));await sbInsert('order_items',o.items.map(i=>({order_id:ord.id,product_slug:i.productId,product_name:i.name,size_label:i.size,material_label:i.material,finishing_label:i.finishing,side_label:i.side,qty:i.qty,unit_price:i.unitPrice,design_link:i.fileName,note:i.note})),session.access_token)}catch{/* pesanan lokal tetap tercatat */}}
       say('Pesanan '+o.id+' dibuat. QRIS demo siap, nominal terkunci.');navigate('pembayaran/'+o.id)}}/>
   :route.name==='pembayaran'?<PaymentDemo order={orders.find(o=>orderKey(o.id)===orderKey(route.param))} navigate={navigate} payDemoOrder={payDemoOrder} refreshQris={refreshQris}/>
-  :route.name==='profile'?<Profile key={route.raw} route={route} user={user} orders={orders} setOrders={setOrders} deleteOrder={deleteOrder} addresses={addresses} setAddresses={setAddresses} messages={messages} setMessages={setMessages} reviews={reviews} setReviews={setReviews} notifications={notifications} notifRead={notifRead} setNotifRead={setNotifRead} navigate={navigate} setConfirm={setConfirm} say={say} requireAuth={requireAuth}/>
+  :route.name==='buat-password'?<SetPassword recovery={recovery} error={recoveryError} navigate={navigate} say={say} requireAuth={requireAuth} done={(ses:any,n:string)=>{saveSession(ses);setSession(ses);setUser(n);save('zeeprint-user',n);setRecovery(null);setRecoveryError('');navigate('profile?tab=password')}}/>
+  :route.name==='profile'?<Profile key={route.raw} route={route} user={user} orders={orders} setOrders={setOrders} deleteOrder={deleteOrder} addresses={addresses} setAddresses={setAddresses} messages={messages} setMessages={setMessages} reviews={reviews} setReviews={setReviews} notifications={notifications} notifRead={notifRead} setNotifRead={setNotifRead} navigate={navigate} setConfirm={setConfirm} say={say} requireAuth={requireAuth} session={session} onSession={(ses:any)=>{saveSession(ses);setSession(ses)}}/>
   :<Content route={route} products={products} navigate={navigate} open={openProduct} say={say}/>}
   </main>
   <Footer navigate={navigate} city={city||'Semarang'} say={say}/>
@@ -268,7 +282,7 @@ export default function App(){
   {toast&&<div key={toast} className="toast"><Icon n="check"/>{toast}</div>}
  </div>;
 }
-function pageTitle(route:Route,p?:Product){if(route.name==='produk')return p?.name||'Produk';const map:Record<string,string>={kategorigrid:route.query.get('kategori')||'Semua Produk',search:'Pencarian',keranjang:'Keranjang',checkout:'Checkout',pembayaran:'Pembayaran QRIS Demo',profile:'Akun Saya',promo:'Promo','jam-layanan':'Jam Layanan','tentang-kami':'Tentang Kami','cara-order':'Cara Order','panduan-desain':'Panduan Desain',faq:'FAQ',karir:'Karir',blog:'Blog','syarat-ketentuan':'Syarat & Ketentuan','kebijakan-privasi':'Kebijakan Privasi','komplain-pengembalian':'Komplain & Pengembalian','cabang-lokasi':'Cabang & Lokasi',sitemap:'Sitemap'};return map[route.name]||route.name.replace(/-/g,' ')}
+function pageTitle(route:Route,p?:Product){if(route.name==='produk')return p?.name||'Produk';const map:Record<string,string>={kategorigrid:route.query.get('kategori')||'Semua Produk',search:'Pencarian',keranjang:'Keranjang',checkout:'Checkout',pembayaran:'Pembayaran QRIS Demo',profile:'Akun Saya','buat-password':'Buat Password',promo:'Promo','jam-layanan':'Jam Layanan','tentang-kami':'Tentang Kami','cara-order':'Cara Order','panduan-desain':'Panduan Desain',faq:'FAQ',karir:'Karir',blog:'Blog','syarat-ketentuan':'Syarat & Ketentuan','kebijakan-privasi':'Kebijakan Privasi','komplain-pengembalian':'Komplain & Pengembalian','cabang-lokasi':'Cabang & Lokasi',sitemap:'Sitemap'};return map[route.name]||route.name.replace(/-/g,' ')}
 function PromoCalendarArt(){const rows=[0,1,2,3];const cols=[0,1,2,3,4,5,6];return <svg className="promo-art" viewBox="0 0 360 190" role="img" aria-label="Ilustrasi kalender contoh">
  <defs><linearGradient id="promoSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7dd3fc"/><stop offset="1" stopColor="#fef3c7"/></linearGradient><linearGradient id="promoPage" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffffff"/><stop offset="1" stopColor="#e8edf3"/></linearGradient></defs>
  <ellipse cx="180" cy="176" rx="128" ry="11" fill="rgba(0,0,0,.28)"/>
@@ -704,12 +718,31 @@ function Checkout({route,cart,total,city,user,addresses,setAddresses,requireAuth
  <div className="row"><span>Sub total</span><b>{rp(total)}</b></div>{discount>0&&<div className="row"><span>Diskon voucher</span><b className="red">-{rp(discount)}</b></div>}
  <div className="row"><span>Ongkos kirim</span><b>{shipping?rp(shipping):'Gratis'}</b></div><div className="row total"><span>Total</span><b>{rp(total-discount+shipping)}</b></div>
  <button className="btn primary full big" onClick={submit}>Buat Pesanan &amp; Tampilkan QRIS Demo</button><button className="btn outline full" onClick={()=>navigate('keranjang')}>Kembali ke Keranjang</button></aside></section>}
-function Profile({route,user,orders,setOrders,deleteOrder,addresses,setAddresses,messages,setMessages,reviews,setReviews,notifications,notifRead,setNotifRead,navigate,setConfirm,say,requireAuth}:any){
+function Profile({route,user,orders,setOrders,deleteOrder,addresses,setAddresses,messages,setMessages,reviews,setReviews,notifications,notifRead,setNotifRead,navigate,setConfirm,say,requireAuth,session,onSession}:any){
  const [tab,setTab]=useState(route.query.get('tab')||'pesanan');const [status,setStatus]=useState('Semua');const [addr,setAddr]=useState({label:'',text:''});const [pass,setPass]=useState({old:'',next:'',confirm:''});
  const [reviewForm,setReviewForm]=useState<any>({rating:5,text:'',photo:''});
+ const [passBusy,setPassBusy]=useState(false);const [passErr,setPassErr]=useState('');const [mailBusy,setMailBusy]=useState(false);const [mailSent,setMailSent]=useState(false);const [providerChecked,setProviderChecked]=useState(false);
+ const providers=authProviders(session?.user);const googleOnly=providers.includes('google')&&!providers.includes('email');
+ const providerUnknown=Boolean(session?.access_token&&providers.length===0);
+ useEffect(()=>{if(!providerUnknown){setProviderChecked(true);return}let live=true;
+  (async()=>{try{const u=await sbUser(session.access_token);if(live&&u)onSession?.({...session,user:u})}catch{}finally{if(live)setProviderChecked(true)}})();
+  return()=>{live=false}},[providerUnknown,session?.access_token]);
+ const sendCreatePassword=async()=>{const email=session?.user?.email;setPassErr('');
+  if(!email){setPassErr('Email akun tidak ditemukan. Keluar lalu masuk lagi dengan Google, kemudian coba lagi.');return}
+  if(!supabaseEnabled){setPassErr('Login Google belum aktif di demo ini.');return}
+  setMailBusy(true);try{await sbResetPassword(email);setMailSent(true);say('Link buat password dikirim ke '+email)}catch(e:any){setPassErr(e.message||'Gagal mengirim link, coba lagi ya')}finally{setMailBusy(false)}};
+ const changePassword=async()=>{setPassErr('');
+  if(pass.next.length<6){setPassErr('Password baru minimal 6 karakter.');return}
+  if(pass.next!==pass.confirm){setPassErr('Konfirmasi password baru harus sama.');return}
+  if(!supabaseEnabled||!session?.user?.email){setPass({old:'',next:'',confirm:''});say('Password berhasil diubah');return}
+  setPassBusy(true);try{const fresh=await sbAuth('login',session.user.email,pass.old);
+   await sbUpdatePassword(pass.next,fresh.access_token);
+   let u=fresh.user;try{u=await sbUser(fresh.access_token)}catch{}
+   onSession?.({...fresh,user:u});setPass({old:'',next:'',confirm:''});say('Password berhasil diubah');
+  }catch(e:any){setPassErr(/invalid login|invalid credentials/i.test(e.message||'')?'Password saat ini salah.':(e.message||'Gagal mengubah password, coba lagi ya'))}finally{setPassBusy(false)}};
  if(!user)return <section className="container narrow"><div className="empty">Anda belum login.<button className="btn primary" onClick={()=>requireAuth(()=>{})}>Login / Daftar</button></div></section>;
  const cleanOrders=normalizeOrders(orders);const shown=cleanOrders.filter((o:Order)=>status==='Semua'||o.status===status);
- return <section className="container profile-layout"><aside className="profile-menu"><div className="avatar big-avatar">{user[0]}</div><b>{user}</b>{[['pesanan','Pesanan'],['alamat','Alamat'],['password','Ubah Password'],['chat','Chat'],['ulasan','Ulasan'],['notifikasi','Notifikasi']].map(([k,l])=><button key={k} className={tab===k?'active':''} onClick={()=>setTab(k)}>{l}</button>)}</aside>
+ return <section className="container profile-layout"><aside className="profile-menu"><div className="avatar big-avatar">{user[0]}</div><b>{user}</b>{[['pesanan','Pesanan'],['alamat','Alamat'],['password',googleOnly||providerUnknown?'Buat Password':'Ubah Password'],['chat','Chat'],['ulasan','Ulasan'],['notifikasi','Notifikasi']].map(([k,l])=><button key={k} className={tab===k?'active':''} onClick={()=>setTab(k)}>{l}</button>)}</aside>
  <div className="panel profile-panel">
  {tab==='pesanan'&&<><h2>Pesanan Saya</h2><div className="mini-tabs wrap-tabs">{['Semua',...ALL_STATUSES].map(s=><button key={s} className={status===s?'active':''} onClick={()=>setStatus(s)}>{s} ({s==='Semua'?cleanOrders.length:cleanOrders.filter((o:Order)=>o.status===s).length})</button>)}</div>
  {shown.length?shown.map((o:Order)=><article className="order-card" key={o.id}><div className="row"><b>{o.id}{o.demo&&<em className="demo-badge">DEMO</em>}</b><span key={o.status} className="status status-slide">{o.status}</span></div><p className="muted">{o.date} · {o.city} · {o.method} · {o.payment}</p>
@@ -721,8 +754,21 @@ function Profile({route,user,orders,setOrders,deleteOrder,addresses,setAddresses
  {tab==='alamat'&&<><h2>Buku Alamat</h2>{addresses.map((a:any)=><div className="row address-row" key={a.id}><span><b>{a.label}</b>{a.main&&<em>Utama</em>}<small>{a.text}</small></span><span><button className="btn outline sm" onClick={()=>setAddresses(addresses.map((x:any)=>({...x,main:x.id===a.id})))}>Jadikan Utama</button><button className="btn danger sm" onClick={()=>setConfirm({msg:'Hapus alamat '+a.label+'?',fn:()=>setAddresses(addresses.filter((x:any)=>x.id!==a.id))})}>Hapus</button></span></div>)}
  <div className="two-fields"><label>Label alamat<input value={addr.label} onChange={e=>setAddr({...addr,label:e.target.value})} placeholder="Rumah / Kantor"/></label><label>Alamat lengkap<input value={addr.text} onChange={e=>setAddr({...addr,text:e.target.value})}/></label></div>
  <button className="btn primary" onClick={()=>{if(addr.label&&addr.text){setAddresses([...addresses,{...addr,id:Date.now()+'',main:addresses.length===0}]);setAddr({label:'',text:''});say('Alamat tersimpan')}}}>Tambah Alamat</button></>}
- {tab==='password'&&<><h2>Ubah Password</h2><label>Password saat ini<input type="password" value={pass.old} onChange={e=>setPass({...pass,old:e.target.value})}/></label><label>Password baru<input type="password" value={pass.next} onChange={e=>setPass({...pass,next:e.target.value})}/></label><label>Konfirmasi password baru<input type="password" value={pass.confirm} onChange={e=>setPass({...pass,confirm:e.target.value})}/></label>
- <button className="btn primary" onClick={()=>say(pass.next.length>=6&&pass.next===pass.confirm?'Password berhasil diubah':'Password baru minimal 6 karakter dan harus sama')}>Simpan Password</button></>}
+ {tab==='password'&&(providerUnknown&&!providerChecked
+  ?<><h2>Password</h2><p className="muted">Mengecek cara login akunmu...</p></>
+  :googleOnly||providerUnknown
+  ?<><h2>Buat Password</h2>
+   <div className="password-provider-card"><span className="password-provider-icon"><GoogleG/></span><div><b>Kamu masuk dengan Google</b><p>Akun ini belum punya password Codekita, jadi kolom password saat ini tidak perlu diisi. Kami kirim link aman ke <b>{session?.user?.email||'email akunmu'}</b> untuk membuat password. Setelah itu kamu bisa masuk pakai Google atau email + password.</p></div></div>
+   {mailSent&&<p className="password-mail-sent" role="status"><Icon n="check"/> Link sudah dikirim. Buka emailmu, klik linknya, lalu buat password baru. Link berlaku terbatas, cek juga folder Spam/Promosi.</p>}
+   {passErr&&<p className="error auth-error" role="alert">{passErr}</p>}
+   <button className="btn primary" disabled={mailBusy} onClick={sendCreatePassword}>{mailBusy?'Mengirim link...':mailSent?'Kirim Ulang Link Buat Password':'Kirim Link Buat Password'}</button></>
+  :<><h2>Ubah Password</h2>
+   {providers.includes('google')&&<p className="muted">Akunmu terhubung ke Google dan sudah punya password email. Form ini untuk mengganti password emailmu.</p>}
+   <label>Password saat ini<input type="password" autoComplete="current-password" value={pass.old} onChange={e=>setPass({...pass,old:e.target.value})}/></label>
+   <label>Password baru<input type="password" autoComplete="new-password" value={pass.next} onChange={e=>setPass({...pass,next:e.target.value})} placeholder="Minimal 6 karakter"/></label>
+   <label>Konfirmasi password baru<input type="password" autoComplete="new-password" value={pass.confirm} onChange={e=>setPass({...pass,confirm:e.target.value})}/></label>
+   {passErr&&<p className="error auth-error" role="alert">{passErr}</p>}
+   <button className="btn primary" disabled={passBusy} onClick={changePassword}>{passBusy?'Menyimpan...':'Simpan Password'}</button></>)}
  {tab==='chat'&&<><h2>Chat</h2><ChatMessages messages={messages} setMessages={setMessages} from="customer"/></>}
  {tab==='notifikasi'&&<><h2>Notifikasi</h2>{notifications.map((n:any)=><button className="notif-list" key={n.id} onClick={()=>{setNotifRead([...new Set([...notifRead,n.id])]);navigate(n.route)}}><b>{n.title}</b><span>{n.text}</span>{!notifRead.includes(n.id)&&<em>Baru</em>}</button>)}</>}
  {tab==='ulasan'&&<><h2>Ulasan</h2><p className="muted">Ulasan hanya untuk pesanan selesai dan tampil setelah moderasi admin.</p>
@@ -731,6 +777,30 @@ function Profile({route,user,orders,setOrders,deleteOrder,addresses,setAddresses
  <button className="btn primary" onClick={()=>{setReviews([{id:Date.now()+'',productId:i.productId,name:user,...reviewForm,status:'pending',date:'Baru saja'},...reviews]);say('Ulasan terkirim, menunggu moderasi')}}>Kirim Ulasan</button></div>)}
  {!cleanOrders.some((o:Order)=>o.status==='Selesai')&&<div className="empty">Belum ada pesanan selesai yang bisa diulas.</div>}
  {reviews.filter((r:any)=>r.name===user).map((r:any)=><div className="row" key={r.id}><span>{r.text||'Ulasan tanpa teks'}<small>Status moderasi: {r.status}</small></span><b>{r.rating} ★</b></div>)}</>}
+ </div></section>}
+function SetPassword({recovery,error,navigate,say,requireAuth,done}:any){
+ const [pass,setPass]=useState('');const [confirm,setConfirm]=useState('');const [show,setShow]=useState(false);const [busy,setBusy]=useState(false);const [err,setErr]=useState('');
+ const email=recovery?.user?.email||'';
+ const submit=async()=>{setErr('');
+  if(pass.length<6){setErr('Password baru minimal 6 karakter.');return}
+  if(pass!==confirm){setErr('Konfirmasi password harus sama.');return}
+  setBusy(true);try{await sbUpdatePassword(pass,recovery.access_token);
+   let u=recovery.user;try{u=await sbUser(recovery.access_token)}catch{}
+   const ses={...recovery,user:u};const n=u?.user_metadata?.full_name||u?.user_metadata?.name||u?.email?.split('@')[0]||'Pengguna';
+   say('Password berhasil dibuat. Sekarang kamu bisa masuk pakai email + password atau Google.');done(ses,n);
+  }catch(e:any){setErr(/expired|invalid|jwt|token/i.test(e.message||'')?'Link ini sudah kedaluwarsa atau tidak valid. Minta link baru dari Akun Saya → Buat Password.':(e.message||'Gagal membuat password, coba lagi ya'))}finally{setBusy(false)}};
+ if(error||!recovery?.access_token)return <section className="container narrow set-password-wrap"><div className="panel set-password-card">
+  <span className="set-password-icon"><Icon n="x"/></span><h2>Link Buat Password Tidak Valid</h2>
+  <p className="muted">{error?'Link dari email sudah kedaluwarsa atau sudah pernah dipakai.':'Halaman ini dibuka dari link yang kami kirim ke emailmu.'} Masuk dengan Google, buka Akun Saya → Buat Password, lalu minta link baru.</p>
+  <div className="actions set-password-actions"><button className="btn outline" onClick={()=>navigate('profile?tab=password')}>Ke Akun Saya</button>
+  <button className="btn primary" onClick={()=>requireAuth(()=>navigate('profile?tab=password'))}>Masuk dengan Google</button></div></div></section>;
+ return <section className="container narrow set-password-wrap"><div className="panel set-password-card">
+  <span className="set-password-icon"><Icon n="check"/></span><h2>Buat Password Baru</h2>
+  <p className="muted">Buat password untuk {email?<b>{email}</b>:'akun Codekita kamu'}. Setelah disimpan, kamu bisa masuk pakai email + password, dan login Google tetap bisa dipakai.</p>
+  <label>Password baru<span className="pass-wrap"><input type={show?'text':'password'} autoComplete="new-password" value={pass} onChange={e=>setPass(e.target.value)} placeholder="Minimal 6 karakter"/><button type="button" className="pass-toggle" onClick={()=>setShow(!show)}>{show?'Sembunyikan':'Lihat'}</button></span></label>
+  <label>Konfirmasi password baru<input type={show?'text':'password'} autoComplete="new-password" value={confirm} onChange={e=>setConfirm(e.target.value)} onKeyDown={e=>e.key==='Enter'&&submit()}/></label>
+  {err&&<p className="error auth-error" role="alert">{err}</p>}
+  <button className="btn primary full big" disabled={busy} onClick={submit}>{busy?'Menyimpan password...':'Simpan Password'}</button>
  </div></section>}
 function ChatMessages({messages,setMessages,from}:any){const [text,setText]=useState('');const send=()=>{if(!text.trim())return;setMessages([...messages,{from,text,time:new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}),read:true}]);setText('');
  if(from==='customer')setTimeout(()=>setMessages((ms:any[])=>[...ms,{from:'admin',text:'Terima kasih, pesan diterima. Admin akan membalas sesuai jam layanan.',time:new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}),read:false}]),700)};

@@ -5,7 +5,7 @@
 const URL_ = ((import.meta as any).env?.VITE_SUPABASE_URL as string | undefined)?.replace(/\/rest\/v1\/?$/, '').replace(/\/$/, '');
 const API_KEY = ((import.meta as any).env?.VITE_SUPABASE_PUBLISHABLE_KEY || (import.meta as any).env?.VITE_SUPABASE_ANON_KEY) as string | undefined;
 export const supabaseEnabled = Boolean(URL_ && API_KEY);
-export type Session = { access_token: string; refresh_token?: string; user: { id: string; email?: string; user_metadata?: any } };
+export type Session = { access_token: string; refresh_token?: string; user: { id: string; email?: string; user_metadata?: any; app_metadata?: any; identities?: { provider?: string }[] } };
 const SKEY = 'zeeprint-supabase-session';
 export const loadSession = (): Session | null => { try { return JSON.parse(localStorage.getItem(SKEY) || 'null'); } catch { return null; } };
 export const saveSession = (s: Session | null) => s ? localStorage.setItem(SKEY, JSON.stringify(s)) : localStorage.removeItem(SKEY);
@@ -44,17 +44,23 @@ export function sbGoogleUrl(): string {
   return `${URL_}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(redirect)}`;
 }
 export async function sbResetPassword(email: string) {
+  // redirect_to harus URL dasar yang terdaftar di Supabase Auth Redirect URLs.
+  // Token recovery kembali sebagai hash (#access_token=...&type=recovery) dan
+  // aplikasi yang mengarahkannya ke halaman Buat Password.
   const redirect = window.location.origin + window.location.pathname;
-  return req('/auth/v1/recover', { method: 'POST', body: JSON.stringify({ email, redirect_to: redirect }) });
+  return req('/auth/v1/recover?redirect_to=' + encodeURIComponent(redirect), { method: 'POST', body: JSON.stringify({ email }) });
 }
+export const sbUpdatePassword = (password: string, token: string) =>
+  req('/auth/v1/user', { method: 'PUT', body: JSON.stringify({ password }) }, token);
 export const sbUser = (token: string) => req('/auth/v1/user', {}, token);
-export function parseOAuthCallback(): { session?: any; error?: string } | null {
+export function parseOAuthCallback(): { session?: any; error?: string; type?: string } | null {
   const hash = window.location.hash.replace(/^#\/?/, '');
   const hp = new URLSearchParams(hash);
   const qp = new URLSearchParams(window.location.search);
   const err = hp.get('error_description') || qp.get('error_description') || hp.get('error') || qp.get('error');
-  if (err) return { error: decodeURIComponent(err.replace(/\+/g, ' ')) };
+  const type = hp.get('type') || qp.get('type') || undefined;
+  if (err) return { error: decodeURIComponent(err.replace(/\+/g, ' ')), type };
   const access_token = hp.get('access_token');
   if (!access_token) return null;
-  return { session: { access_token, refresh_token: hp.get('refresh_token') || '', expires_in: Number(hp.get('expires_in') || 3600), token_type: hp.get('token_type') || 'bearer', user: null } };
+  return { type, session: { access_token, refresh_token: hp.get('refresh_token') || '', expires_in: Number(hp.get('expires_in') || 3600), token_type: hp.get('token_type') || 'bearer', user: null } };
 }
