@@ -191,7 +191,7 @@ export default function App(){
  const submitSearch=(q=search)=>{const v=q.trim();if(!v)return;setHistory(h=>[v,...h.filter(x=>norm(x)!==norm(v))].slice(0,10));navigate('search?q='+encodeURIComponent(v))};
  const openProduct=(p:Product)=>navigate('produk/'+p.id);
  const addCart=(item:CartItem,buy=false)=>{setCart(c=>[...c,item]);say('Masuk keranjang: '+item.name);navigate('keranjang')};
- if(route.name==='admin')return <AdminDashboard user={user} products={products} setProducts={setProducts} orders={orders} setOrders={setOrders} deleteOrder={deleteOrder} reviews={reviews} setReviews={setReviews} messages={messages} setMessages={setMessages} confirm={confirm} setConfirm={setConfirm} say={say} session={session} back={()=>navigate('beranda')} toast={toast}/>;
+ if(route.name==='admin')return <AdminDashboard user={user} products={products} setProducts={setProducts} orders={orders} setOrders={setOrders} deleteOrder={deleteOrder} reviews={reviews} setReviews={setReviews} messages={messages} setMessages={setMessages} confirm={confirm} setConfirm={setConfirm} say={say} session={session} back={()=>navigate('beranda')} toast={toast} onLogin={()=>{navigate('beranda');setAuth('login')}}/>;
  const product=products.find(p=>p.id===route.param);
  return <div className="app" onClick={()=>drop&&setDrop('')}>
   <div className="topbar"><div className="container topbar-in"><div className="top-left"><button onClick={()=>navigate('tentang-kami')}>Download Aplikasi Codekita</button><span className="sep"/><span>Ikuti Kami di:</span><Socials say={say}/></div>

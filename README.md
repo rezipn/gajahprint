@@ -82,3 +82,22 @@ drop policy if exists own_orders_delete on public.orders;
 create policy own_orders_delete on public.orders
   for delete using (user_id = auth.uid() or public.is_admin());
 ```
+
+## Audit log admin + kunci dashboard (2026-12-21)
+
+Dashboard `#/admin` sekarang wajib login dengan role admin
+(`super_admin` / `admin_cabang` / `cs` / `produksi` di `public.profiles`).
+Menu **History** menampilkan audit log: siapa mengubah apa dan kapan.
+
+Langkah sekali jalan:
+
+1. Daftar/login di website dengan email yang akan jadi admin.
+2. Buka Supabase Dashboard → SQL Editor, jalankan isi
+   `supabase/audit-admin.sql` (trigger audit di products, orders, vouchers,
+   reviews, profiles, categories, banners + policy baca admin saja).
+3. Di akhir file itu ada baris `update public.profiles set role='super_admin' …`
+   — ganti `EMAIL_KAMU` dengan email adminmu, jalankan baris itu saja.
+4. Verifikasi query di akhir file: harus muncul 1 baris role `super_admin`.
+   Kalau kosong, email loginmu beda dari yang ditulis.
+5. Login ulang di website, buka `#/admin`. Aksi admin berikutnya
+   (ubah produk/pesanan/dll lewat Supabase) otomatis masuk History.
