@@ -1,4 +1,4 @@
--- Zee Print web-to-print — skema Supabase (Postgres)
+-- Codekita web-to-print (internal gajahprint) — skema Supabase (Postgres)
 -- Jalankan sekali di Supabase Dashboard > SQL Editor. Aman dijalankan ulang (idempotent sebisa mungkin).
 create extension if not exists pgcrypto;
 
@@ -172,9 +172,9 @@ insert into public.cities(name,slug,sort_order) values('Semarang','semarang',1),
 insert into public.branches(city_id,name,address,phone)
  select c.id,v.name,v.address,v.phone from public.cities c
  join (values
-  ('semarang','Zee Print - Gayamsari','Jl. Gayamsari No. 10, Kota Semarang','024 0000 001'),
-  ('semarang','Zee Print - Sriwijaya','Jl. Sriwijaya No. 106–108, Semarang Selatan, Kota Semarang','024 0000 002'),
-  ('surakarta','Zee Print - Solo','Jl. Gatot Subroto No. 192, Serengan, Kota Surakarta','0271 000 001')
+  ('semarang','Codekita - Gayamsari','Jl. Gayamsari No. 10, Kota Semarang','024 0000 001'),
+  ('semarang','Codekita - Sriwijaya','Jl. Sriwijaya No. 106–108, Semarang Selatan, Kota Semarang','024 0000 002'),
+  ('surakarta','Codekita - Solo','Jl. Gatot Subroto No. 192, Serengan, Kota Surakarta','0271 000 001')
  ) v(slug,name,address,phone) on v.slug=c.slug
 where not exists(select 1 from public.branches b where b.city_id=c.id and b.name=v.name);
 insert into public.categories(name,slug,icon,sort_order) values
@@ -224,9 +224,9 @@ where p.slug='print-a3-color' and m.name='Art Paper' and not exists(select 1 fro
 insert into public.finishing_options(product_id,city_id,name,flat_price)
 select p.id,c.id,v.name,v.price from public.products p cross join public.cities c
 cross join (values('Tanpa Potong',0),('Potong',15000),('Potong Pola',35000)) v(name,price) where p.slug='print-a3-color' and not exists(select 1 from public.finishing_options f where f.product_id=p.id and f.city_id=c.id and f.name=v.name);
-insert into public.vouchers(code,type,value,min_spend,max_discount,quota) values('ZEE10','percent',10,50000,50000,100),('HEMAT25','fixed',25000,200000,null,50) on conflict(code) do nothing;
+insert into public.vouchers(code,type,value,min_spend,max_discount,quota) values('KITA10','percent',10,50000,50000,100),('ZEE10','percent',10,50000,50000,100),('HEMAT25','fixed',25000,200000,null,50) on conflict(code) do nothing;
 insert into public.banners(title,subtitle,position,sort_order)
-select v.title,v.subtitle,v.position,1 from (values('Selamat datang di Zee Print!','Digital printing terbaik untuk semua kebutuhan cetak Anda.','hero'),('Flash Promo','Diskon produk pilihan.','promo')) v(title,subtitle,position)
+select v.title,v.subtitle,v.position,1 from (values('Selamat datang di Codekita!','Digital printing terbaik untuk semua kebutuhan cetak Anda.','hero'),('Flash Promo','Diskon produk pilihan.','promo')) v(title,subtitle,position)
 where not exists(select 1 from public.banners b where b.title=v.title and b.position=v.position);
 insert into public.pages(slug,title,body) values
 ('cara-order','Cara Order','Login, pilih produk, upload desain, checkout, pengiriman/diambil.'),
@@ -242,7 +242,7 @@ select v.category,v.question,v.answer,v.ord from (values
 where not exists(select 1 from public.faqs f where f.question=v.question);
 insert into public.settings(key,value) values
 ('jam_layanan','{"senin_jumat":"08:00-00:00","sabtu_minggu":"08:00-20:00","libur_nasional":"Tetap buka"}'::jsonb),
-('kontak','{"email":"info@zeeprint.id"}'::jsonb)
+('kontak','{"email":"info@codekita.id"}'::jsonb)
 on conflict(key) do nothing;
 
 -- Cek hasil (hasilnya boleh di-screenshot untuk verifikasi):

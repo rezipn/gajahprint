@@ -1,6 +1,6 @@
-# Zee Print — Web-to-Print (React + Supabase)
+# Codekita — Web-to-Print (React + Supabase)
 
-Demo ecommerce percetakan Zee Print (identitas teal, navy, lime): frontend React + Vite + TypeScript,
+Demo ecommerce percetakan Codekita (nama tampilan; internal tetap gajahprint) (identitas teal, navy, lime): frontend React + Vite + TypeScript,
 backend Supabase (Postgres + Auth + Storage + RLS). Versi Laravel tetap
 disimpan terpisah di `~/workspace/gajahprint/` sebagai cadangan.
 

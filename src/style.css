@@ -123,7 +123,7 @@ footer .footer-grid>div>button:hover{transform:translateX(4px)}
 .play-copy{display:grid;line-height:1.18}
 .play-copy small{color:#e8eaed;font-size:10.5px;letter-spacing:.2px}
 .play-copy b{color:#fff;font-size:17px;font-weight:600;letter-spacing:.1px}
-/* Chat Zee terangkat dekat footer, tidak menutup Sitemap */
+/* Chat Codekita terangkat dekat footer, tidak menutup Sitemap */
 .chat-zee{transition:bottom .5s var(--ease),transform .35s var(--ease),box-shadow .35s var(--ease)}
 .chat-zee:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(0,0,0,.22)}
 .chat-zee.lifted{bottom:104px}
@@ -396,7 +396,7 @@ footer .footer-grid>div>button.play-btn{display:inline-flex;flex-direction:row;a
  .cat-accordion{top:232px;max-height:calc(100dvh - 315px)}
 }
 
-/* Zee Print identity: hijau logo, navy pendukung */
+/* Codekita identity: hijau logo, navy pendukung */
 :root{--zee-navy:#0b2a45;--zee-teal:#008f25;--zee-teal-dark:#006b1b;--zee-teal-bright:#00b52c;--zee-lime:#00dc33;--zee-mint:#e9fbef;--zee-ink:#0a2e35}
 body{background:#f3fbf4;color:var(--zee-ink)}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline-color:var(--zee-lime)}
@@ -577,7 +577,7 @@ footer .footer-grid>div>button.logo{display:flex;align-items:center}
  .hicon.active,.msg-row:hover,.review-row:hover{transform:none}
 }
 
-/* Logo Zee Print: SVG hijau #00DC33 kiriman Rezi, path persis */
+/* Logo Codekita: SVG hijau #00DC33 kiriman Rezi, path persis */
 :root{--zee-green:#00dc33;--zee-green-dark:#00a82b}
 .logo-mark{width:42px;height:42px;filter:drop-shadow(0 5px 10px rgba(0,220,51,.28))}
 .logo-mark svg{width:42px;height:42px}
@@ -661,7 +661,7 @@ footer .logo-text strong,footer button:hover{color:var(--zee-green)}
 
 .auth-head .logo{order:0}
 
-/* Keranjang + checkout modals (Zee Print hijau) */
+/* Keranjang + checkout modals (Codekita hijau) */
 .cart-layout{grid-template-columns:minmax(0,1fr) 480px;gap:26px}
 .cart-panel{padding:0;overflow:hidden;border-radius:16px;animation:panel-item-in .5s var(--ease) both}
 .cart-panel-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 28px 18px}
@@ -828,7 +828,7 @@ footer .logo-text strong,footer button:hover{color:var(--zee-green)}
 @keyframes dropzone-blink{0%,100%{box-shadow:none}25%,65%{box-shadow:0 0 0 5px rgba(255,179,0,.5) inset,0 0 22px rgba(255,179,0,.55)}}
 @media(prefers-reduced-motion:reduce){.upload-warning,.upload-warning svg,.upload-warn-flash,.upload-warn-flash .dropzone{animation:none}}
 
-/* Keranjang: proporsi screenshot, tema hijau Zee Print */
+/* Keranjang: proporsi screenshot, tema hijau Codekita */
 body:has(.cart-layout){background:#edf1f6}
 body:has(.cart-layout) .page-head{width:100%;max-width:none;margin:0;padding:19px max(20px,calc((100% - 1210px)/2));background:#fff;border-bottom:1px solid #eef1f4}
 body:has(.cart-layout) .page-head h1{font-size:23px;line-height:1.25;font-weight:700;letter-spacing:-.2px;color:#17202a}
@@ -933,7 +933,7 @@ body:has(.cart-layout) .breadcrumb span:last-child{color:#52606d;font-weight:500
 }
 @media(max-width:560px){.cart-table{min-width:0;width:100%}.cart-prod{min-width:0}.cart-note{max-width:100%}}
 
-/* Keranjang: container 1210 mengikuti audit, tema hijau Zee Print */
+/* Keranjang: container 1210 mengikuti audit, tema hijau Codekita */
 body:has(.cart-layout),body:has(.cart-empty-wrap){background:#edf1f6}
 body:has(.cart-layout) .page-head,body:has(.cart-empty-wrap) .page-head{width:100%;max-width:none;margin:0;padding:18px max(20px,calc((100% - 1210px)/2));background:#fff;border-bottom:1px solid #eef1f4}
 body:has(.cart-layout) .page-head h1,body:has(.cart-empty-wrap) .page-head h1{font-size:24px;line-height:1.3;font-weight:700;letter-spacing:-.2px;color:#17202a}
