@@ -2,6 +2,7 @@ import {useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import CityArt from './CityArt';
 import ProductArt from './ProductArt';
 import AdminDashboard from './AdminDashboard';
+import Landing from './Landing';
 import {supabaseEnabled,sbSelect,sbInsert,sbUpdate,sbDelete,sbAuth,loadSession,saveSession,sbUploadDesign,sbGoogleEnabled,sbGoogleUrl,sbResetPassword,sbUpdatePassword,sbUser,parseOAuthCallback} from './supabase';
 
 type Opt={label:string;mult?:number;add?:number};
@@ -204,6 +205,7 @@ export default function App(){
  const submitSearch=(q=search)=>{const v=q.trim();if(!v)return;setHistory(h=>[v,...h.filter(x=>norm(x)!==norm(v))].slice(0,10));navigate('search?q='+encodeURIComponent(v))};
  const openProduct=(p:Product)=>navigate('produk/'+p.id);
  const addCart=(item:CartItem,buy=false)=>{setCart(c=>[...c,item]);say('Masuk keranjang: '+item.name);navigate('keranjang')};
+ if(route.name==='landing')return <Landing products={products} navigate={navigate} open={openProduct} user={user} onSignIn={()=>{if(user){navigate('profile')}else{navigate('beranda');window.setTimeout(()=>setAuth('login'),80)}}}/>;
  if(route.name==='admin')return <AdminDashboard user={user} products={products} setProducts={setProducts} orders={orders} setOrders={setOrders} deleteOrder={deleteOrder} reviews={reviews} setReviews={setReviews} messages={messages} setMessages={setMessages} confirm={confirm} setConfirm={setConfirm} say={say} session={session} back={()=>navigate('beranda')} toast={toast} onLogin={()=>{navigate('beranda');setAuth('login')}}/>;
  const product=products.find(p=>p.id===route.param);
  return <div className="app" onClick={()=>drop&&setDrop('')}>
@@ -230,7 +232,7 @@ export default function App(){
   <nav className="menubar"><div className="container menu-in" onClick={e=>e.stopPropagation()}>
    <span className="mega-wrap"><button className={'choose-cat'+(drop==='mega'?' active':'')} aria-haspopup="true" aria-expanded={drop==='mega'} onClick={()=>toggleDrop('mega')}><Icon n="menu"/>Pilih Kategori<Icon n="down"/></button>
    {panelOn('mega')&&<MegaMenu navigate={navigate} products={products} open={openProduct} close={()=>setDrop('')} closing={closingDrop==='mega'}/>}</span>
-   {[['beranda','Beranda'],['kategorigrid','Semua Produk'],['promo','Promo'],['jam-layanan','Jam Layanan'],['tentang-kami','Tentang Kami']].map(([r,l])=><button key={r} className={'menu-link '+(route.name===r?'active':'')} onClick={()=>navigate(r)}>{l}</button>)}
+   {[['beranda','Beranda'],['landing','Platform'],['kategorigrid','Semua Produk'],['promo','Promo'],['jam-layanan','Jam Layanan'],['tentang-kami','Tentang Kami']].map(([r,l])=><button key={r} className={'menu-link '+(route.name===r?'active':'')} onClick={()=>navigate(r)}>{l}</button>)}
    <span className="help">Pusat Bantuan:{(BRANCHES[city||'Semarang']).map(b=><button key={b.name} onClick={()=>say('WhatsApp cabang '+b.name+' masih nomor dummy demo')}>{b.name}</button>)}</span>
   </div></nav>
   {route.name!=='beranda'&&<div className="container page-head"><h1>{route.name==='keranjang'?'Keranjang Belanja':pageTitle(route,product)}</h1><div className="breadcrumb"><button onClick={()=>navigate('beranda')}>Beranda</button><span>›</span><span>{pageTitle(route,product)}</span></div></div>}
